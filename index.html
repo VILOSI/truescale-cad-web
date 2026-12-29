@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrueScale CAD · Complete 9-in-1 Carpentry, Staircase &amp; Wall Panel Suite</title>
+  <link rel="stylesheet" href="./truescale.css" />
+</head>
+<body>
+<header>
+  <div class="brand" onclick="setTool('home')">
+    <div class="brand-mark">TS</div>
+    <div class="brand-name">TrueScale CAD</div>
+  </div>
+  <div class="toolbar">
+    <div class="seg-group">
+      <button class="seg-item active" id="btn-metric" onclick="setUnit('metric')">Metric (mm)</button>
+      <button class="seg-item" id="btn-imperial" onclick="setUnit('imperial')">Imperial (1/16")</button>
+    </div>
+    <button class="pill-btn" id="btn-jobsite" onclick="toggleJobsite()">☀ Jobsite</button>
+    <button class="pill-btn orange-solid" id="btn-download-pdf" onclick="exportCompletePdf()">📄 Download Complete PDF</button>
+    <button class="pill-btn" onclick="exportActiveSvg()">⬇ SVG</button>
+    <button class="pill-btn" onclick="window.print()">🖨 Print</button>
+  </div>
+</header>
+<div class="nav-strip" id="nav-strip"></div>
+<main id="app"></main>
+
+<script src="./js/suite-core.js"></script>
+<script src="./js/wall-panel-studio.js"></script>
+<script src="./js/extra-calculators.js"></script>
+<script src="./js/app-bootstrap.js"></script>
+</body>
+</html>
