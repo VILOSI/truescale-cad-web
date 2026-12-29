@@ -862,7 +862,7 @@
       mountExtraStage(buildDeckSvg(deckState, calcDeck(deckState)));
       return true;
     }
-    if (toolId === 'pipe-notching-calculator') {
+    if (toolId === 'pipe-notching-fishmouth' || toolId === 'pipe-notching-calculator') {
       app.innerHTML = buildPipeShell();
       mountExtraStage(buildPipeSvg(pipeState, calcPipe(pipeState)));
       return true;
@@ -898,7 +898,7 @@
           ['Concrete Footings', `${r.totalFootings} piers`, `$${Math.round(r.footingsUsd)}`],
           ['Hardware & Hangers', `${r.hangers} hangers · ${r.screws} screws`, `$${Math.round(r.hardwareUsd)}`],
         ];
-      } else if (toolId === 'pipe-notching-calculator') {
+      } else if (toolId === 'pipe-notching-fishmouth' || toolId === 'pipe-notching-calculator') {
         const r = calcPipe(pipeState);
         title = 'Pipe Notching 1:1 Wrap-Around Coping Template';
         sub = `Branch ${fmtShort(r.bOd)} into Header ${fmtShort(r.hOd)} @ ${r.ang.toFixed(1)}° · Wrap ${fmtShort(r.circ)}`;

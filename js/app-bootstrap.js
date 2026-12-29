@@ -105,7 +105,7 @@ exportCompletePdf = async function() {
 
 const _prevExportBeforeExtra = exportCompletePdf;
 exportCompletePdf = async function () {
-  if (['rafter-birdsmouth-calculator', 'deck-plans-cost-calculator', 'pipe-notching-calculator', 'hip-roof-framing-calculator'].includes(activeTool)) {
+  if (['rafter-birdsmouth-calculator', 'deck-plans-cost-calculator', 'pipe-notching-fishmouth', 'pipe-notching-calculator', 'hip-roof-framing-calculator'].includes(activeTool)) {
     return window.ExtraCalcs.exportExtraPdf(activeTool);
   }
   return _prevExportBeforeExtra();
@@ -123,7 +123,7 @@ setTool = function (id) {
 
 const _origToggleCodeDetails = toggleCodeDetails;
 toggleCodeDetails = function () {
-  if (['rafter-birdsmouth-calculator', 'deck-plans-cost-calculator', 'pipe-notching-calculator', 'hip-roof-framing-calculator'].includes(activeTool)) {
+  if (['rafter-birdsmouth-calculator', 'deck-plans-cost-calculator', 'pipe-notching-fishmouth', 'pipe-notching-calculator', 'hip-roof-framing-calculator'].includes(activeTool)) {
     showCodeDetails = !showCodeDetails;
     renderFull();
     return;
