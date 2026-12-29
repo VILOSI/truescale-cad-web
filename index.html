@@ -1,34 +1,29 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TrueScale CAD · Complete 9-in-1 Carpentry, Staircase &amp; Wall Panel Suite</title>
+  <title>TrueScale Blueprint — Visual Engineering Calculators &amp; 1:1 CAD Templates</title>
   <link rel="stylesheet" href="./truescale.css" />
 </head>
-<body>
-<header>
-  <div class="brand" onclick="setTool('home')">
-    <div class="brand-mark">TS</div>
-    <div class="brand-name">TrueScale CAD</div>
-  </div>
-  <div class="toolbar">
-    <div class="seg-group">
-      <button class="seg-item active" id="btn-metric" onclick="setUnit('metric')">Metric (mm)</button>
-      <button class="seg-item" id="btn-imperial" onclick="setUnit('imperial')">Imperial (1/16")</button>
+<body class="bp-shell-body">
+  <div class="bp-app-root">
+    <header id="bp-topbar" class="bp-topbar"></header>
+    <div class="bp-app-body">
+      <aside id="bp-sidebar-desktop" class="bp-sidebar-desktop"></aside>
+      <div class="bp-stage-col blueprint-grid-bg">
+        <main id="app"></main>
+        <div id="bp-footer-mount"></div>
+      </div>
     </div>
-    <button class="pill-btn" id="btn-jobsite" onclick="toggleJobsite()">☀ Jobsite</button>
-    <button class="pill-btn orange-solid" id="btn-download-pdf" onclick="exportCompletePdf()">📄 Download Complete PDF</button>
-    <button class="pill-btn" onclick="exportActiveSvg()">⬇ SVG</button>
-    <button class="pill-btn" onclick="window.print()">🖨 Print</button>
   </div>
-</header>
-<div class="nav-strip" id="nav-strip"></div>
-<main id="app"></main>
+  <div id="bp-sidebar-drawer" class="bp-drawer" role="dialog" aria-modal="true" aria-label="Industry navigation drawer"></div>
+  <div id="bp-search-modal" class="bp-search-backdrop" role="dialog" aria-modal="true" aria-label="Global calculator search" onclick="BlueprintShell.closeSearch()"></div>
 
-<script src="./js/suite-core.js"></script>
-<script src="./js/wall-panel-studio.js"></script>
-<script src="./js/extra-calculators.js"></script>
-<script src="./js/app-bootstrap.js"></script>
+  <script src="./js/suite-core.js"></script>
+  <script src="./js/wall-panel-studio.js"></script>
+  <script src="./js/extra-calculators.js"></script>
+  <script src="./js/blueprint-shell.js"></script>
+  <script src="./js/app-bootstrap.js"></script>
 </body>
 </html>

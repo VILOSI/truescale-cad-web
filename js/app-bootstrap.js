@@ -101,7 +101,7 @@ exportCompletePdf = async function() {
   } catch (a) {
     console.error("Wall Panel PDF export failed:", a), t && (t.textContent = e, t.disabled = !1);
   }
-}, renderFull();
+};
 
 const _prevExportBeforeExtra = exportCompletePdf;
 exportCompletePdf = async function () {
@@ -113,12 +113,25 @@ exportCompletePdf = async function () {
 
 const _origSetTool = setTool;
 setTool = function (id) {
+  const normId = id === 'pipe-notching-calculator' ? 'pipe-notching-fishmouth' : id;
+  if (window.BlueprintShell) {
+    if (normId === 'home') {
+      window.BlueprintShell.state.view = 'home';
+      window.BlueprintShell.state.category = null;
+      window.BlueprintShell.state.subGroup = null;
+    } else if (window.BlueprintShell.BP_TOOL_MAP[normId]) {
+      window.BlueprintShell.state.view = 'tool';
+      window.BlueprintShell.state.category = window.BlueprintShell.BP_TOOL_MAP[normId].category;
+      window.BlueprintShell.state.subGroup = null;
+      window.BlueprintShell.state.expanded[window.BlueprintShell.state.category] = true;
+    }
+  }
   try {
     if (window.location && window.history && window.history.replaceState) {
-      window.history.replaceState(null, '', '#' + id);
+      window.history.replaceState(null, '', '#' + normId);
     }
   } catch (_) {}
-  return _origSetTool(id);
+  return _origSetTool(normId);
 };
 
 const _origToggleCodeDetails = toggleCodeDetails;
@@ -131,7 +144,7 @@ toggleCodeDetails = function () {
   return _origToggleCodeDetails();
 };
 
-function applyRightSidebarLayout() {
+function applyRightSidebarLayout(toolId) {
   const app = document.getElementById('app');
   if (!app) return;
   const deck = app.querySelector(':scope > .param-deck');
@@ -147,6 +160,13 @@ function applyRightSidebarLayout() {
   left.className = 'ts-workspace-left';
   const right = document.createElement('aside');
   right.className = 'ts-sidebar-right';
+
+  // Insert Visual Sibling Variant Switcher Strip + Compact Blueprint Header at top of workspace
+  if (window.BlueprintShell && toolId && window.BlueprintShell.BP_TOOL_MAP[toolId]) {
+    const prefixWrap = document.createElement('div');
+    prefixWrap.innerHTML = window.BlueprintShell.renderToolShellHeader(toolId);
+    while (prefixWrap.firstChild) left.appendChild(prefixWrap.firstChild);
+  }
 
   const floating = [];
   const rightBanners = [];
@@ -167,43 +187,67 @@ function applyRightSidebarLayout() {
   app.appendChild(grid);
   floating.forEach(el => app.appendChild(el));
 
-  // Keep sticky top offset synced with actual header + nav-strip height
   const hdr = document.querySelector('header');
-  const nav = document.getElementById('nav-strip');
-  const topPx = (hdr ? hdr.offsetHeight : 48) + (nav ? nav.offsetHeight : 0);
+  const topPx = hdr ? hdr.offsetHeight : 56;
   right.style.top = topPx + 'px';
   right.style.height = 'calc(100vh - ' + topPx + 'px)';
 }
 
 function renderFull() {
+  if (window.BlueprintShell) {
+    window.BlueprintShell.syncChrome();
+  }
   const mBtn = document.getElementById('btn-metric');
   const iBtn = document.getElementById('btn-imperial');
   const jBtn = document.getElementById('btn-jobsite');
-  if (mBtn) mBtn.classList.toggle('active', unitSystem === 'metric');
-  if (iBtn) iBtn.classList.toggle('active', unitSystem === 'imperial');
-  if (jBtn) jBtn.classList.toggle('active', document.body.classList.contains('jobsite'));
-  const nav = document.getElementById('nav-strip');
-  if (nav) {
-    nav.innerHTML = TOOLS.map(t => `<button class="nav-pill ${activeTool === t.id ? 'active' : ''}" onclick="setTool('${t.id}')">${t.short}</button>`).join('');
+  if (mBtn) {
+    mBtn.classList.toggle('active', unitSystem === 'metric');
+    mBtn.classList.toggle('active-metric', unitSystem === 'metric');
   }
+  if (iBtn) {
+    iBtn.classList.toggle('active', unitSystem === 'imperial');
+    iBtn.classList.toggle('active-imperial', unitSystem === 'imperial');
+  }
+  if (jBtn) jBtn.classList.toggle('active', document.body.classList.contains('jobsite'));
 
   const app = document.getElementById('app');
   if (!app) return;
-  if (activeTool === 'home') { app.innerHTML = renderHomeView(); applyRightSidebarLayout(); return; }
-  if (activeTool === 'stair-stringer-irc') { app.innerHTML = buildStraightStairShell(); applyRightSidebarLayout(); updateStairOutputsOnly(); return; }
-  if (activeTool === 'steel-spine-stairs') { app.innerHTML = buildSteelSpineShell(); applyRightSidebarLayout(); updateSteelOutputsOnly(); return; }
-  if (activeTool === 'spiral-stairs-calculator') { app.innerHTML = buildSpiralStairsShell(); applyRightSidebarLayout(); updateSpiralOutputsOnly(); return; }
-  if (activeTool === 'baluster-spacing-calculator') { app.innerHTML = buildBalusterShell(); applyRightSidebarLayout(); updateBalusterOutputsOnly(); return; }
-  if (activeTool === 'wall-panel-planner') { app.innerHTML = window.WPStudio.buildShell(); applyRightSidebarLayout(); window.WPStudio.mountShell(); return; }
-  if (window.ExtraCalcs && window.ExtraCalcs.renderExtraTool(activeTool)) { applyRightSidebarLayout(); return; }
-  app.innerHTML = renderHomeView();
-  applyRightSidebarLayout();
+
+  if (window.BlueprintShell) {
+    const view = window.BlueprintShell.state.view;
+    if (view === 'home' || activeTool === 'home') {
+      window.BlueprintShell.state.view = 'home';
+      app.innerHTML = window.BlueprintShell.renderCatalogHome();
+      applyRightSidebarLayout(null);
+      return;
+    }
+    if (view === 'category' || activeTool === 'category') {
+      app.innerHTML = window.BlueprintShell.renderCategoryView(window.BlueprintShell.state.category);
+      applyRightSidebarLayout(null);
+      return;
+    }
+  }
+
+  if (activeTool === 'stair-stringer-irc') { app.innerHTML = buildStraightStairShell(); applyRightSidebarLayout(activeTool); updateStairOutputsOnly(); return; }
+  if (activeTool === 'steel-spine-stairs') { app.innerHTML = buildSteelSpineShell(); applyRightSidebarLayout(activeTool); updateSteelOutputsOnly(); return; }
+  if (activeTool === 'spiral-stairs-calculator') { app.innerHTML = buildSpiralStairsShell(); applyRightSidebarLayout(activeTool); updateSpiralOutputsOnly(); return; }
+  if (activeTool === 'baluster-spacing-calculator') { app.innerHTML = buildBalusterShell(); applyRightSidebarLayout(activeTool); updateBalusterOutputsOnly(); return; }
+  if (activeTool === 'wall-panel-planner') { app.innerHTML = window.WPStudio.buildShell(); applyRightSidebarLayout(activeTool); window.WPStudio.mountShell(); return; }
+  if (window.ExtraCalcs && window.ExtraCalcs.renderExtraTool(activeTool)) { applyRightSidebarLayout(activeTool); return; }
+
+  if (window.BlueprintShell) {
+    window.BlueprintShell.state.view = 'home';
+    app.innerHTML = window.BlueprintShell.renderCatalogHome();
+    applyRightSidebarLayout(null);
+  } else {
+    app.innerHTML = renderHomeView();
+    applyRightSidebarLayout(null);
+  }
 }
 
-// Allow opening any calculator directly via URL hash (e.g. #stair-stringer-irc)
-try {
-  const h = (window.location.hash || '').replace(/^#/, '');
-  if (h && TOOLS.some(t => t.id === h)) activeTool = h;
-} catch (_) {}
-
+// Parse initial URL hash (#home, #category/carpentry?group=straight-stairs, #<toolId>)
+if (window.BlueprintShell) {
+  activeTool = window.BlueprintShell.parseInitialHash();
+}
 renderFull();
+
