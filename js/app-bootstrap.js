@@ -131,6 +131,46 @@ toggleCodeDetails = function () {
   return _origToggleCodeDetails();
 };
 
+function applyRightSidebarLayout() {
+  const app = document.getElementById('app');
+  if (!app) return;
+  const deck = app.querySelector(':scope > .param-deck');
+  const mainEl = app.tagName === 'MAIN' ? app : app.closest('main');
+  if (!deck) {
+    if (mainEl) mainEl.classList.remove('ts-split-active');
+    return;
+  }
+  if (mainEl) mainEl.classList.add('ts-split-active');
+  const grid = document.createElement('div');
+  grid.className = 'ts-studio-grid';
+  const left = document.createElement('div');
+  left.className = 'ts-workspace-left';
+  const right = document.createElement('aside');
+  right.className = 'ts-sidebar-right';
+
+  const floating = [];
+  Array.from(app.children).forEach(child => {
+    if (child === deck) {
+      right.appendChild(child);
+    } else if (child.classList.contains('wp-modal-backdrop') || child.classList.contains('wp-paint-pop')) {
+      floating.push(child);
+    } else {
+      left.appendChild(child);
+    }
+  });
+  grid.appendChild(left);
+  grid.appendChild(right);
+  app.appendChild(grid);
+  floating.forEach(el => app.appendChild(el));
+
+  // Keep sticky top offset synced with actual header + nav-strip height
+  const hdr = document.querySelector('header');
+  const nav = document.getElementById('nav-strip');
+  const topPx = (hdr ? hdr.offsetHeight : 48) + (nav ? nav.offsetHeight : 0);
+  right.style.top = topPx + 'px';
+  right.style.height = 'calc(100vh - ' + topPx + 'px)';
+}
+
 function renderFull() {
   const mBtn = document.getElementById('btn-metric');
   const iBtn = document.getElementById('btn-imperial');
@@ -145,14 +185,15 @@ function renderFull() {
 
   const app = document.getElementById('app');
   if (!app) return;
-  if (activeTool === 'home') { app.innerHTML = renderHomeView(); return; }
-  if (activeTool === 'stair-stringer-irc') { app.innerHTML = buildStraightStairShell(); updateStairOutputsOnly(); return; }
-  if (activeTool === 'steel-spine-stairs') { app.innerHTML = buildSteelSpineShell(); updateSteelOutputsOnly(); return; }
-  if (activeTool === 'spiral-stairs-calculator') { app.innerHTML = buildSpiralStairsShell(); updateSpiralOutputsOnly(); return; }
-  if (activeTool === 'baluster-spacing-calculator') { app.innerHTML = buildBalusterShell(); updateBalusterOutputsOnly(); return; }
-  if (activeTool === 'wall-panel-planner') { app.innerHTML = window.WPStudio.buildShell(); window.WPStudio.mountShell(); return; }
-  if (window.ExtraCalcs && window.ExtraCalcs.renderExtraTool(activeTool)) return;
+  if (activeTool === 'home') { app.innerHTML = renderHomeView(); applyRightSidebarLayout(); return; }
+  if (activeTool === 'stair-stringer-irc') { app.innerHTML = buildStraightStairShell(); applyRightSidebarLayout(); updateStairOutputsOnly(); return; }
+  if (activeTool === 'steel-spine-stairs') { app.innerHTML = buildSteelSpineShell(); applyRightSidebarLayout(); updateSteelOutputsOnly(); return; }
+  if (activeTool === 'spiral-stairs-calculator') { app.innerHTML = buildSpiralStairsShell(); applyRightSidebarLayout(); updateSpiralOutputsOnly(); return; }
+  if (activeTool === 'baluster-spacing-calculator') { app.innerHTML = buildBalusterShell(); applyRightSidebarLayout(); updateBalusterOutputsOnly(); return; }
+  if (activeTool === 'wall-panel-planner') { app.innerHTML = window.WPStudio.buildShell(); applyRightSidebarLayout(); window.WPStudio.mountShell(); return; }
+  if (window.ExtraCalcs && window.ExtraCalcs.renderExtraTool(activeTool)) { applyRightSidebarLayout(); return; }
   app.innerHTML = renderHomeView();
+  applyRightSidebarLayout();
 }
 
 // Allow opening any calculator directly via URL hash (e.g. #stair-stringer-irc)
