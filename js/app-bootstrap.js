@@ -149,15 +149,19 @@ function applyRightSidebarLayout() {
   right.className = 'ts-sidebar-right';
 
   const floating = [];
+  const rightBanners = [];
   Array.from(app.children).forEach(child => {
     if (child === deck) {
       right.appendChild(child);
+    } else if (child.id === 'wp-banner-mount' || child.classList.contains('code-strip') || child.classList.contains('banner')) {
+      rightBanners.push(child);
     } else if (child.classList.contains('wp-modal-backdrop') || child.classList.contains('wp-paint-pop')) {
       floating.push(child);
     } else {
       left.appendChild(child);
     }
   });
+  rightBanners.forEach(el => right.appendChild(el));
   grid.appendChild(left);
   grid.appendChild(right);
   app.appendChild(grid);

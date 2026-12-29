@@ -181,8 +181,7 @@ label.wp-num-wrap,.wp-num-wrap { display:flex; flex-direction:column; align-item
 .issue-chip { display:inline-flex; align-items:center; gap:4px; padding:2px 7px; border-radius:5px; border:1px solid #FCA5A5; background:#FEE2E2; color:#B91C1C; font-size:10px; font-weight:800; cursor:pointer}
 .issue-chip.warn { border-color:#FCD34D; background:#FEF3C7; color:#B45309}
 
-
-/* ===== RIGHT-SIDEBAR CAD STUDIO SPLIT LAYOUT ===== */
+/* ===== RIGHT-SIDEBAR CAD STUDIO SPLIT LAYOUT (50% LARGER SIDEBAR TYPOGRAPHY) ===== */
 main.ts-split-active {
   max-width: 100% !important;
   padding: 0 !important;
@@ -208,20 +207,21 @@ main.ts-split-active {
   gap: 10px;
 }
 .ts-sidebar-right {
-  width: 392px;
-  flex: 0 0 392px;
+  width: 472px;
+  flex: 0 0 472px;
   background: #FFFFFF;
   border-left: 1px solid #CBD5E1;
-  box-shadow: -4px 0 18px rgba(15, 23, 42, 0.05);
+  box-shadow: -4px 0 18px rgba(15, 23, 42, 0.06);
   position: sticky;
   top: 86px;
   height: calc(100vh - 86px);
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 10px 11px 22px;
+  padding: 12px 14px 28px;
   z-index: 20;
+  font-size: 15px;
 }
-.ts-sidebar-right::-webkit-scrollbar { width: 6px; }
+.ts-sidebar-right::-webkit-scrollbar { width: 7px; }
 .ts-sidebar-right::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
 .ts-sidebar-right::-webkit-scrollbar-track { background: transparent; }
 
@@ -235,50 +235,166 @@ main.ts-split-active {
 .ts-sidebar-right .deck-topbar {
   flex-direction: column;
   align-items: stretch;
-  gap: 6px;
-  padding-bottom: 8px;
-  margin-bottom: 8px;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
   border-bottom: 1px solid #E2E8F0;
 }
 .ts-sidebar-right .param-matrix {
   grid-template-columns: 1fr !important;
-  gap: 8px;
+  gap: 10px;
 }
 .ts-sidebar-right .p-cell {
   background: #F8FAFC;
   border: 1px solid #E2E8F0;
-  border-radius: 9px;
-  padding: 8px 10px;
-  gap: 6px;
+  border-radius: 10px;
+  padding: 11px 12px;
+  gap: 9px;
 }
 .ts-sidebar-right .p-cell-title {
-  font-size: 10.5px;
-  padding-bottom: 3px;
+  font-size: 15px !important;
+  font-weight: 800;
+  padding-bottom: 5px;
   border-bottom: 1px solid #E2E8F0;
+  line-height: 1.3;
+  flex-wrap: wrap;
+}
+.ts-sidebar-right .s-row { gap: 4px; }
+.ts-sidebar-right .s-head {
+  font-size: 15.5px !important;
+  line-height: 1.3;
+}
+.ts-sidebar-right .s-val {
+  font-size: 15.5px !important;
+}
+.ts-sidebar-right input[type="range"].cad-slider {
+  height: 20px;
+}
+.ts-sidebar-right input[type="range"].cad-slider::-webkit-slider-runnable-track {
+  height: 6px;
+}
+.ts-sidebar-right input[type="range"].cad-slider::-webkit-slider-thumb {
+  width: 17px;
+  height: 17px;
+  margin-top: -5.5px;
+}
+.ts-sidebar-right label.chk {
+  font-size: 15px !important;
+  gap: 6px;
+}
+.ts-sidebar-right label.chk input {
+  width: 16px;
+  height: 16px;
+}
+.ts-sidebar-right .ctrl-btn {
+  font-size: 14px !important;
+  height: auto !important;
+  min-height: 30px;
+  padding: 4px 10px !important;
+  line-height: 1.25;
+}
+.ts-sidebar-right .seg-item {
+  font-size: 14px !important;
+  padding: 5px 10px !important;
+  line-height: 1.25;
+}
+.ts-sidebar-right .ctrl-select,
+.ts-sidebar-right .ctrl-txt {
+  font-size: 14.5px !important;
+  height: 32px !important;
+  padding: 2px 8px;
+}
+.ts-sidebar-right .wp-wall-tab {
+  font-size: 14.5px !important;
+  height: 30px !important;
+  padding: 2px 10px;
+}
+.ts-sidebar-right .wp-num-wrap {
+  width: auto !important;
+  min-width: 72px;
+  gap: 3px;
+}
+.ts-sidebar-right .wp-num-wrap span {
+  font-size: 13.5px !important;
+  line-height: 1.25;
+}
+.ts-sidebar-right .wp-num-inp {
+  height: 32px !important;
+  font-size: 14.5px !important;
+  padding: 0 7px;
+}
+.ts-sidebar-right .wp-row-chip {
+  font-size: 14px !important;
+  padding: 4px 8px;
+  gap: 5px;
+}
+.ts-sidebar-right .wp-step-btn {
+  min-width: 26px;
+  height: 26px;
+  font-size: 14px !important;
+}
+.ts-sidebar-right .wp-obs-chip {
+  font-size: 14px !important;
+  padding: 4px 9px;
+}
+.ts-sidebar-right .wp-match-btn {
+  font-size: 13.5px !important;
+  padding: 4px 9px;
+}
+.ts-sidebar-right .badge {
+  font-size: 13.5px !important;
+  padding: 3px 9px;
+}
+.ts-sidebar-right .param-err-tag {
+  font-size: 12px !important;
+  padding: 1px 6px;
 }
 .ts-sidebar-right .wp-mini-grid-6 {
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 5px;
+  gap: 7px;
 }
 .ts-sidebar-right .wp-subbar {
   flex-direction: column;
   align-items: stretch;
-  gap: 6px;
-  padding: 8px;
+  gap: 8px;
+  padding: 10px;
+  font-size: 14.5px !important;
 }
-.ts-sidebar-right .s-head {
-  font-size: 11px;
+/* Compliance & Warning Strip docked cleanly at bottom of Right Sidebar */
+.ts-sidebar-right .code-strip,
+.ts-sidebar-right .banner,
+.ts-sidebar-right #wp-banner-mount {
+  margin-top: 10px;
+  margin-bottom: 0;
 }
-.ts-sidebar-right .wp-num-inp {
-  height: 24px;
-  font-size: 10.5px;
+.ts-sidebar-right .code-strip,
+.ts-sidebar-right .banner {
+  border-radius: 9px;
+  padding: 9px 11px;
+  font-size: 14.5px !important;
+  line-height: 1.4;
 }
+.ts-sidebar-right .src-tag,
+.ts-sidebar-right .issue-chip {
+  font-size: 13.5px !important;
+  padding: 4px 8px;
+}
+.ts-sidebar-right .code-details {
+  grid-template-columns: 1fr !important;
+  font-size: 14px !important;
+  gap: 7px;
+}
+.ts-sidebar-right .pill-btn {
+  font-size: 13.5px !important;
+  padding: 4px 10px !important;
+}
+
 .ts-workspace-left .cad-svg,
 .ts-workspace-left #active-cad-svg {
-  max-height: calc(100vh - 220px) !important;
+  max-height: calc(100vh - 200px) !important;
 }
 .ts-workspace-left .wp-3d-wrap {
-  height: calc(100vh - 220px);
+  height: calc(100vh - 200px);
   min-height: 460px;
 }
 .ts-workspace-left .stage-card {
@@ -287,7 +403,6 @@ main.ts-split-active {
 .ts-workspace-left .stage-bar {
   margin-bottom: 6px;
 }
-/* Compact single-bar studio (standalone without nav-strip) */
 body.ts-standalone .ts-sidebar-right {
   top: 48px;
   height: calc(100vh - 48px);
@@ -296,7 +411,7 @@ body.ts-standalone .ts-studio-grid {
   min-height: calc(100vh - 48px);
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1040px) {
   .ts-studio-grid {
     flex-direction: column-reverse;
     min-height: auto;
@@ -314,7 +429,7 @@ body.ts-standalone .ts-studio-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
-@media (max-width: 640px) {
+@media (max-width: 680px) {
   .ts-sidebar-right .param-matrix {
     grid-template-columns: 1fr !important;
   }
