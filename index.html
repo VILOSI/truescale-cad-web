@@ -3,22 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TrueScale Blueprint — Visual Engineering Calculators &amp; 1:1 CAD Templates</title>
+  <title>TrueScale Industrial — Visual CAD Parts Catalog &amp; 1:1 Engineering Calculators</title>
   <link rel="stylesheet" href="./truescale.css" />
 </head>
-<body class="bp-shell-body">
-  <div class="bp-app-root">
-    <header id="bp-topbar" class="bp-topbar"></header>
-    <div class="bp-app-body">
-      <aside id="bp-sidebar-desktop" class="bp-sidebar-desktop"></aside>
-      <div class="bp-stage-col blueprint-grid-bg">
-        <main id="app"></main>
-        <div id="bp-footer-mount"></div>
-      </div>
-    </div>
+<body class="s3-shell-body">
+  <div class="s3-app-root">
+    <header id="s3-topbar" class="s3-topbar"></header>
+    <div id="s3-channelbar" class="s3-channelbar"></div>
+    <main id="app" class="s3-main"></main>
+    <div id="s3-footer-mount"></div>
   </div>
-  <div id="bp-sidebar-drawer" class="bp-drawer" role="dialog" aria-modal="true" aria-label="Industry navigation drawer"></div>
-  <div id="bp-search-modal" class="bp-search-backdrop" role="dialog" aria-modal="true" aria-label="Global calculator search" onclick="BlueprintShell.closeSearch()"></div>
+  <div id="bp-search-modal" class="s3-search-backdrop" role="dialog" aria-modal="true" aria-label="Global visual CAD catalog search" onclick="BlueprintShell.closeSearch()"></div>
 
   <script src="./js/suite-core.js"></script>
   <script src="./js/wall-panel-studio.js"></script>

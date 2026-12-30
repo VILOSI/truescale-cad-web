@@ -118,12 +118,11 @@ setTool = function (id) {
     if (normId === 'home') {
       window.BlueprintShell.state.view = 'home';
       window.BlueprintShell.state.category = null;
-      window.BlueprintShell.state.subGroup = null;
+      window.BlueprintShell.state.subGroup = '';
     } else if (window.BlueprintShell.BP_TOOL_MAP[normId]) {
       window.BlueprintShell.state.view = 'tool';
       window.BlueprintShell.state.category = window.BlueprintShell.BP_TOOL_MAP[normId].category;
-      window.BlueprintShell.state.subGroup = null;
-      window.BlueprintShell.state.expanded[window.BlueprintShell.state.category] = true;
+      window.BlueprintShell.state.subGroup = '';
     }
   }
   try {
@@ -161,7 +160,7 @@ function applyRightSidebarLayout(toolId) {
   const right = document.createElement('aside');
   right.className = 'ts-sidebar-right';
 
-  // Insert Visual Sibling Variant Switcher Strip + Compact Blueprint Header at top of workspace
+  // Insert Scheme 3 Shape Variants Strip + Compact Industrial Header at top of workspace
   if (window.BlueprintShell && toolId && window.BlueprintShell.BP_TOOL_MAP[toolId]) {
     const prefixWrap = document.createElement('div');
     prefixWrap.innerHTML = window.BlueprintShell.renderToolShellHeader(toolId);
@@ -187,8 +186,9 @@ function applyRightSidebarLayout(toolId) {
   app.appendChild(grid);
   floating.forEach(el => app.appendChild(el));
 
-  const hdr = document.querySelector('header');
-  const topPx = hdr ? hdr.offsetHeight : 56;
+  const hdr = document.getElementById('s3-topbar') || document.querySelector('header');
+  const ch = document.getElementById('s3-channelbar');
+  const topPx = (hdr ? hdr.offsetHeight : 56) + (ch ? ch.offsetHeight : 44);
   right.style.top = topPx + 'px';
   right.style.height = 'calc(100vh - ' + topPx + 'px)';
 }
