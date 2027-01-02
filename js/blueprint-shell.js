@@ -150,10 +150,10 @@
       category: 'carpentry',
       subGroup: 'straight-stairs',
       schematicId: 'stair-stringer',
-      shortTitle: 'Straight Stairs & IRC',
+      shortTitle: 'Straight Stair Stringer',
       title: 'Straight Stair Stringer & IRC R311.7 Calculator',
       description: 'Full Blocklayer straight stair geometry, floor opening & headroom, stringer throat, running tape marks, 1:1 jig & US IRC / IBC / UK Part K verification.',
-      paramSummary: 'Total Rise · Going · Headroom',
+      paramSummary: 'Rise H, Run G, Pitch θ',
       codeStandard: 'IRC R311.7',
       hasFullScaleTemplate: true,
       tags: ['stairs', 'stringer', 'irc', 'riser', 'tread', 'headroom', 'timber', 'concrete'],
@@ -164,10 +164,10 @@
       category: 'carpentry',
       subGroup: 'spiral-stairs',
       schematicId: 'spiral-stair',
-      shortTitle: 'Spiral Stairs',
+      shortTitle: 'Spiral Stair Layout',
       title: 'Spiral Staircase & 1:1 Wedge Tread Calculator',
       description: 'Complete Blocklayer spiral stair layout with walkline width, 1:1 wedge tread jig, 4-column running measurements, handrail rolling radius & IRC R311.7.10.1 checks.',
-      paramSummary: 'Diameter · Rise · Rotation',
+      paramSummary: 'Dia D, Rise H, Angle θ',
       codeStandard: 'IRC R311.7.10',
       hasFullScaleTemplate: true,
       tags: ['spiral', 'stairs', 'wedge', 'tread', 'handrail', 'walkline', 'irc'],
@@ -181,7 +181,7 @@
       shortTitle: 'Baluster Spacing',
       title: 'Baluster & Spindle Spacing Calculator (IRC 4" Rule)',
       description: 'Level & angled baluster spacing, infill blocks, multi-panel equal-gap end adjustment, balusters on stair treads & IRC R312.1.3 4" sphere compliance.',
-      paramSummary: 'Span · Width · 4" Sphere',
+      paramSummary: 'Span L, OC, <4" Sphere',
       codeStandard: 'IRC R312.4',
       hasFullScaleTemplate: false,
       tags: ['baluster', 'spindle', 'railing', 'deck', 'guardrail', 'irc', '4 inch sphere'],
@@ -195,7 +195,7 @@
       shortTitle: 'Wall Panel Planner',
       title: 'Wall Panel & Staircase Moulding Studio v3.3',
       description: 'Interactive 2D/3D WebGL wainscoting, Board & Batten, and Staircase Sloped Wall Moulding CAD with 4-wall room minimap, FFD stock nesting & 2-page PDF Build Pack.',
-      paramSummary: 'Wall W×H · Openings · FFD',
+      paramSummary: 'Wall W×H, Stiles, FFD',
       codeStandard: '2D CAD Layout',
       hasFullScaleTemplate: false,
       tags: ['wall panel', 'wainscoting', 'moulding', 'board and batten', 'staircase wall', '3d', 'ffd'],
@@ -206,10 +206,10 @@
       category: 'metalworking',
       subGroup: 'tube-notching',
       schematicId: 'pipe-notching',
-      shortTitle: 'Pipe Notching',
+      shortTitle: 'Round Pipe Notch (Fishmouth)',
       title: 'Pipe Notching & Fishmouth 1:1 Wrap Calculator',
       description: '360° cylindrical saddle intersection curve for TIG/MIG coping with branch/header OD, wall thickness, eccentric offset, weld gap & printable 1:1 wrap template.',
-      paramSummary: 'Main OD · Branch OD · Angle θ',
+      paramSummary: 'OD, Branch, Angle θ',
       codeStandard: 'ISO 9692 · 1:1',
       hasFullScaleTemplate: true,
       tags: ['pipe', 'notching', 'fishmouth', 'coping', 'tube', 'weld', 'saddle', 'wrap'],
@@ -224,7 +224,7 @@
       shortTitle: 'Steel Spine Stairs',
       title: 'Central Steel Spine Mono-Stringer Calculator',
       description: 'HSS structural steel central spine miter cuts, cantilevered tread bracket plates, weld angles, estimated steel weight & IRC R311.7 verification.',
-      paramSummary: 'Rise · Spine Tube · Weld Cut',
+      paramSummary: 'Rise H, HSS, Angle θ',
       codeStandard: 'IRC R311.7 · Steel',
       hasFullScaleTemplate: true,
       tags: ['steel', 'spine', 'mono-stringer', 'hss', 'weld', 'bracket', 'stairs', 'irc'],
@@ -238,7 +238,7 @@
       shortTitle: 'Hip Roof Framing',
       title: 'Hip Roof & Progressive Jack Rafter Calculator',
       description: 'Diagonal hip rafter lengths, cheek bevels, backing bevels, ridge board length & progressive jack rafter cut schedule.',
-      paramSummary: 'Span · Pitch · Hip & Jacks',
+      paramSummary: 'Span L, Pitch θ, Hip/Jack',
       codeStandard: 'IRC R802',
       hasFullScaleTemplate: false,
       tags: ['hip roof', 'jack rafter', 'ridge', 'bevel', 'roofing', 'framing', 'irc'],
@@ -252,7 +252,7 @@
       shortTitle: 'Rafter & Birdsmouth',
       title: 'Common Rafter & Birdsmouth Cut Calculator',
       description: 'Pitch/angle dual input, ridge board deduction, 2x6–2x12 lumber sizing, HAP & seat cut with IRC R802.7 1/3 depth warning and 1:1 birdsmouth template.',
-      paramSummary: 'Run · Pitch · Seat Cut · HAP',
+      paramSummary: 'Run, Pitch θ, Seat, HAP',
       codeStandard: 'IRC R802.7',
       hasFullScaleTemplate: true,
       tags: ['rafter', 'birdsmouth', 'seat cut', 'hap', 'plumb cut', 'roof', 'pitch', 'irc'],
@@ -266,7 +266,7 @@
       shortTitle: 'Deck Plans & Cost',
       title: 'Deck Framing Plans & Cost Estimator',
       description: 'Residential deck structural framing blueprint with IRC R507 joist spacing, beam & cantilever sizing, concrete footing grid & editable BOM cost estimator.',
-      paramSummary: 'Length × Width · Joist · Cost',
+      paramSummary: 'L×W, Joist OC, Cost BOM',
       codeStandard: 'IRC R507',
       hasFullScaleTemplate: false,
       tags: ['deck', 'joist', 'beam', 'footing', 'lumber', 'cost', 'bom', 'irc'],
@@ -274,19 +274,19 @@
   ];
 
   const PLANNED_SLOTS = [
-    { id: 'slot-square-tube-bend', code: 'M-03', title: 'Square Tube 90° Bend', category: 'metalworking', subGroup: 'tube-notching', schematicId: 'square-tube-bend', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'Width W, Radius R, Wall t', badgeText: '1:1 SLOT' },
-    { id: 'slot-square-to-round', code: 'M-04', title: 'Square-to-Round Transition', category: 'metalworking', subGroup: 'transitions-cones', schematicId: 'square-to-round', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'Base W1×W2, Top OD, H', badgeText: '1:1 SLOT' },
-    { id: 'slot-eccentric-cone', code: 'M-05', title: 'Eccentric Cone / Hopper', category: 'metalworking', subGroup: 'transitions-cones', schematicId: 'cone-transition', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'Top OD, Base OD, Offset, H', badgeText: '1:1 SLOT' },
-    { id: 'slot-segmented-elbow', code: 'M-06', title: 'Segmented Elbow Bend', category: 'metalworking', subGroup: 'tube-notching', schematicId: 'segmented-elbow', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'Radius R, OD, Segments N', badgeText: '1:1 SLOT' },
-    { id: 'slot-structural-base-plate', code: 'M-07', title: 'Structural Base Plate', category: 'metalworking', subGroup: 'steel-fabrication', schematicId: 'structural-base-plate', formatLabel: 'Blueprint: PDF · Cut List', paramSummary: 'Plate W×L, Gusset H, Bolts', badgeText: 'CAD SLOT' },
-    { id: 'slot-sheet-metal-box', code: 'M-08', title: 'Sheet Metal Box / Tray', category: 'metalworking', subGroup: 'transitions-cones', schematicId: 'sheet-metal-box', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'Length L, Width W, Depth D', badgeText: '1:1 SLOT' },
-    { id: 'slot-dovetail-joint', code: 'F-02', title: 'Dovetail Joint Template', category: 'framing', subGroup: 'wall-framing', schematicId: 'dovetail-joint', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'Width W, Pitch P, Pin Angle', badgeText: '1:1 SLOT' },
-    { id: 'slot-bolt-circle-flange', code: 'K-01', title: 'Bolt Circle Plate (Flange)', category: 'mechanical', subGroup: 'flanges-plates', schematicId: 'bolt-circle-flange', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'OD, PCD, Hole Dia d, Count n', badgeText: '1:1 SLOT' },
-    { id: 'slot-pulley-belt-drive', code: 'K-02', title: 'Pulley & Belt Drive RPM', category: 'mechanical', subGroup: 'pulleys-gears', schematicId: 'pulley-drive', formatLabel: 'Blueprint: PDF · Formula', paramSummary: 'Center C, D1, D2, Belt L', badgeText: 'CAD SLOT' },
-    { id: 'slot-concrete-slab-rebar', code: 'C-01', title: 'Concrete Slab & Rebar Grid', category: 'concrete', subGroup: 'slabs-footings', schematicId: 'concrete-slab', formatLabel: 'Blueprint: PDF · BOM', paramSummary: 'L×W×Depth, Bar OC, Yards', badgeText: 'CAD SLOT' },
-    { id: 'slot-cable-voltage-drop', code: 'E-01', title: 'Cable Sizing & Voltage Drop', category: 'electrical', subGroup: 'cables-conduit', schematicId: 'cable-sizing', formatLabel: 'Spec Sheet: NEC · PDF', paramSummary: 'Amps, Length, AWG, % Drop', badgeText: 'NEC SLOT' },
-    { id: 'slot-flanged-t-pipe', code: 'H-01', title: 'Flanged T-Pipe & Duct Sizing', category: 'hvac', subGroup: 'ducts-airflow', schematicId: 'flanged-t-pipe', formatLabel: 'Template: 1:1 PDF · Flow', paramSummary: 'Flange OD, Run L, Branch H', badgeText: '1:1 SLOT' },
-    { id: 'slot-arc-layout', code: 'G-01', title: 'Large-Radius Arc & Chord', category: 'geometry', subGroup: 'arcs-angles', schematicId: 'hvac-duct', formatLabel: 'Template: 1:1 PDF · Offsets', paramSummary: 'Chord C, Sagitta H, Radius R', badgeText: '1:1 SLOT' },
+    { id: 'slot-square-tube-bend', code: 'M-03', title: 'Square Tube 90° Bend', category: 'metalworking', subGroup: 'tube-notching', schematicId: 'square-tube-bend', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'Width W, Radius R, Wall t', badgeText: '1:1 SCALE' },
+    { id: 'slot-square-to-round', code: 'M-04', title: 'Square-to-Round Transition', category: 'metalworking', subGroup: 'transitions-cones', schematicId: 'square-to-round', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'Base W1×W2, Top OD, H', badgeText: '1:1 SCALE' },
+    { id: 'slot-eccentric-cone', code: 'M-05', title: 'Eccentric Cone / Hopper', category: 'metalworking', subGroup: 'transitions-cones', schematicId: 'cone-transition', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'Top OD, Base OD, Offset', badgeText: '1:1 SCALE' },
+    { id: 'slot-segmented-elbow', code: 'M-06', title: 'Segmented Elbow Bend', category: 'metalworking', subGroup: 'tube-notching', schematicId: 'segmented-elbow', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'Radius R, OD, Segments N', badgeText: '1:1 SCALE' },
+    { id: 'slot-structural-base-plate', code: 'M-07', title: 'Structural Base Plate', category: 'metalworking', subGroup: 'steel-fabrication', schematicId: 'structural-base-plate', formatLabel: 'Blueprint: PDF · Cut List', paramSummary: 'Plate W×L, Gusset H, t', badgeText: '1:1 SCALE' },
+    { id: 'slot-sheet-metal-box', code: 'M-08', title: 'Sheet Metal Box / Tray', category: 'metalworking', subGroup: 'transitions-cones', schematicId: 'sheet-metal-box', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'Length L, Width W, Depth D', badgeText: '1:1 SCALE' },
+    { id: 'slot-dovetail-joint', code: 'F-02', title: 'Dovetail Joint Template', category: 'framing', subGroup: 'wall-framing', schematicId: 'dovetail-joint', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'Width W, Pitch P, Pin Angle', badgeText: '1:1 SCALE' },
+    { id: 'slot-bolt-circle-flange', code: 'K-01', title: 'Bolt Circle Plate (Flange)', category: 'mechanical', subGroup: 'flanges-plates', schematicId: 'bolt-circle-flange', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'OD, PCD, Hole d, Count n', badgeText: '1:1 SCALE' },
+    { id: 'slot-pulley-belt-drive', code: 'K-02', title: 'Pulley & Belt Drive', category: 'mechanical', subGroup: 'pulleys-gears', schematicId: 'pulley-drive', formatLabel: 'Blueprint: PDF · Formula', paramSummary: 'Center C, D1 & D2, Belt L', badgeText: '1:1 SCALE' },
+    { id: 'slot-concrete-slab-rebar', code: 'C-01', title: 'Concrete Slab & Rebar Grid', category: 'concrete', subGroup: 'slabs-footings', schematicId: 'concrete-slab', formatLabel: 'Blueprint: PDF · BOM', paramSummary: 'L×W×Depth, Rebar OC', badgeText: 'CAD PLAN' },
+    { id: 'slot-cable-voltage-drop', code: 'E-01', title: 'Cable Sizing & Voltage Drop', category: 'electrical', subGroup: 'cables-conduit', schematicId: 'cable-sizing', formatLabel: 'Spec Sheet: NEC · PDF', paramSummary: 'Amps, Length, AWG, ΔV%', badgeText: 'NEC SPEC' },
+    { id: 'slot-flanged-t-pipe', code: 'H-01', title: 'Flanged T-Pipe Joint', category: 'hvac', subGroup: 'ducts-airflow', schematicId: 'flanged-t-pipe', formatLabel: 'Template: 1:1 PDF · Flow', paramSummary: 'Flange OD, Run L, Branch H', badgeText: '1:1 SCALE' },
+    { id: 'slot-arc-layout', code: 'G-01', title: 'Large-Radius Arc & Chord', category: 'geometry', subGroup: 'arcs-angles', schematicId: 'hvac-duct', formatLabel: 'Template: 1:1 PDF · Offsets', paramSummary: 'Chord C, Sagitta H, Radius', badgeText: '1:1 SCALE' },
   ];
 
   const BP_TOOL_MAP = Object.fromEntries(BP_TOOLS.map((t) => [t.id, t]));
@@ -377,8 +377,61 @@
     }
   }
 
+  let _svgSeq = 0;
+
+  function svgArrowHead(fx, fy, tx, ty, color, size) {
+    const col = color || '#475569';
+    const sz = size || 4.2;
+    const dx = tx - fx, dy = ty - fy;
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len, uy = dy / len;
+    const px = -uy, py = ux;
+    const bx = tx - ux * sz, by = ty - uy * sz;
+    const w = sz * 0.46;
+    return `<polygon points="${tx.toFixed(1)},${ty.toFixed(1)} ${(bx + px * w).toFixed(1)},${(by + py * w).toFixed(1)} ${(bx - px * w).toFixed(1)},${(by - py * w).toFixed(1)}" fill="${col}"/>`;
+  }
+
+  function svgDimArrow(x1, y1, x2, y2, color, sw) {
+    const col = color || '#475569';
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${sw || 0.85}"/>`
+      + svgArrowHead(x2, y2, x1, y1, col, 4)
+      + svgArrowHead(x1, y1, x2, y2, col, 4);
+  }
+
+  function svgLeader(fx, fy, tx, ty, color) {
+    const col = color || '#475569';
+    return `<line x1="${fx}" y1="${fy}" x2="${tx}" y2="${ty}" stroke="${col}" stroke-width="0.85"/>`
+      + svgArrowHead(fx, fy, tx, ty, col, 4);
+  }
+
+  function svgDefs(p) {
+    return `<defs>
+      <linearGradient id="${p}-cyl" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#AFC4DA"/><stop offset="28%" stop-color="#F2F7FC"/><stop offset="62%" stop-color="#CFDFEE"/><stop offset="100%" stop-color="#94AEC9"/>
+      </linearGradient>
+      <linearGradient id="${p}-cyl-diag" x1="15%" y1="0%" x2="85%" y2="100%">
+        <stop offset="0%" stop-color="#B3C7DC"/><stop offset="32%" stop-color="#F4F8FC"/><stop offset="68%" stop-color="#CBDCEB"/><stop offset="100%" stop-color="#92ACC7"/>
+      </linearGradient>
+      <linearGradient id="${p}-bore" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#64748B"/><stop offset="55%" stop-color="#94A3B8"/><stop offset="100%" stop-color="#CBD5E1"/>
+      </linearGradient>
+      <linearGradient id="${p}-top" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#F5F9FD"/><stop offset="100%" stop-color="#DCE8F5"/>
+      </linearGradient>
+      <linearGradient id="${p}-left" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#DCE8F5"/><stop offset="100%" stop-color="#B9CEE4"/>
+      </linearGradient>
+      <linearGradient id="${p}-right" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#C2D5E9"/><stop offset="100%" stop-color="#9AB4CF"/>
+      </linearGradient>
+      <linearGradient id="${p}-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FEF3C7"/><stop offset="100%" stop-color="#FDE68A"/>
+      </linearGradient>
+    </defs>`;
+  }
+
   function renderMiniSchematic(id) {
-    const ink = '#1E293B', fill = '#E2EDF8', accent = '#0284C7';
+    const ink = '#1E293B', fill = '#DCE8F5', accent = '#0284C7';
     let body = '';
     if (id === 'stair-stringer') {
       body = `<path d="M5 24 L5 19 L12 19 L12 14 L19 14 L19 9 L26 9 L26 4 L35 4 L35 9 L14 24 Z" fill="${fill}" stroke="${ink}" stroke-width="1.4" stroke-linejoin="round"/><line x1="5" y1="24" x2="26" y2="4" stroke="${accent}" stroke-width="1" stroke-dasharray="2 1.5"/>`;
@@ -389,23 +442,22 @@
       }).join('');
       body = `<circle cx="20" cy="14" r="10.5" fill="${fill}" stroke="${ink}" stroke-width="1.4"/><circle cx="20" cy="14" r="2.6" fill="#FFF" stroke="${ink}" stroke-width="1.3"/>${sp}<path d="M27 6 A10 10 0 0 1 30 14" fill="none" stroke="${accent}" stroke-width="1.4"/>`;
     } else if (id === 'steel-spine-stair') {
-      const tr = [0, 1, 2, 3].map((i) => `<line x1="${7 + i * 6.5}" y1="${20 - i * 4.5}" x2="${14 + i * 6.5}" y2="${20 - i * 4.5}" stroke="${accent}" stroke-width="1.6"/>`).join('');
-      body = `<line x1="6" y1="23" x2="32" y2="5" stroke="${ink}" stroke-width="3.2" stroke-linecap="round"/>${tr}`;
+      const tr = [0, 1, 2, 3].map((i) => `<rect x="${6 + i * 6.5}" y="${18.5 - i * 4.3}" width="9" height="2.4" fill="#FFF" stroke="${ink}" stroke-width="1"/>`).join('');
+      body = `<polygon points="5,23 31,6 34,9 8,25" fill="#94AEC9" stroke="${ink}" stroke-width="1.2"/>${tr}`;
     } else if (id === 'baluster-spacing') {
-      const bs = [8, 14, 20, 26, 32].map((x) => `<line x1="${x}" y1="6" x2="${x}" y2="22" stroke="${ink}" stroke-width="1.3"/>`).join('');
-      body = `<line x1="4" y1="6" x2="36" y2="6" stroke="${ink}" stroke-width="2"/><line x1="4" y1="22" x2="36" y2="22" stroke="${ink}" stroke-width="2"/>${bs}<circle cx="17" cy="14" r="2.2" fill="none" stroke="${accent}" stroke-width="1.2"/>`;
+      const bs = [12, 17, 22, 27].map((x) => `<line x1="${x}" y1="7" x2="${x}" y2="21" stroke="${ink}" stroke-width="1.2"/>`).join('');
+      body = `<rect x="4" y="5" width="3.5" height="19" fill="#B9CEE4" stroke="${ink}" stroke-width="1.2"/><rect x="32.5" y="5" width="3.5" height="19" fill="#B9CEE4" stroke="${ink}" stroke-width="1.2"/><line x1="7.5" y1="7" x2="32.5" y2="7" stroke="${ink}" stroke-width="1.8"/><line x1="7.5" y1="21" x2="32.5" y2="21" stroke="${ink}" stroke-width="1.8"/>${bs}<circle cx="19.5" cy="14" r="2.1" fill="#FEF3C7" stroke="#B45309" stroke-width="1"/>`;
     } else if (id === 'wall-panel') {
-      const ls = [10, 16, 22, 28].map((x) => `<line x1="${x}" y1="4" x2="${x}" y2="24" stroke="${ink}" stroke-width="1"/>`).join('');
-      body = `<rect x="4" y="4" width="32" height="20" fill="${fill}" stroke="${ink}" stroke-width="1.4"/>${ls}<rect x="14" y="9" width="12" height="9" fill="#FFF" stroke="${accent}" stroke-width="1.3"/>`;
+      const boxes = [7, 17, 27].map((x) => `<rect x="${x}" y="6.5" width="6" height="5" fill="#FFF" stroke="${ink}" stroke-width="0.9"/><rect x="${x}" y="16" width="6" height="5.5" fill="#FFF" stroke="${ink}" stroke-width="0.9"/>`).join('');
+      body = `<rect x="4" y="4" width="32" height="20" fill="${fill}" stroke="${ink}" stroke-width="1.3"/><line x1="4" y1="14" x2="36" y2="14" stroke="${ink}" stroke-width="1.1"/>${boxes}`;
     } else if (id === 'pipe-notching') {
-      body = `<rect x="4" y="13" width="32" height="9" rx="2" fill="${fill}" stroke="${ink}" stroke-width="1.4"/><path d="M18 13 L25 4 L32 6 L25 15 Q21.5 17 18 13 Z" fill="#FFF" stroke="${ink}" stroke-width="1.3"/><path d="M18 13 Q21.5 17 25 15" fill="none" stroke="${accent}" stroke-width="1.6"/>`;
+      body = `<path d="M6 19 L30 7 L34 14 L10 26 Z" fill="${fill}" stroke="${ink}" stroke-width="1.3"/><ellipse cx="8" cy="22.5" rx="2.4" ry="4" transform="rotate(-26 8 22.5)" fill="#FFF" stroke="${ink}" stroke-width="1.2"/><path d="M16 14 C19 18, 23 16, 25 9.5 C22 8.5, 18 10.5, 16 14 Z" fill="#94A3B8" stroke="${ink}" stroke-width="1.2"/>`;
     } else if (id === 'hip-roof') {
-      body = `<polygon points="4,22 20,5 36,22" fill="${fill}" stroke="${ink}" stroke-width="1.4"/><line x1="20" y1="5" x2="12" y2="22" stroke="${ink}" stroke-width="1"/><line x1="20" y1="5" x2="28" y2="22" stroke="${ink}" stroke-width="1"/><line x1="20" y1="5" x2="20" y2="22" stroke="${accent}" stroke-width="1.2" stroke-dasharray="2 1"/>`;
+      body = `<polygon points="4,18 15,9 36,12 25,22" fill="${fill}" stroke="${ink}" stroke-width="1.2"/><polygon points="4,18 17,8 24,8 25,22" fill="#EBF3FA" stroke="${ink}" stroke-width="1.2"/><polygon points="24,8 36,12 25,22" fill="#B9CEE4" stroke="${ink}" stroke-width="1.2"/><line x1="17" y1="8" x2="24" y2="8" stroke="${ink}" stroke-width="1.8"/>`;
     } else if (id === 'rafter-birdsmouth') {
-      body = `<rect x="12" y="17" width="8" height="7" fill="${fill}" stroke="${ink}" stroke-width="1.3"/><path d="M5 19 L28 5 L34 9 L20 17 L14 17 L14 21 L7 23 Z" fill="${fill}" stroke="${ink}" stroke-width="1.4"/><circle cx="15" cy="17" r="2.2" fill="none" stroke="${accent}" stroke-width="1.3"/>`;
+      body = `<rect x="13" y="16" width="7" height="8" fill="#B9CEE4" stroke="${ink}" stroke-width="1.2"/><path d="M4 21 L31 5 L35 9.5 L20 18.5 L20 16 L13 16 L13 19.5 L7 23 Z" fill="${fill}" stroke="${ink}" stroke-width="1.3" stroke-linejoin="round"/>`;
     } else if (id === 'deck-plans') {
-      const js = [11, 17, 23, 29].map((x) => `<line x1="${x}" y1="5" x2="${x}" y2="23" stroke="${ink}" stroke-width="1"/>`).join('');
-      body = `<rect x="5" y="5" width="30" height="18" fill="${fill}" stroke="${ink}" stroke-width="1.4"/>${js}<line x1="5" y1="18" x2="35" y2="18" stroke="${accent}" stroke-width="1.4"/>`;
+      body = `<polygon points="5,14 20,7 35,14 20,21" fill="${fill}" stroke="${ink}" stroke-width="1.3"/><line x1="10" y1="11.7" x2="25" y2="18.7" stroke="${ink}" stroke-width="0.9"/><line x1="15" y1="9.3" x2="30" y2="16.3" stroke="${ink}" stroke-width="0.9"/><line x1="9" y1="17" x2="9" y2="23" stroke="${ink}" stroke-width="1.6"/><line x1="20" y1="21" x2="20" y2="26" stroke="${ink}" stroke-width="1.6"/><line x1="31" y1="17" x2="31" y2="23" stroke="${ink}" stroke-width="1.6"/>`;
     } else {
       body = `<rect x="6" y="6" width="28" height="16" rx="2" fill="${fill}" stroke="${ink}" stroke-width="1.4"/><line x1="6" y1="22" x2="34" y2="6" stroke="${accent}" stroke-width="1.2" stroke-dasharray="2 1.5"/>`;
     }
@@ -413,281 +465,556 @@
   }
 
   function renderCardSchematic(id) {
-    const ink = '#334155', dark = '#1E293B', shade = '#DCE8F5', shadeDeep = '#C7DAEE', light = '#F1F5F9', dim = '#475569', accent = '#0284C7';
+    const p = `s3g-${++_svgSeq}`;
+    const dark = '#1E293B', ink = '#334155', dim = '#475569', wit = '#64748B', accent = '#0284C7';
+    const font = 'Inter, -apple-system, BlinkMacSystemFont, sans-serif';
     let inner = '';
+
     if (id === 'pipe-notching') {
       inner = `<g>
-        <path d="M46 78 L156 30 L172 52 L62 100 Z" fill="${shade}" stroke="${dark}" stroke-width="1.4"/>
-        <ellipse cx="54" cy="89" rx="11" ry="16" transform="rotate(-24 54 89)" fill="${light}" stroke="${dark}" stroke-width="1.4"/>
-        <ellipse cx="54" cy="89" rx="7" ry="11" transform="rotate(-24 54 89)" fill="#FFF" stroke="${ink}" stroke-width="1.1"/>
-        <ellipse cx="164" cy="41" rx="10" ry="15" transform="rotate(-24 164 41)" fill="${shadeDeep}" stroke="${dark}" stroke-width="1.4"/>
-        <path d="M90 59 Q106 67 125 44 Q112 37 90 59 Z" fill="#FFF" stroke="${dark}" stroke-width="1.5"/>
-        <path d="M90 59 Q108 72 125 44" fill="none" stroke="${accent}" stroke-width="1.8"/>
-        <line x1="94" y1="32" x2="104" y2="50" stroke="${dim}" stroke-width="0.9"/>
-        <text x="86" y="27" fill="${dark}" font-size="9.5" font-weight="600" font-family="sans-serif">Angle θ</text>
-        <line x1="34" y1="88" x2="45" y2="92" stroke="${dim}" stroke-width="0.9"/>
-        <text x="20" y="96" fill="${dark}" font-size="9.5" font-weight="600" font-family="sans-serif">OD</text>
-        <line x1="126" y1="68" x2="148" y2="79" stroke="${dim}" stroke-width="0.9"/>
-        <text x="150" y="83" fill="${dark}" font-size="9.5" font-weight="600" font-family="sans-serif">Depth d</text>
+        <path d="M51.3 79.1 L167.3 19.1 A10.5 19 -27.35 0 1 184.7 52.9 L68.7 112.9 Z" fill="url(#${p}-cyl-diag)" stroke="${dark}" stroke-width="1.35" stroke-linejoin="round"/>
+        <line x1="56" y1="84" x2="171" y2="24.5" stroke="#FFFFFF" stroke-width="1.2" opacity="0.65"/>
+        <path d="M99 54.4 C109 42.5, 126 34.5, 138 34.3 C127 61.5, 108 71.5, 99 54.4 Z" fill="url(#${p}-bore)" stroke="${dark}" stroke-width="1.35"/>
+        <path d="M101.8 55.8 C110.5 45.8, 125 38.6, 135.5 37.8" fill="none" stroke="#E2E8F0" stroke-width="1.1"/>
+        <path d="M99 54.4 C108 71.5, 127 61.5, 138 34.3" fill="none" stroke="#F8FAFC" stroke-width="2.2"/>
+        <path d="M99 54.4 C108 71.5, 127 61.5, 138 34.3" fill="none" stroke="${dark}" stroke-width="1.4"/>
+        <ellipse cx="60" cy="96" rx="10.5" ry="19" transform="rotate(-27.35 60 96)" fill="#E2EDF8" stroke="${dark}" stroke-width="1.35"/>
+        <ellipse cx="60" cy="96" rx="7.6" ry="14.2" transform="rotate(-27.35 60 96)" fill="url(#${p}-bore)" stroke="${ink}" stroke-width="1.1"/>
+        <line x1="50" y1="79.5" x2="33" y2="88.3" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="67.4" y1="113.2" x2="50.4" y2="122" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(36.5, 86.5, 53.9, 120.2, dim)}
+        <text x="27" y="109" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="end">OD</text>
+        <line x1="117" y1="49" x2="104" y2="22" stroke="${wit}" stroke-width="0.8" stroke-dasharray="2.5 2"/>
+        <line x1="117" y1="49" x2="140" y2="37" stroke="${wit}" stroke-width="0.8" stroke-dasharray="2.5 2"/>
+        <path d="M108.5 31 A20 20 0 0 1 131 41.5" fill="none" stroke="${accent}" stroke-width="1.1"/>
+        <text x="99" y="19" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="middle">Angle θ</text>
+        <line x1="138" y1="34.3" x2="158" y2="45" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="117" y1="62.5" x2="144" y2="77" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(154, 43, 140, 74.8, dim)}
+        <text x="152" y="83" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">Depth d</text>
       </g>`;
     } else if (id === 'stair-stringer') {
+      const caps = [[60, 98, 25], [83, 80, 25], [106, 62, 25], [129, 44, 25], [152, 26, 25]]
+        .map(([tx, ty, tw]) => `<rect x="${tx}" y="${ty - 2.6}" width="${tw}" height="2.6" rx="0.6" fill="#B9CEE4" stroke="${dark}" stroke-width="0.95"/>`).join('');
       inner = `<g>
-        <line x1="22" y1="108" x2="196" y2="108" stroke="${dim}" stroke-width="1"/>
-        <path d="M44 108 L44 92 L68 92 L68 76 L92 76 L92 60 L116 60 L116 44 L140 44 L140 28 L164 28 L164 42 L74 108 Z" fill="${shade}" stroke="${dark}" stroke-width="1.5" stroke-linejoin="round"/>
-        <line x1="44" y1="108" x2="140" y2="28" stroke="${accent}" stroke-width="1.1" stroke-dasharray="4 2.5"/>
-        <path d="M84 108 A40 40 0 0 0 74 84" fill="none" stroke="${ink}" stroke-width="1"/>
-        <text x="90" y="101" fill="${dark}" font-size="9.5" font-weight="600" font-family="sans-serif">Pitch Angle θ</text>
-        <line x1="68" y1="58" x2="92" y2="58" stroke="${dim}" stroke-width="0.9"/>
-        <text x="80" y="53" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">Run G</text>
-        <line x1="34" y1="92" x2="34" y2="108" stroke="${dim}" stroke-width="0.9"/>
-        <text x="12" y="103" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">Rise R</text>
-        <line x1="176" y1="28" x2="176" y2="108" stroke="${dim}" stroke-width="1"/>
-        <line x1="168" y1="28" x2="180" y2="28" stroke="${dim}" stroke-width="0.9"/>
-        <text x="180" y="72" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">Rise H</text>
+        <line x1="26" y1="116" x2="206" y2="116" stroke="${wit}" stroke-width="0.9"/>
+        <path d="M62 96 L85 96 L85 78 L108 78 L108 60 L131 60 L131 42 L154 42 L154 24 L177 24 L181 21 L181 39 L93 113 L88 116 L62 116 Z" fill="url(#${p}-right)" stroke="${ink}" stroke-width="0.9" stroke-linejoin="round"/>
+        <path d="M62 116 L62 98 L85 98 L85 80 L108 80 L108 62 L131 62 L131 44 L154 44 L154 26 L177 26 L177 43 L88 116 Z" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.4" stroke-linejoin="round"/>
+        ${caps}
+        <line x1="62" y1="98" x2="154" y2="26" stroke="${accent}" stroke-width="1" stroke-dasharray="3.5 2"/>
+        <line x1="46" y1="98" x2="60" y2="98" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(50, 98, 50, 116, dim)}
+        <text x="44" y="110" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="end">Rise R</text>
+        <line x1="85" y1="53" x2="85" y2="77" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="108" y1="53" x2="108" y2="60" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(85, 56, 108, 56, dim)}
+        <text x="96.5" y="50" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="middle">Run G</text>
+        <path d="M111 116 A24 24 0 0 0 104 102.5" fill="none" stroke="${accent}" stroke-width="1.15"/>
+        <text x="115" y="110" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">Pitch Angle θ</text>
+        <line x1="179" y1="26" x2="196" y2="26" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(191, 26, 191, 116, dim)}
+        <text x="196" y="74" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">Rise H</text>
       </g>`;
     } else if (id === 'spiral-stair') {
-      const steps = Array.from({ length: 10 }, (_, i) => {
-        const a1 = ((-130 + i * 26) * Math.PI) / 180, a2 = ((-130 + (i + 1) * 26) * Math.PI) / 180, yOff = i * 3.4;
-        const x1 = (102 + Math.cos(a1) * 44).toFixed(1), y1 = (88 - yOff + Math.sin(a1) * 22).toFixed(1);
-        const x2 = (102 + Math.cos(a2) * 44).toFixed(1), y2 = (88 - yOff + Math.sin(a2) * 22).toFixed(1);
-        return `<polygon points="102,${(88 - yOff).toFixed(1)} ${x1},${y1} ${x2},${y2}" fill="${i % 2 === 0 ? shade : '#FFF'}" stroke="${dark}" stroke-width="1.1"/>`;
-      }).join('');
+      const cx = 114, rx = 50, ry = 23, thk = 3.8;
+      const treadDefs = Array.from({ length: 11 }, (_, i) => {
+        const deg1 = 115 + i * 24.5, deg2 = deg1 + 23, yTop = 104 - i * 6.8;
+        const midSin = Math.sin(((deg1 + deg2) * 0.5 * Math.PI) / 180);
+        return { i, deg1, deg2, yTop, behind: midSin < -0.05 };
+      });
+      const drawTread = (t) => {
+        const a1 = (t.deg1 * Math.PI) / 180, a2 = (t.deg2 * Math.PI) / 180, am = ((t.deg1 + t.deg2) * 0.5 * Math.PI) / 180;
+        const rIn = 5.4;
+        const ix1 = cx + Math.cos(a1) * rIn, iy1 = t.yTop + Math.sin(a1) * (rIn * 0.46);
+        const ix2 = cx + Math.cos(a2) * rIn, iy2 = t.yTop + Math.sin(a2) * (rIn * 0.46);
+        const ox1 = cx + Math.cos(a1) * rx, oy1 = t.yTop + Math.sin(a1) * ry;
+        const oxm = cx + Math.cos(am) * rx, oym = t.yTop + Math.sin(am) * ry;
+        const ox2 = cx + Math.cos(a2) * rx, oy2 = t.yTop + Math.sin(a2) * ry;
+        return `<g>
+          <path d="M ${ox1.toFixed(1)} ${oy1.toFixed(1)} Q ${oxm.toFixed(1)} ${oym.toFixed(1)} ${ox2.toFixed(1)} ${oy2.toFixed(1)} L ${ox2.toFixed(1)} ${(oy2 + thk).toFixed(1)} Q ${oxm.toFixed(1)} ${(oym + thk).toFixed(1)} ${ox1.toFixed(1)} ${(oy1 + thk).toFixed(1)} Z" fill="url(#${p}-right)" stroke="${dark}" stroke-width="0.95" stroke-linejoin="round"/>
+          <polygon points="${ix1.toFixed(1)},${iy1.toFixed(1)} ${ox1.toFixed(1)},${oy1.toFixed(1)} ${ox1.toFixed(1)},${(oy1 + thk).toFixed(1)} ${ix1.toFixed(1)},${(iy1 + thk).toFixed(1)}" fill="url(#${p}-left)" stroke="${dark}" stroke-width="0.95" stroke-linejoin="round"/>
+          <path d="M ${ix1.toFixed(1)} ${iy1.toFixed(1)} L ${ox1.toFixed(1)} ${oy1.toFixed(1)} Q ${oxm.toFixed(1)} ${oym.toFixed(1)} ${ox2.toFixed(1)} ${oy2.toFixed(1)} L ${ix2.toFixed(1)} ${iy2.toFixed(1)} Z" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.05" stroke-linejoin="round"/>
+        </g>`;
+      };
+      const rear = treadDefs.filter((t) => t.behind).map(drawTread).join('');
+      const front = treadDefs.filter((t) => !t.behind).map(drawTread).join('');
       inner = `<g>
-        <ellipse cx="102" cy="74" rx="46" ry="28" fill="${light}" stroke="${ink}" stroke-width="1.2"/>
-        ${steps}
-        <rect x="98" y="22" width="8" height="86" fill="${shadeDeep}" stroke="${dark}" stroke-width="1.4"/>
-        <ellipse cx="102" cy="22" rx="4" ry="2" fill="#FFF" stroke="${dark}" stroke-width="1.1"/>
-        <line x1="56" y1="112" x2="148" y2="112" stroke="${dim}" stroke-width="0.9"/>
-        <text x="102" y="123" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">Diameter D</text>
-        <line x1="158" y1="42" x2="158" y2="86" stroke="${accent}" stroke-width="1"/>
-        <text x="163" y="67" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">Rise H</text>
-        <text x="138" y="28" fill="${dark}" font-size="8.5" font-weight="600" font-family="sans-serif">Step Angle θ</text>
+        <ellipse cx="${cx}" cy="117" rx="12" ry="5.2" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.2"/>
+        ${rear}
+        <path d="M ${cx - 5.4} 20 L ${cx - 5.4} 115 A 5.4 2.5 0 0 0 ${cx + 5.4} 115 L ${cx + 5.4} 20 Z" fill="url(#${p}-cyl)" stroke="${dark}" stroke-width="1.3"/>
+        <ellipse cx="${cx}" cy="20" rx="5.4" ry="2.4" fill="#F8FAFC" stroke="${dark}" stroke-width="1.2"/>
+        ${front}
+        <line x1="64" y1="88" x2="54" y2="112" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="114" y1="118" x2="104" y2="128" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(57, 108, 105, 126, dim)}
+        <text x="53" y="122" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="end">Diameter D</text>
+        <path d="M138 24 A32 16 0 0 1 156 33" fill="none" stroke="${accent}" stroke-width="1.15"/>
+        ${svgLeader(166, 26, 150, 29, dim)}
+        <text x="169" y="29" fill="${dark}" font-size="9" font-weight="600" font-family="${font}">Step Angle θ</text>
+        <line x1="164" y1="45" x2="182" y2="45" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="160" y1="68" x2="182" y2="68" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(178, 45, 178, 68, dim)}
+        <text x="183" y="60" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">Rise H</text>
+        ${svgLeader(146, 98, 121, 98, dim)}
+        <text x="149" y="101" fill="${dark}" font-size="9" font-weight="600" font-family="${font}">Center Post</text>
+      </g>`;
+    } else if (id === 'baluster-spacing') {
+      const posts = [32, 194].map((nx) => `<g>
+        <polygon points="${nx + 14},30 ${nx + 18},27 ${nx + 18},112 ${nx + 14},115" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1"/>
+        <rect x="${nx}" y="30" width="14" height="85" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.35"/>
+        <polygon points="${nx - 2},30 ${nx + 7},24 ${nx + 19},24 ${nx + 16},30" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.2"/>
+        <rect x="${nx - 1.5}" y="109" width="17" height="6" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.1"/>
+      </g>`).join('');
+      const bs = [64, 83, 102, 121, 140, 159, 178].map((sx) => `<g>
+        <rect x="${sx + 2.5}" y="44.5" width="2.2" height="53.5" fill="#9AB4CF" stroke="${dark}" stroke-width="0.7"/>
+        <rect x="${sx - 2.5}" y="44.5" width="5" height="53.5" fill="#F8FAFC" stroke="${dark}" stroke-width="1.1"/>
+      </g>`).join('');
+      inner = `<g>
+        ${posts}
+        <polygon points="46,38 50,35 198,35 194,38" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1"/>
+        <rect x="46" y="38" width="148" height="6.5" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.3"/>
+        <polygon points="46,98 50,95.5 198,95.5 194,98" fill="url(#${p}-top)" stroke="${dark}" stroke-width="0.9"/>
+        <rect x="46" y="98" width="148" height="6" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.3"/>
+        ${bs}
+        <circle cx="111.5" cy="72" r="7.2" fill="url(#${p}-amber)" stroke="#B45309" stroke-width="1.35"/>
+        <text x="111.5" y="74.6" fill="#92400E" font-size="6.8" font-weight="800" font-family="${font}" text-anchor="middle">&lt;4&quot;</text>
+        <line x1="46" y1="15" x2="46" y2="35" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="194" y1="15" x2="194" y2="35" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(46, 19, 194, 19, dim)}
+        <text x="120" y="13.5" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="middle">Clear Span L</text>
+        <line x1="83" y1="104" x2="83" y2="124" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="102" y1="104" x2="102" y2="124" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(83, 120, 102, 120, accent)}
+        <text x="148" y="123" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="middle">Equal OC · Gap &lt; 4&quot;</text>
+      </g>`;
+    } else if (id === 'wall-panel') {
+      const up = [43, 155].map((bx) => `<rect x="${bx}" y="33" width="33" height="31" fill="#F8FAFC" stroke="${ink}" stroke-width="1.1"/><rect x="${bx + 3.5}" y="36.5" width="26" height="24" fill="#EBF3FA" stroke="${wit}" stroke-width="0.8"/>`).join('');
+      const lo = [42, 80, 118, 156].map((bx) => `<rect x="${bx}" y="79" width="32" height="21" fill="#F8FAFC" stroke="${ink}" stroke-width="1.1"/><rect x="${bx + 3}" y="82" width="26" height="15" fill="url(#${p}-left)" stroke="${wit}" stroke-width="0.75"/>`).join('');
+      inner = `<g>
+        <rect x="34" y="22" width="164" height="90" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.45"/>
+        <rect x="34" y="22" width="164" height="5.5" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.1"/>
+        <rect x="34" y="70" width="164" height="5" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.15"/>
+        <rect x="34" y="104" width="164" height="8" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.15"/>
+        ${up}
+        <rect x="85" y="33" width="61" height="31" fill="#FFF" stroke="${accent}" stroke-width="1.35"/>
+        <line x1="115.5" y1="33" x2="115.5" y2="64" stroke="${accent}" stroke-width="0.85"/>
+        <line x1="85" y1="48.5" x2="146" y2="48.5" stroke="${accent}" stroke-width="0.85"/>
+        <text x="115.5" y="45" fill="${accent}" font-size="8" font-weight="700" font-family="${font}" text-anchor="middle">Opening</text>
+        ${lo}
+        <line x1="43" y1="13" x2="43" y2="21" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="76" y1="13" x2="76" y2="21" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(43, 16, 76, 16, accent)}
+        <text x="116" y="16" fill="${dark}" font-size="9" font-weight="600" font-family="${font}">Equal Panel / Stile</text>
+        <line x1="34" y1="114" x2="34" y2="127" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="198" y1="114" x2="198" y2="127" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(34, 123, 198, 123, dim)}
+        <text x="116" y="135" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="middle">Wall Width W</text>
+        <line x1="200" y1="22" x2="213" y2="22" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="200" y1="112" x2="213" y2="112" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(209, 22, 209, 112, dim)}
+        <text x="215" y="70" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">H</text>
       </g>`;
     } else if (id === 'steel-spine-stair') {
       const treads = [0, 1, 2, 3, 4].map((i) => {
-        const tx = 48 + i * 24, ty = 90 - i * 15;
-        return `<path d="M${tx + 12} ${ty + 10} L${tx + 12} ${ty} L${tx + 24} ${ty}" fill="none" stroke="${dark}" stroke-width="1.3"/><rect x="${tx}" y="${ty - 4}" width="28" height="4.5" fill="#FFF" stroke="${dark}" stroke-width="1.2"/>`;
+        const bx = 62 + i * 22.5, by = 99 - i * 16.5;
+        return `<g>
+          <polygon points="${bx},${by + 7} ${bx + 12},${by - 2} ${bx + 12},${by - 7} ${bx},${by - 7}" fill="#94AEC9" stroke="${dark}" stroke-width="1.1" stroke-linejoin="round"/>
+          <polygon points="${bx - 13},${by - 7} ${bx - 4},${by - 12.5} ${bx + 24},${by - 12.5} ${bx + 15},${by - 7}" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.15" stroke-linejoin="round"/>
+          <rect x="${bx - 13}" y="${by - 7}" width="28" height="3.8" fill="#F8FAFC" stroke="${dark}" stroke-width="1.15"/>
+          <polygon points="${bx + 15},${by - 7} ${bx + 24},${by - 12.5} ${bx + 24},${by - 8.7} ${bx + 15},${by - 3.2}" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.1" stroke-linejoin="round"/>
+        </g>`;
       }).join('');
       inner = `<g>
-        <line x1="18" y1="108" x2="200" y2="108" stroke="${dim}" stroke-width="1"/>
-        <path d="M40 108 L158 26 L174 26 L174 38 L62 108 Z" fill="${shadeDeep}" stroke="${dark}" stroke-width="1.5"/>
+        <line x1="26" y1="116" x2="206" y2="116" stroke="${wit}" stroke-width="0.9"/>
+        <polygon points="44,116 66,116 74,110 52,110" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.2"/>
+        <rect x="44" y="116" width="22" height="3" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1"/>
+        <polygon points="50,113 158,31 169,31 61,113" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.25" stroke-linejoin="round"/>
+        <polygon points="61,113 169,31 169,43 68,116 54,116 54,113" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.35" stroke-linejoin="round"/>
+        <polygon points="169,24 175,20 175,45 169,49" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.25"/>
+        <circle cx="172" cy="28" r="1.2" fill="${dark}"/><circle cx="172" cy="40" r="1.2" fill="${dark}"/>
         ${treads}
-        <line x1="158" y1="26" x2="158" y2="62" stroke="${accent}" stroke-width="1" stroke-dasharray="3 2"/>
-        <text x="163" y="60" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">HSS Spine</text>
-        <text x="108" y="122" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">Angle θ · Weld Cut Jig</text>
-      </g>`;
-    } else if (id === 'baluster-spacing') {
-      const bs = [56, 78, 100, 122, 144, 166].map((x) => `<rect x="${x - 3}" y="39" width="6" height="53" fill="#FFF" stroke="${dark}" stroke-width="1.1"/>`).join('');
-      inner = `<g>
-        <rect x="24" y="24" width="14" height="84" fill="${shadeDeep}" stroke="${dark}" stroke-width="1.4"/>
-        <rect x="182" y="24" width="14" height="84" fill="${shadeDeep}" stroke="${dark}" stroke-width="1.4"/>
-        <rect x="38" y="32" width="144" height="7" fill="${shade}" stroke="${dark}" stroke-width="1.3"/>
-        <rect x="38" y="92" width="144" height="7" fill="${shade}" stroke="${dark}" stroke-width="1.3"/>
-        ${bs}
-        <circle cx="89" cy="65" r="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.3"/>
-        <text x="89" y="68" fill="#92400E" font-size="8" font-weight="700" text-anchor="middle" font-family="monospace">&lt;4&quot;</text>
-        <line x1="38" y1="16" x2="182" y2="16" stroke="${dim}" stroke-width="1"/>
-        <text x="110" y="12" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">Opening Span L · Equal OC</text>
-      </g>`;
-    } else if (id === 'wall-panel') {
-      const ls = [50, 70, 90, 110, 130, 150, 170].map((x) => `<line x1="${x}" y1="22" x2="${x}" y2="104" stroke="${ink}" stroke-width="1"/>`).join('');
-      inner = `<g>
-        <rect x="30" y="22" width="160" height="82" fill="${shade}" stroke="${dark}" stroke-width="1.4"/>
-        ${ls}
-        <rect x="82" y="38" width="52" height="36" fill="#FFF" stroke="${accent}" stroke-width="1.4"/>
-        <line x1="82" y1="38" x2="134" y2="74" stroke="${accent}" stroke-width="0.8" stroke-dasharray="3 2"/>
-        <text x="108" y="59" fill="${dark}" font-size="8.5" font-weight="600" text-anchor="middle" font-family="sans-serif">Opening</text>
-        <line x1="30" y1="115" x2="190" y2="115" stroke="${dim}" stroke-width="0.9"/>
-        <text x="110" y="126" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">Wall Width W × Height H</text>
+        <path d="M98 116 A26 26 0 0 0 90 99" fill="none" stroke="${accent}" stroke-width="1.15"/>
+        <text x="103" y="110" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">Pitch θ</text>
+        ${svgLeader(135, 92, 118, 79, dim)}
+        <text x="138" y="96" fill="${dark}" font-size="9" font-weight="600" font-family="${font}">HSS Spine</text>
+        <line x1="178" y1="22" x2="196" y2="22" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(191, 22, 191, 116, dim)}
+        <text x="196" y="72" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">Rise H</text>
       </g>`;
     } else if (id === 'hip-roof') {
-      const cs = [90, 110, 130].map((x) => `<line x1="${x}" y1="34" x2="${x}" y2="96" stroke="${ink}" stroke-width="0.95"/>`).join('');
+      const lj = [0.25, 0.5, 0.75].map((t) => {
+        const ex = 30 + t * 44, ey = 74 + t * 18.4, hx = 30 + t * 65, hy = 74 - t * 39;
+        return `<line x1="${hx}" y1="${hy}" x2="${ex}" y2="${ey}" stroke="${dark}" stroke-width="2.4"/><line x1="${hx}" y1="${hy}" x2="${ex}" y2="${ey}" stroke="#E2EDF8" stroke-width="1.1"/>`;
+      }).join('');
+      const cm = [0.18, 0.44, 0.7, 0.92].map((t) => {
+        const rx = 95 + t * 50, ry = 35 - t * 22, fx = 68 + t * 45, fy = 90 + t * 18.8;
+        return `<line x1="${rx}" y1="${ry}" x2="${fx}" y2="${fy}" stroke="${dark}" stroke-width="2.6"/><line x1="${rx}" y1="${ry}" x2="${fx}" y2="${fy}" stroke="#EBF3FA" stroke-width="1.2"/>`;
+      }).join('');
+      const rj = [0.25, 0.5, 0.75].map((t, idx) => {
+        const fx = 116 + t * 90, fy = 110 - t * 40, hx = idx === 1 ? 145 : idx === 0 ? 131 : 175, hy = idx === 1 ? 13 : idx === 0 ? 60 : 41;
+        return `<line x1="${hx}" y1="${hy}" x2="${fx}" y2="${fy}" stroke="${dark}" stroke-width="2.5"/><line x1="${hx}" y1="${hy}" x2="${fx}" y2="${fy}" stroke="#D5E3F2" stroke-width="1.1"/>`;
+      }).join('');
       inner = `<g>
-        <polygon points="28,84 74,34 146,34 192,84 110,108" fill="${shade}" stroke="${dark}" stroke-width="1.4"/>
-        <line x1="74" y1="34" x2="146" y2="34" stroke="${dark}" stroke-width="2.2"/>
-        <line x1="28" y1="84" x2="74" y2="34" stroke="${accent}" stroke-width="1.6"/>
-        <line x1="192" y1="84" x2="146" y2="34" stroke="${accent}" stroke-width="1.6"/>
-        <line x1="110" y1="108" x2="74" y2="34" stroke="${dark}" stroke-width="1.3"/>
-        <line x1="110" y1="108" x2="146" y2="34" stroke="${dark}" stroke-width="1.3"/>
-        ${cs}
-        <text x="44" y="34" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">Pitch θ</text>
-        <text x="150" y="30" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">Span L</text>
-        <text x="110" y="123" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">Hip · Common · Jack Rafters</text>
+        <polygon points="30,74 95,35 120,34" fill="#EDF4FB"/>
+        <polygon points="30,74 95,35 145,13 116,110" fill="url(#${p}-top)" opacity="0.8"/>
+        <polygon points="116,110 145,13 206,70" fill="url(#${p}-right)" opacity="0.65"/>
+        <line x1="120" y1="34" x2="30" y2="74" stroke="${ink}" stroke-width="1.2"/>
+        <line x1="120" y1="34" x2="206" y2="70" stroke="${ink}" stroke-width="1.2"/>
+        <line x1="95" y1="35" x2="120" y2="34" stroke="${ink}" stroke-width="1.4"/>
+        <polygon points="46,74 116,103 190,70 120,41" fill="none" stroke="${accent}" stroke-width="0.95" stroke-dasharray="3.5 2"/>
+        ${lj}${cm}${rj}
+        <polygon points="95,33 97,36 32,76 30,73" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.25"/>
+        <polygon points="143.5,13 147,14 118,110.5 114.5,109.5" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.3"/>
+        <polygon points="145,11.5 147,14.5 207,71 205,68.5" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.25"/>
+        <polygon points="94,33.5 145,11 146,15 95,37.5" fill="#94AEC9" stroke="${dark}" stroke-width="1.35"/>
+        <polygon points="30,74 116,110 116,114.5 30,78.5" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.35"/>
+        <polygon points="116,110 206,70 206,74.5 116,114.5" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.35"/>
+        <line x1="30" y1="80" x2="21" y2="87" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="116" y1="116" x2="107" y2="123" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(23.5, 85, 109.5, 121, dim)}
+        <text x="56" y="114" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="end">Span L</text>
+        <text x="40" y="34" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">Pitch θ</text>
+        ${svgLeader(62, 36, 73, 47, dim)}
+        ${svgLeader(182, 105, 164, 92, dim)}
+        <text x="150" y="116" fill="${dark}" font-size="9" font-weight="600" font-family="${font}">Hip &amp; Overhang</text>
       </g>`;
     } else if (id === 'rafter-birdsmouth') {
       inner = `<g>
-        <rect x="64" y="68" width="28" height="36" fill="${shadeDeep}" stroke="${dark}" stroke-width="1.4"/>
-        <path d="M28 86 L168 20 L184 36 L92 80 L92 68 L72 68 L72 82 L38 98 Z" fill="${shade}" stroke="${dark}" stroke-width="1.5" stroke-linejoin="round"/>
-        <circle cx="82" cy="72" r="17" fill="none" stroke="${accent}" stroke-width="1.3" stroke-dasharray="3.5 2"/>
-        <text x="116" y="84" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">Seat Cut · HAP</text>
-        <text x="158" y="60" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">Pitch θ</text>
-        <text x="110" y="122" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">1:1 Birdsmouth Cut Jig</text>
+        <rect x="82" y="92" width="28" height="30" fill="#EBF3FA" stroke="${dark}" stroke-width="1.3"/>
+        <rect x="82" y="83" width="28" height="9" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.3"/>
+        <line x1="82" y1="83" x2="110" y2="92" stroke="${wit}" stroke-width="0.7"/><line x1="110" y1="83" x2="82" y2="92" stroke="${wit}" stroke-width="0.7"/>
+        <rect x="82" y="74" width="28" height="9" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.35"/>
+        <line x1="82" y1="74" x2="110" y2="83" stroke="${wit}" stroke-width="0.7"/><line x1="110" y1="74" x2="82" y2="83" stroke="${wit}" stroke-width="0.7"/>
+        <polygon points="36,78 180,6 185,4.5 41,76.5" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1" stroke-linejoin="round"/>
+        <polygon points="36,78 180,6 180,33 98,74 82,74 82,82 36,105" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.45" stroke-linejoin="round"/>
+        <polyline points="82,82 82,74 98,74" fill="none" stroke="${accent}" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="42" y1="93" x2="176" y2="26" stroke="#64748B" stroke-width="0.85" stroke-dasharray="3.5 2"/>
+        <line x1="56" y1="55" x2="80" y2="55" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="56" y1="74" x2="80" y2="74" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(61, 55, 61, 74, accent)}
+        <text x="57" y="67" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="end">HAP</text>
+        ${svgLeader(128, 79, 93, 75, dim)}
+        <text x="131" y="82" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">Seat Cut</text>
+        <line x1="126" y1="60" x2="176" y2="60" stroke="${wit}" stroke-width="0.8" stroke-dasharray="2.5 2"/>
+        <path d="M158 60 A32 32 0 0 0 153 46.5" fill="none" stroke="${accent}" stroke-width="1.15"/>
+        <text x="163" y="55" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">Pitch θ</text>
+        <text x="148" y="109" fill="${dark}" font-size="9" font-weight="600" font-family="${font}">1/3 Depth Check</text>
+        ${svgLeader(145, 105, 126, 52, wit)}
       </g>`;
     } else if (id === 'deck-plans') {
-      const js = [50, 70, 90, 110, 130, 150, 170].map((x) => `<line x1="${x}" y1="24" x2="${x}" y2="98" stroke="${ink}" stroke-width="1"/>`).join('');
-      const ps = [52, 110, 168].map((cx) => `<circle cx="${cx}" cy="77.5" r="5.5" fill="#FFF" stroke="${dark}" stroke-width="1.3"/>`).join('');
+      const piers = [0.08, 0.5, 0.92].map((t) => {
+        const px = 94.4 + t * 92, py = 81 - t * 30;
+        return `<g>
+          <path d="M ${px - 6.5} ${py + 21} L ${px - 6.5} ${py + 27} A 6.5 2.8 0 0 0 ${px + 6.5} ${py + 27} L ${px + 6.5} ${py + 21} Z" fill="url(#${p}-cyl)" stroke="${dark}" stroke-width="1.1"/>
+          <ellipse cx="${px}" cy="${py + 21}" rx="6.5" ry="2.8" fill="#E2E8F0" stroke="${dark}" stroke-width="1.1"/>
+          <rect x="${px - 3}" y="${py + 5}" width="6" height="16" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.15"/>
+        </g>`;
+      }).join('');
+      const joists = [0, 1, 2, 3, 4, 5, 6].map((i) => {
+        const t = i / 6, x1 = 46 + t * 92, y1 = 56 - t * 30, x2 = x1 + 62, y2 = y1 + 32;
+        return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${dark}" stroke-width="2.1"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#DCE8F5" stroke-width="0.9"/>`;
+      }).join('');
+      const dks = [0.12, 0.24, 0.36].map((d) => {
+        const x1 = 46 + d * 62, y1 = 56 + d * 32;
+        return `<line x1="${x1}" y1="${y1}" x2="${x1 + 48}" y2="${y1 - 15.6}" stroke="${accent}" stroke-width="2.4"/>`;
+      }).join('');
       inner = `<g>
-        <rect x="30" y="24" width="160" height="74" fill="${shade}" stroke="${dark}" stroke-width="1.5"/>
-        ${js}<rect x="30" y="74" width="160" height="7" fill="${shadeDeep}" stroke="${accent}" stroke-width="1.2"/>${ps}
-        <line x1="30" y1="15" x2="190" y2="15" stroke="${dim}" stroke-width="1"/>
-        <text x="110" y="12" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">Deck Length L × Width W</text>
-        <text x="110" y="116" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">Joists · Beam · Footings · BOM</text>
+        ${piers}
+        <polygon points="93,79 188,48 188,54.5 93,85.5" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.3" stroke-linejoin="round"/>
+        <polygon points="44,51 138,20.5 138,28 44,58.5" fill="#94AEC9" stroke="${dark}" stroke-width="1.3"/>
+        <polygon points="46,56 138,26 200,58 108,88" fill="#F3F8FD" stroke="${dark}" stroke-width="1.2"/>
+        ${joists}${dks}
+        <polygon points="46,56 108,88 108,93.5 46,61.5" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.3"/>
+        <polygon points="108,88 200,58 200,63.5 108,93.5" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.3"/>
+        ${svgDimArrow(37, 65, 99, 97, dim)}
+        <text x="56" y="92" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="end">Depth L</text>
+        ${svgDimArrow(42, 43, 134, 13, dim)}
+        <text x="82" y="21" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="middle">Width W</text>
+        ${svgLeader(174, 108, 152, 95, dim)}
+        <text x="176" y="112" fill="${dark}" font-size="9" font-weight="600" font-family="${font}">Piers &amp; Beam</text>
       </g>`;
     } else if (id === 'square-tube-bend') {
       inner = `<g>
-        <polygon points="74,26 146,54 146,72 94,52 94,104 74,94" fill="${shade}" stroke="${dark}" stroke-width="1.4"/>
-        <polygon points="74,26 86,20 158,48 146,54" fill="${light}" stroke="${dark}" stroke-width="1.2"/>
-        <polygon points="146,54 158,48 158,66 146,72" fill="${shadeDeep}" stroke="${dark}" stroke-width="1.3"/>
-        <rect x="149" y="54" width="6" height="10" fill="#FFF" stroke="${ink}" stroke-width="0.9"/>
-        <line x1="74" y1="26" x2="94" y2="52" stroke="${accent}" stroke-width="1.3" stroke-dasharray="3 2"/>
-        <text x="122" y="30" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">Radius R</text>
-        <text x="108" y="84" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">Angle 90°</text>
-        <text x="82" y="118" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">Width W</text>
+        <polygon points="72,30 90,61 90,119 72,110" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.35" stroke-linejoin="round"/>
+        <polygon points="90,61 104,53 104,111 90,119" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.3" stroke-linejoin="round"/>
+        <polygon points="72,30 86,22 162,61 148,69" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.35" stroke-linejoin="round"/>
+        <polygon points="72,30 148,69 148,91 90,61" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.35" stroke-linejoin="round"/>
+        <line x1="72" y1="30" x2="90" y2="61" stroke="${dark}" stroke-width="1.35"/>
+        <line x1="72" y1="30" x2="104" y2="31.2" stroke="${ink}" stroke-width="1.15"/>
+        <polygon points="148,69 162,61 162,83 148,91" fill="#E2EDF8" stroke="${dark}" stroke-width="1.35" stroke-linejoin="round"/>
+        <polygon points="150.6,70.5 159.4,65.5 159.4,81.5 150.6,86.5" fill="url(#${p}-bore)" stroke="${ink}" stroke-width="1.05" stroke-linejoin="round"/>
+        ${svgLeader(118, 22, 90, 29, dim)}
+        <text x="121" y="25" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">radius R</text>
+        <line x1="164" y1="64" x2="177" y2="57" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="164" y1="80" x2="177" y2="73" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(174, 58.5, 174, 74.5, dim)}
+        <text x="179" y="69" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">ID</text>
+        <polyline points="90,73 99,77.6 99,65.6" fill="none" stroke="${accent}" stroke-width="1.15"/>
+        <text x="108" y="103" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">Angle 90°</text>
+        <line x1="72" y1="113" x2="72" y2="126" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="90" y1="122" x2="90" y2="134" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(72, 123, 90, 132, dim)}
+        <text x="75" y="136" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">W</text>
       </g>`;
     } else if (id === 'square-to-round') {
       inner = `<g>
-        <polygon points="84,36 136,36 160,86 110,104 60,86" fill="${shade}" stroke="${dark}" stroke-width="1.4"/>
-        <line x1="84" y1="36" x2="110" y2="104" stroke="${ink}" stroke-width="1.1"/>
-        <line x1="136" y1="36" x2="110" y2="104" stroke="${ink}" stroke-width="1.1"/>
-        <ellipse cx="110" cy="36" rx="26" ry="9" fill="${light}" stroke="${dark}" stroke-width="1.4"/>
-        <ellipse cx="110" cy="36" rx="19" ry="6" fill="#FFF" stroke="${ink}" stroke-width="1"/>
-        <text x="110" y="21" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">Round OD</text>
-        <line x1="170" y1="36" x2="170" y2="88" stroke="${dim}" stroke-width="0.9"/>
-        <text x="175" y="65" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">Height H</text>
-        <text x="58" y="116" fill="${dark}" font-size="8.5" font-weight="600" font-family="sans-serif">Square W1×W2</text>
+        <polygon points="64,87 118,113 118,117 64,91" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.25"/>
+        <polygon points="118,113 172,87 172,91 118,117" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.25"/>
+        <polygon points="64,87 94,45 118,53.2 118,113" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.3" stroke-linejoin="round"/>
+        <polygon points="118,113 118,53.2 142,45 172,87" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.3" stroke-linejoin="round"/>
+        <polygon points="64,87 94,45 99,41" fill="#EBF3FA" stroke="${dark}" stroke-width="1.1"/>
+        <polygon points="172,87 142,45 137,41" fill="#B8CDE3" stroke="${dark}" stroke-width="1.1"/>
+        <line x1="64" y1="87" x2="103" y2="51" stroke="${ink}" stroke-width="0.85"/>
+        <line x1="118" y1="113" x2="104" y2="51.2" stroke="${ink}" stroke-width="0.9"/>
+        <line x1="118" y1="113" x2="132" y2="51.2" stroke="${ink}" stroke-width="0.9"/>
+        <line x1="172" y1="87" x2="133" y2="51" stroke="${ink}" stroke-width="0.85"/>
+        <path d="M94 34 L94 45 A24 8.2 0 0 0 142 45 L142 34 Z" fill="url(#${p}-cyl)" stroke="${dark}" stroke-width="1.3"/>
+        <ellipse cx="118" cy="34" rx="24" ry="8.2" fill="#E2EDF8" stroke="${dark}" stroke-width="1.35"/>
+        <ellipse cx="118" cy="34" rx="19.5" ry="6.2" fill="url(#${p}-bore)" stroke="${ink}" stroke-width="1.05"/>
+        <line x1="94" y1="18" x2="94" y2="31" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="142" y1="18" x2="142" y2="31" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(94, 21, 142, 21, dim)}
+        <text x="118" y="15" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="middle">Round OD</text>
+        <line x1="145" y1="34" x2="188" y2="34" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="175" y1="87" x2="188" y2="87" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(184, 34, 184, 87, dim)}
+        <text x="190" y="64" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">H</text>
+        ${svgDimArrow(58, 96, 112, 122, dim)}
+        <text x="68" y="122" fill="${dark}" font-size="9" font-weight="600" font-family="${font}" text-anchor="middle">Base W1×W2</text>
       </g>`;
     } else if (id === 'cone-transition') {
       inner = `<g>
-        <polygon points="106,30 146,30 132,96 72,96" fill="${shade}" stroke="${dark}" stroke-width="1.4"/>
-        <ellipse cx="126" cy="30" rx="20" ry="6" fill="${light}" stroke="${dark}" stroke-width="1.3"/>
-        <ellipse cx="102" cy="96" rx="30" ry="9" fill="${shadeDeep}" stroke="${dark}" stroke-width="1.4"/>
-        <line x1="126" y1="30" x2="102" y2="96" stroke="${accent}" stroke-width="1" stroke-dasharray="3 2"/>
-        <text x="126" y="19" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">Top OD</text>
-        <text x="32" y="54" fill="${dark}" font-size="8.5" font-weight="600" font-family="sans-serif">Offset</text>
-        <line x1="158" y1="30" x2="158" y2="96" stroke="${dim}" stroke-width="0.9"/>
-        <text x="163" y="66" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">H</text>
-        <text x="102" y="118" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">Base OD</text>
+        <path d="M113 34 L71 98 A33 11 0 0 0 137 98 L155 34 Z" fill="url(#${p}-cyl)" stroke="${dark}" stroke-width="1.35" stroke-linejoin="round"/>
+        <path d="M71 98 A33 11 0 0 1 137 98" fill="none" stroke="${wit}" stroke-width="0.9" stroke-dasharray="3.5 2.5"/>
+        <ellipse cx="134" cy="34" rx="21" ry="7" fill="#E2EDF8" stroke="${dark}" stroke-width="1.35"/>
+        <ellipse cx="134" cy="34" rx="17" ry="5.2" fill="url(#${p}-bore)" stroke="${ink}" stroke-width="1.05"/>
+        <line x1="134" y1="34" x2="134" y2="104" stroke="${accent}" stroke-width="0.95" stroke-dasharray="3 2"/>
+        <line x1="104" y1="62" x2="104" y2="108" stroke="${accent}" stroke-width="0.95" stroke-dasharray="3 2"/>
+        ${svgDimArrow(104, 72, 134, 72, accent)}
+        ${svgLeader(74, 56, 102, 70, dim)}
+        <text x="71" y="55" fill="${dark}" font-size="9" font-weight="600" font-family="${font}" text-anchor="end">Offset center</text>
+        <line x1="113" y1="18" x2="113" y2="31" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="155" y1="18" x2="155" y2="31" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(113, 21, 155, 21, dim)}
+        <text x="134" y="15" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="middle">Top OD</text>
+        <line x1="158" y1="34" x2="176" y2="34" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="140" y1="98" x2="176" y2="98" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(172, 34, 172, 98, dim)}
+        <text x="178" y="69" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">H</text>
+        <line x1="71" y1="102" x2="71" y2="122" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="137" y1="102" x2="137" y2="122" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(71, 118, 137, 118, dim)}
+        <text x="104" y="131" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="middle">Base OD</text>
       </g>`;
     } else if (id === 'dovetail-joint') {
+      const pins = [72, 90, 108].map((yc) => `<polygon points="109,${yc - 5} 120,${yc - 1} 120,${yc + 9} 109,${yc + 2}" fill="#8EA8C3" stroke="${dark}" stroke-width="1.15" stroke-linejoin="round"/><polygon points="120,${yc - 1} 131,${yc - 6.5} 131,${yc + 3.5} 120,${yc + 9}" fill="#F1F6FB" stroke="${dark}" stroke-width="1.15" stroke-linejoin="round"/>`).join('');
       inner = `<g>
-        <polygon points="50,36 108,64 108,108 50,80" fill="${shade}" stroke="${dark}" stroke-width="1.4"/>
-        <polygon points="108,64 166,36 166,80 108,108" fill="${shadeDeep}" stroke="${dark}" stroke-width="1.4"/>
-        <polygon points="50,36 66,28 118,54 108,64" fill="${light}" stroke="${dark}" stroke-width="1.2"/>
-        <polygon points="108,64 118,54 150,28 166,36" fill="${light}" stroke="${dark}" stroke-width="1.2"/>
-        <polygon points="108,64 118,60 118,72 108,78" fill="#FFF" stroke="${dark}" stroke-width="1.1"/>
-        <polygon points="108,82 118,78 118,90 108,96" fill="#FFF" stroke="${dark}" stroke-width="1.1"/>
-        <text x="108" y="21" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">Pin Angle 1:7</text>
-        <text x="48" y="106" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">Width W</text>
-        <text x="134" y="108" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">Pitch P</text>
+        <polygon points="54,36 120,68 120,118 54,86" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.35" stroke-linejoin="round"/>
+        <polygon points="54,36 67,29 120,55 120,68" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.25" stroke-linejoin="round"/>
+        <polygon points="120,68 186,36 186,86 120,118" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.35" stroke-linejoin="round"/>
+        <polygon points="120,68 120,55 173,29 186,36" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.25" stroke-linejoin="round"/>
+        <path d="M64 56 Q88 70 104 76" fill="none" stroke="#8AA4BF" stroke-width="0.7"/>
+        <path d="M64 72 Q86 84 104 92" fill="none" stroke="#8AA4BF" stroke-width="0.7"/>
+        <path d="M138 76 Q158 65 176 54" fill="none" stroke="#7A96B4" stroke-width="0.7"/>
+        <path d="M138 92 Q158 81 176 70" fill="none" stroke="#7A96B4" stroke-width="0.7"/>
+        ${pins}
+        <polygon points="120,55 129,59.5 120,68 111,63.5" fill="#DCE8F5" stroke="${dark}" stroke-width="1.1"/>
+        <line x1="115" y1="36" x2="115" y2="54" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="126" y1="35" x2="122" y2="53" stroke="${wit}" stroke-width="0.75"/>
+        <path d="M111 41 A18 18 0 0 1 129 41" fill="none" stroke="${accent}" stroke-width="1.1"/>
+        <text x="120" y="25" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="middle">Pin Angle</text>
+        ${svgDimArrow(46, 40, 46, 88, dim)}
+        <text x="38" y="112" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">Width W</text>
+        <line x1="133" y1="88" x2="147" y2="81" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="133" y1="106" x2="147" y2="99" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(144, 82.5, 144, 100.5, accent)}
+        <text x="156" y="115" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">Pitch P</text>
       </g>`;
     } else if (id === 'bolt-circle-flange') {
+      const cx = 120, cy = 72;
       const hs = [0, 45, 90, 135, 180, 225, 270, 315].map((d) => {
-        const r = (d * Math.PI) / 180;
-        return `<circle cx="${(110 + Math.cos(r) * 30).toFixed(1)}" cy="${(64 + Math.sin(r) * 30).toFixed(1)}" r="4" fill="#FFF" stroke="${dark}" stroke-width="1.2"/>`;
+        const r = (d * Math.PI) / 180, hx = cx + Math.cos(r) * 34, hy = cy + Math.sin(r) * 34;
+        return `<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="4.3" fill="#FFF" stroke="${dark}" stroke-width="1.2"/><line x1="${(hx - 5.8).toFixed(1)}" y1="${hy.toFixed(1)}" x2="${(hx + 5.8).toFixed(1)}" y2="${hy.toFixed(1)}" stroke="${wit}" stroke-width="0.55"/><line x1="${hx.toFixed(1)}" y1="${(hy - 5.8).toFixed(1)}" x2="${hx.toFixed(1)}" y2="${(hy + 5.8).toFixed(1)}" stroke="${wit}" stroke-width="0.55"/>`;
       }).join('');
       inner = `<g>
-        <circle cx="110" cy="64" r="42" fill="${shade}" stroke="${dark}" stroke-width="1.5"/>
-        <circle cx="110" cy="64" r="30" fill="none" stroke="${accent}" stroke-width="1.1" stroke-dasharray="4 2.5"/>
-        <circle cx="110" cy="64" r="16" fill="#FFF" stroke="${dark}" stroke-width="1.4"/>
+        <circle cx="${cx}" cy="${cy}" r="46" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.45"/>
+        <circle cx="${cx}" cy="${cy}" r="23" fill="url(#${p}-left)" stroke="${ink}" stroke-width="1.05"/>
+        <circle cx="${cx}" cy="${cy}" r="15.5" fill="#FFF" stroke="${dark}" stroke-width="1.35"/>
+        <line x1="${cx - 53}" y1="${cy}" x2="${cx + 53}" y2="${cy}" stroke="${wit}" stroke-width="0.7" stroke-dasharray="8 2 2 2"/>
+        <line x1="${cx}" y1="${cy - 53}" x2="${cx}" y2="${cy + 53}" stroke="${wit}" stroke-width="0.7" stroke-dasharray="8 2 2 2"/>
+        <circle cx="${cx}" cy="${cy}" r="34" fill="none" stroke="${accent}" stroke-width="1.15" stroke-dasharray="4.5 2.5"/>
         ${hs}
-        <text x="44" y="28" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">OD</text>
-        <text x="158" y="28" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">PCD</text>
-        <text x="158" y="106" fill="${dark}" font-size="8.5" font-weight="600" font-family="sans-serif">Center Bore</text>
-        <text x="26" y="106" fill="${dark}" font-size="8.5" font-weight="600" font-family="sans-serif">Hole Count n</text>
+        ${svgLeader(62, 26, 85, 41, dim)}<text x="59" y="28" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="end">OD</text>
+        ${svgLeader(174, 24, 145, 47, accent)}<text x="177" y="27" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">PCD</text>
+        ${svgLeader(178, 52, 158, 69, dim)}<text x="181" y="55" fill="${dark}" font-size="9" font-weight="600" font-family="${font}">Hole Dia d</text>
+        ${svgLeader(166, 118, 131, 83, dim)}<text x="169" y="121" fill="${dark}" font-size="9" font-weight="600" font-family="${font}">Center Bore</text>
+        ${svgLeader(70, 116, 92, 97, dim)}<text x="67" y="119" fill="${dark}" font-size="9" font-weight="600" font-family="${font}" text-anchor="end">Hole Count n</text>
       </g>`;
     } else if (id === 'pulley-drive') {
       inner = `<g>
-        <circle cx="68" cy="66" r="28" fill="${shade}" stroke="${dark}" stroke-width="1.5"/>
-        <circle cx="68" cy="66" r="19" fill="${light}" stroke="${ink}" stroke-width="1.1"/>
-        <circle cx="68" cy="66" r="6" fill="#FFF" stroke="${dark}" stroke-width="1.3"/>
-        <circle cx="158" cy="66" r="16" fill="${shade}" stroke="${dark}" stroke-width="1.5"/>
-        <circle cx="158" cy="66" r="5" fill="#FFF" stroke="${dark}" stroke-width="1.2"/>
-        <line x1="68" y1="38" x2="158" y2="50" stroke="${dark}" stroke-width="1.8"/>
-        <line x1="68" y1="94" x2="158" y2="82" stroke="${dark}" stroke-width="1.8"/>
-        <line x1="68" y1="22" x2="158" y2="22" stroke="${accent}" stroke-width="1"/>
-        <line x1="68" y1="20" x2="68" y2="66" stroke="${dim}" stroke-width="0.7" stroke-dasharray="2 2"/>
-        <line x1="158" y1="20" x2="158" y2="66" stroke="${dim}" stroke-width="0.7" stroke-dasharray="2 2"/>
-        <text x="113" y="18" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">Center Distance C</text>
-        <text x="113" y="114" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">Belt Length L · D1 / D2</text>
+        <circle cx="74" cy="80" r="30" fill="url(#${p}-cyl)" stroke="${dark}" stroke-width="1.4"/>
+        <circle cx="74" cy="80" r="24.5" fill="url(#${p}-top)" stroke="${ink}" stroke-width="1"/>
+        <circle cx="74" cy="80" r="10.5" fill="url(#${p}-left)" stroke="${ink}" stroke-width="1"/>
+        <circle cx="74" cy="80" r="4.8" fill="#FFF" stroke="${dark}" stroke-width="1.25"/>
+        <circle cx="170" cy="80" r="18" fill="url(#${p}-cyl)" stroke="${dark}" stroke-width="1.4"/>
+        <circle cx="170" cy="80" r="13.5" fill="url(#${p}-top)" stroke="${ink}" stroke-width="1"/>
+        <circle cx="170" cy="80" r="7" fill="url(#${p}-left)" stroke="${ink}" stroke-width="0.95"/>
+        <circle cx="170" cy="80" r="3.6" fill="#FFF" stroke="${dark}" stroke-width="1.2"/>
+        <path d="M 77.8 49.2 L 172.3 61.1 A 19 19 0 0 1 172.3 98.9 L 77.8 110.8 A 31 31 0 0 1 77.8 49.2" fill="none" stroke="${dark}" stroke-width="2.4"/>
+        <line x1="77.8" y1="51.8" x2="172.1" y2="63.6" stroke="#64748B" stroke-width="1"/>
+        <line x1="77.8" y1="108.2" x2="172.1" y2="96.4" stroke="#64748B" stroke-width="1"/>
+        <line x1="74" y1="26" x2="74" y2="114" stroke="${wit}" stroke-width="0.75" stroke-dasharray="4 2"/>
+        <line x1="170" y1="26" x2="170" y2="102" stroke="${wit}" stroke-width="0.75" stroke-dasharray="4 2"/>
+        ${svgDimArrow(74, 31, 170, 31, accent)}
+        <text x="122" y="24" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="middle">Center Distance C</text>
+        ${svgLeader(194, 48, 181, 65, dim)}
+        <text x="196" y="47" fill="${dark}" font-size="9" font-weight="600" font-family="${font}">D1 &amp; D2</text>
+        <text x="126" y="125" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="middle">Belt Length L</text>
       </g>`;
     } else if (id === 'segmented-elbow') {
+      const ox = 146, oy = 108, rOut = 80, rIn = 44;
+      const angs = [180, 202.5, 225, 247.5, 270].map((d) => (d * Math.PI) / 180);
+      const outerPts = angs.map((a) => [ox + Math.cos(a) * rOut, oy + Math.sin(a) * rOut]);
+      const innerPts = angs.map((a) => [ox + Math.cos(a) * rIn, oy + Math.sin(a) * rIn]);
+      const gores = [0, 1, 2, 3].map((i) => `<polygon points="${outerPts[i][0].toFixed(1)},${outerPts[i][1].toFixed(1)} ${outerPts[i + 1][0].toFixed(1)},${outerPts[i + 1][1].toFixed(1)} ${innerPts[i + 1][0].toFixed(1)},${innerPts[i + 1][1].toFixed(1)} ${innerPts[i][0].toFixed(1)},${innerPts[i][1].toFixed(1)}" fill="url(#${p}-${i % 2 === 0 ? 'cyl-diag' : 'top'})" stroke="${dark}" stroke-width="1.3" stroke-linejoin="round"/>`).join('');
+      const seams = [0, 1, 2, 3].map((i) => {
+        const [x1, y1] = outerPts[i], [x2, y2] = innerPts[i];
+        return `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${((x1 + x2) / 2 - 3.5).toFixed(1)} ${((y1 + y2) / 2 + 3.5).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${ink}" stroke-width="1.15"/>`;
+      }).join('');
       inner = `<g>
-        <path d="M58 104 L58 76 Q58 34 108 34 L144 34 L144 68 L112 68 Q94 68 94 82 L94 104 Z" fill="${shade}" stroke="${dark}" stroke-width="1.5"/>
-        <line x1="60" y1="74" x2="94" y2="82" stroke="${accent}" stroke-width="1.2"/>
-        <line x1="72" y1="48" x2="100" y2="71" stroke="${accent}" stroke-width="1.2"/>
-        <line x1="106" y1="34" x2="112" y2="68" stroke="${accent}" stroke-width="1.2"/>
-        <ellipse cx="144" cy="51" rx="7" ry="17" fill="${light}" stroke="${dark}" stroke-width="1.4"/>
-        <ellipse cx="76" cy="104" rx="18" ry="6" fill="${shadeDeep}" stroke="${dark}" stroke-width="1.4"/>
-        <text x="26" y="42" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">Radius R</text>
-        <text x="158" y="54" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">OD</text>
-        <text x="118" y="102" fill="${dark}" font-size="8.5" font-weight="600" font-family="sans-serif">Segments N</text>
+        <path d="M66 108 L66 116 A18 5.5 0 0 0 102 116 L102 108 Z" fill="url(#${p}-cyl)" stroke="${dark}" stroke-width="1.35"/>
+        ${gores}${seams}
+        <rect x="146" y="28" width="10" height="36" fill="url(#${p}-cyl)" stroke="${dark}" stroke-width="1.3"/>
+        <ellipse cx="156" cy="46" rx="6.5" ry="18" fill="#E2EDF8" stroke="${dark}" stroke-width="1.35"/>
+        <ellipse cx="156" cy="46" rx="4.6" ry="14" fill="url(#${p}-bore)" stroke="${ink}" stroke-width="1.05"/>
+        ${svgLeader(52, 46, 80, 62, dim)}<text x="49" y="45" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="end">Radius R</text>
+        <line x1="160" y1="28" x2="177" y2="28" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="160" y1="64" x2="177" y2="64" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(173, 28, 173, 64, dim)}<text x="178" y="49" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">OD</text>
+        ${svgLeader(136, 98, 114, 83, accent)}<text x="139" y="102" fill="${dark}" font-size="9" font-weight="600" font-family="${font}">Segments N</text>
+        <line x1="66" y1="119" x2="66" y2="129" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="102" y1="119" x2="102" y2="129" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(66, 126, 102, 126, dim)}<text x="84" y="137" fill="${dark}" font-size="9" font-weight="600" font-family="${font}" text-anchor="middle">OD</text>
       </g>`;
     } else if (id === 'structural-base-plate') {
+      const bolts = [[79, 88], [120, 69], [161, 88], [120, 108]].map(([bx, by]) => `<ellipse cx="${bx}" cy="${by}" rx="4.4" ry="2.3" fill="url(#${p}-bore)" stroke="${dark}" stroke-width="1.1"/>`).join('');
       inner = `<g>
-        <polygon points="56,88 110,64 164,88 110,114" fill="${shade}" stroke="${dark}" stroke-width="1.4"/>
-        <polygon points="56,88 110,114 110,120 56,94" fill="${shadeDeep}" stroke="${dark}" stroke-width="1.2"/>
-        <polygon points="110,114 164,88 164,94 110,120" fill="${light}" stroke="${dark}" stroke-width="1.2"/>
-        <rect x="94" y="28" width="32" height="58" fill="${shadeDeep}" stroke="${dark}" stroke-width="1.4"/>
-        <polygon points="94,54 74,84 94,84" fill="${light}" stroke="${dark}" stroke-width="1.2"/>
-        <polygon points="126,54 146,84 126,84" fill="${light}" stroke="${dark}" stroke-width="1.2"/>
-        <ellipse cx="76" cy="90" rx="4.5" ry="2.5" fill="#FFF" stroke="${dark}" stroke-width="1.2"/>
-        <ellipse cx="144" cy="90" rx="4.5" ry="2.5" fill="#FFF" stroke="${dark}" stroke-width="1.2"/>
-        <text x="24" y="64" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">Plate W×L</text>
-        <text x="148" y="54" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">Gusset H</text>
+        <polygon points="60,88 120,60 180,88 120,118" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.35" stroke-linejoin="round"/>
+        <polygon points="60,88 120,118 120,125 60,95" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.3" stroke-linejoin="round"/>
+        <polygon points="120,118 180,88 180,95 120,125" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.3" stroke-linejoin="round"/>
+        ${bolts}
+        <polygon points="102,32 120,41 120,94 102,85" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.35" stroke-linejoin="round"/>
+        <polygon points="120,41 138,32 138,85 120,94" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.35" stroke-linejoin="round"/>
+        <polygon points="102,32 120,23 138,32 120,41" fill="#E2EDF8" stroke="${dark}" stroke-width="1.3" stroke-linejoin="round"/>
+        <polygon points="107,32 120,25.5 133,32 120,38.5" fill="url(#${p}-bore)" stroke="${ink}" stroke-width="1"/>
+        <polygon points="108,52 88,83 108,88" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.2" stroke-linejoin="round"/>
+        <polygon points="88,83 91,85 111,53.5 108,52" fill="#B8CDE3" stroke="${dark}" stroke-width="0.95"/>
+        <polygon points="132,52 152,83 132,88" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.2" stroke-linejoin="round"/>
+        <polygon points="120,57 120,94 107,99" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.15" stroke-linejoin="round"/>
+        <polygon points="120,57 120,94 133,99" fill="#9AB4CF" stroke="${dark}" stroke-width="1.15" stroke-linejoin="round"/>
+        <text x="54" y="68" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="end">Plate W×L</text>${svgLeader(57, 67, 78, 76, dim)}
+        <text x="64" y="122" fill="${dark}" font-size="9" font-weight="600" font-family="${font}" text-anchor="end">Bolt Holes</text>${svgLeader(67, 118, 78, 92, dim)}
+        <line x1="138" y1="52" x2="174" y2="52" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="158" y1="83" x2="174" y2="83" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(170, 52, 170, 83, dim)}<text x="175" y="70" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">Gusset H</text>
+        <text x="166" y="121" fill="${dark}" font-size="9" font-weight="600" font-family="${font}">Thickness t</text>${svgLeader(163, 117, 152, 108, dim)}
       </g>`;
     } else if (id === 'sheet-metal-box') {
       inner = `<g>
-        <rect x="66" y="42" width="88" height="44" fill="${shade}" stroke="${dark}" stroke-width="1.4" stroke-dasharray="4 2"/>
-        <rect x="66" y="22" width="88" height="20" fill="${light}" stroke="${dark}" stroke-width="1.3"/>
-        <rect x="66" y="86" width="88" height="20" fill="${light}" stroke="${dark}" stroke-width="1.3"/>
-        <rect x="44" y="42" width="22" height="44" fill="${light}" stroke="${dark}" stroke-width="1.3"/>
-        <rect x="154" y="42" width="22" height="44" fill="${light}" stroke="${dark}" stroke-width="1.3"/>
-        <polygon points="56,30 66,22 66,42 56,42" fill="${shadeDeep}" stroke="${accent}" stroke-width="1.1"/>
-        <polygon points="154,22 164,30 164,42 154,42" fill="${shadeDeep}" stroke="${accent}" stroke-width="1.1"/>
-        <text x="110" y="122" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">Length L · Width W · Depth D</text>
+        <polygon points="65,33 74,27 74,44 65,44" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.05"/>
+        <polygon points="150,27 159,33 159,44 150,44" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.05"/>
+        <polygon points="65,88 74,88 74,105 65,99" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.05"/>
+        <polygon points="150,88 159,88 159,99 150,105" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.05"/>
+        <rect x="74" y="27" width="76" height="17" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.25"/>
+        <rect x="74" y="88" width="76" height="17" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.25"/>
+        <rect x="57" y="44" width="17" height="44" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.25"/>
+        <rect x="150" y="44" width="17" height="44" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.25"/>
+        <rect x="74" y="44" width="76" height="44" fill="url(#${p}-left)"/>
+        <rect x="74" y="44" width="76" height="44" fill="none" stroke="${accent}" stroke-width="1.2" stroke-dasharray="4 2"/>
+        ${svgLeader(174, 26, 157, 34, dim)}<text x="177" y="29" fill="${dark}" font-size="9" font-weight="600" font-family="${font}">Tab</text>
+        <line x1="169" y1="44" x2="184" y2="44" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="169" y1="88" x2="184" y2="88" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(180, 44, 180, 88, dim)}<text x="186" y="69" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">Width W</text>
+        <line x1="152" y1="105" x2="184" y2="105" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(180, 88, 180, 105, accent)}<text x="186" y="101" fill="${dark}" font-size="9" font-weight="600" font-family="${font}">Depth D</text>
+        <line x1="74" y1="108" x2="74" y2="124" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="150" y1="108" x2="150" y2="124" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(74, 120, 150, 120, dim)}<text x="112" y="133" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="middle">Length L</text>
       </g>`;
     } else if (id === 'flanged-t-pipe') {
+      const topBolts = [-18, -9, 0, 9, 18].map((dx, i) => `<circle cx="${118 + dx}" cy="${31 + (i % 2 === 0 ? 5.6 : -5.6)}" r="1.15" fill="${dark}"/>`).join('');
+      const flBolts = [0, 60, 120, 180, 240, 300].map((deg) => {
+        const rad = (deg * Math.PI) / 180, lx = Math.cos(rad) * 8.5, ly = Math.sin(rad) * 17, rot = (-24 * Math.PI) / 180;
+        return `<circle cx="${(73 + lx * Math.cos(rot) - ly * Math.sin(rot)).toFixed(1)}" cy="${(103.5 + lx * Math.sin(rot) + ly * Math.cos(rot)).toFixed(1)}" r="1.15" fill="${dark}"/>`;
+      }).join('');
       inner = `<g>
-        <rect x="52" y="58" width="116" height="30" fill="${shade}" stroke="${dark}" stroke-width="1.4"/>
-        <ellipse cx="52" cy="73" rx="10" ry="22" fill="${light}" stroke="${dark}" stroke-width="1.4"/>
-        <ellipse cx="52" cy="73" rx="5" ry="12" fill="#FFF" stroke="${ink}" stroke-width="1.1"/>
-        <ellipse cx="168" cy="73" rx="10" ry="22" fill="${shadeDeep}" stroke="${dark}" stroke-width="1.4"/>
-        <rect x="96" y="28" width="28" height="36" fill="${shade}" stroke="${dark}" stroke-width="1.4"/>
-        <ellipse cx="110" cy="28" rx="22" ry="8" fill="${light}" stroke="${dark}" stroke-width="1.4"/>
-        <ellipse cx="110" cy="28" rx="13" ry="4.5" fill="#FFF" stroke="${ink}" stroke-width="1"/>
-        <text x="150" y="42" fill="${dark}" font-size="9" font-weight="600" font-family="sans-serif">Branch H</text>
-        <text x="110" y="114" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">Flange OD · Run L</text>
+        <ellipse cx="169" cy="58.5" rx="10" ry="20" transform="rotate(-24 169 58.5)" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.3"/>
+        <ellipse cx="165" cy="60.5" rx="10" ry="20" transform="rotate(-24 165 60.5)" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.3"/>
+        <path d="M70 89 L159 47.5 A7 14.5 -24 0 1 171 73.5 L82 115 Z" fill="url(#${p}-cyl-diag)" stroke="${dark}" stroke-width="1.35"/>
+        <path d="M104 34 L104 75 Q118 92 132 69 L132 34 Z" fill="url(#${p}-cyl)" stroke="${dark}" stroke-width="1.35" stroke-linejoin="round"/>
+        <path d="M94 31 L94 35 A24 8.5 0 0 0 142 35 L142 31 Z" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.25"/>
+        <ellipse cx="118" cy="31" rx="24" ry="8.5" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.35"/>
+        <ellipse cx="118" cy="31" rx="13" ry="4.6" fill="url(#${p}-bore)" stroke="${ink}" stroke-width="1.05"/>
+        ${topBolts}
+        <ellipse cx="77" cy="101.5" rx="11" ry="22" transform="rotate(-24 77 101.5)" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.25"/>
+        <ellipse cx="73" cy="103.5" rx="11" ry="22" transform="rotate(-24 73 103.5)" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.35"/>
+        <ellipse cx="73" cy="103.5" rx="6" ry="12" transform="rotate(-24 73 103.5)" fill="url(#${p}-bore)" stroke="${ink}" stroke-width="1.1"/>
+        ${flBolts}
+        <line x1="145" y1="31" x2="188" y2="31" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="176" y1="60" x2="188" y2="60" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(184, 31, 184, 60, dim)}<text x="189" y="48" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">Branch H</text>
+        ${svgLeader(52, 118, 63, 112, dim)}<text x="49" y="121" fill="${dark}" font-size="9" font-weight="600" font-family="${font}" text-anchor="end">Flange OD</text>
+        ${svgDimArrow(88, 125, 178, 83, dim)}<text x="144" y="116" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">Run L</text>
       </g>`;
     } else if (id === 'concrete-slab') {
+      const bars = [0.2, 0.4, 0.6, 0.8].map((t) => {
+        const ax1 = 66 + t * 54, ay1 = 78 - t * 24, bx1 = 66 + t * 54, by1 = 78 + t * 24;
+        return `<line x1="${ax1}" y1="${ay1}" x2="${ax1 + 54}" y2="${ay1 + 24}" stroke="${accent}" stroke-width="1.3"/><line x1="${bx1}" y1="${by1}" x2="${bx1 + 54}" y2="${by1 - 24}" stroke="${dark}" stroke-width="1.2"/>`;
+      }).join('');
       inner = `<g>
-        <polygon points="36,78 110,44 184,78 110,110" fill="${shade}" stroke="${dark}" stroke-width="1.4"/>
-        <polygon points="36,78 110,110 110,120 36,88" fill="${shadeDeep}" stroke="${dark}" stroke-width="1.3"/>
-        <polygon points="110,110 184,78 184,88 110,120" fill="${light}" stroke="${dark}" stroke-width="1.3"/>
-        <line x1="60" y1="67" x2="134" y2="99" stroke="${accent}" stroke-width="1.1"/>
-        <line x1="86" y1="55" x2="160" y2="87" stroke="${accent}" stroke-width="1.1"/>
-        <line x1="60" y1="88" x2="134" y2="55" stroke="${accent}" stroke-width="1.1"/>
-        <line x1="86" y1="99" x2="160" y2="67" stroke="${accent}" stroke-width="1.1"/>
-        <text x="110" y="30" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">Slab L × W · Rebar OC Grid</text>
+        <polygon points="40,78 120,42 200,78 120,114" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.35" stroke-linejoin="round"/>
+        <polygon points="40,78 120,114 120,124 40,88" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.3" stroke-linejoin="round"/>
+        <polygon points="120,114 200,78 200,88 120,124" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.3" stroke-linejoin="round"/>
+        <polygon points="66,78 120,54 174,78 120,102" fill="#EBF3FA" stroke="${wit}" stroke-width="0.9" stroke-dasharray="3 2"/>
+        ${bars}
+        ${svgDimArrow(36, 68, 116, 32, dim)}<text x="68" y="42" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="end">Length L</text>
+        ${svgDimArrow(124, 32, 204, 68, dim)}<text x="172" y="42" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}">Width W</text>
+        <text x="232" y="122" fill="${dark}" font-size="8.8" font-weight="600" font-family="${font}" text-anchor="end">Depth · Rebar OC</text>${svgLeader(166, 116, 154, 108, dim)}
       </g>`;
     } else if (id === 'cable-sizing') {
+      const cores = [
+        { y0: 63, y1: 48, col: '#1E293B', lbl: 'L1' },
+        { y0: 72, y1: 72, col: '#0284C7', lbl: 'L2' },
+        { y0: 81, y1: 96, col: '#64748B', lbl: 'GND' },
+      ].map((c) => `<path d="M 136 ${c.y0} C 154 ${c.y0}, 158 ${c.y1}, 174 ${c.y1}" fill="none" stroke="${c.col}" stroke-width="5.2" stroke-linecap="round"/><line x1="174" y1="${c.y1}" x2="190" y2="${c.y1}" stroke="#D97706" stroke-width="3.2" stroke-linecap="round"/><text x="196" y="${c.y1 + 3}" fill="${dark}" font-size="8.5" font-weight="700" font-family="${font}">${c.lbl}</text>`).join('');
       inner = `<g>
-        <rect x="34" y="48" width="84" height="32" rx="4" fill="${shadeDeep}" stroke="${dark}" stroke-width="1.5"/>
-        <path d="M118 54 C146 54, 152 38, 182 38" fill="none" stroke="${dark}" stroke-width="4"/>
-        <path d="M118 64 L182 64" fill="none" stroke="${accent}" stroke-width="4"/>
-        <path d="M118 74 C146 74, 152 90, 182 90" fill="none" stroke="${ink}" stroke-width="4"/>
-        <path d="M74 52 L66 65 L75 65 L70 76 L84 61 L75 61 Z" fill="#F59E0B" stroke="#92400E" stroke-width="0.8"/>
-        <text x="110" y="114" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">AWG / mm² · NEC Voltage Drop</text>
+        <path d="M42 54 L118 54 A9 18 0 0 1 118 90 L42 90 Z" fill="url(#${p}-cyl)" stroke="${dark}" stroke-width="1.4"/>
+        <ellipse cx="42" cy="72" rx="7" ry="18" fill="url(#${p}-right)" stroke="${dark}" stroke-width="1.35"/>
+        <ellipse cx="118" cy="72" rx="7" ry="18" fill="#E2EDF8" stroke="${dark}" stroke-width="1.3"/>
+        <path d="M118 59 L136 59 A5 13 0 0 1 136 85 L118 85 Z" fill="url(#${p}-left)" stroke="${dark}" stroke-width="1.2"/>
+        ${cores}
+        <line x1="42" y1="36" x2="42" y2="51" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="118" y1="36" x2="118" y2="51" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(42, 40, 118, 40, dim)}<text x="80" y="33" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="middle">Run Length L</text>
+        <text x="120" y="124" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="middle">AWG / mm² · NEC ΔV % Drop</text>
       </g>`;
     } else {
+      const ords = [64, 92, 148, 176].map((x) => {
+        const dx = x - 120, r = 118, yc = 96 + Math.sqrt(r * r - 84 * 84), yArc = yc - Math.sqrt(r * r - dx * dx);
+        return `<line x1="${x}" y1="96" x2="${x}" y2="${(yArc + 7).toFixed(1)}" stroke="${wit}" stroke-width="0.8" stroke-dasharray="2.5 2"/>`;
+      }).join('');
       inner = `<g>
-        <path d="M36 92 A120 120 0 0 1 184 92" fill="none" stroke="${dark}" stroke-width="1.8"/>
-        <line x1="36" y1="92" x2="184" y2="92" stroke="${ink}" stroke-width="1.2" stroke-dasharray="4 2"/>
-        <line x1="110" y1="62" x2="110" y2="92" stroke="${accent}" stroke-width="1.4"/>
-        <text x="110" y="48" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">Radius R · Sagitta H</text>
-        <text x="110" y="112" fill="${dark}" font-size="9" font-weight="600" text-anchor="middle" font-family="sans-serif">Chord Length C</text>
+        <path d="M 36 96 A 118 118 0 0 1 204 96 L 198 103 A 110 110 0 0 0 42 103 Z" fill="url(#${p}-top)" stroke="${dark}" stroke-width="1.4" stroke-linejoin="round"/>
+        <line x1="36" y1="96" x2="204" y2="96" stroke="${ink}" stroke-width="1.15" stroke-dasharray="4 2.5"/>
+        ${ords}
+        ${svgDimArrow(120, 56, 120, 96, accent)}<text x="125" y="88" fill="${dark}" font-size="8.8" font-weight="600" font-family="${font}">Sagitta H</text>
+        ${svgLeader(86, 26, 100, 52, dim)}<text x="83" y="25" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="end">Radius R</text>
+        <line x1="36" y1="100" x2="36" y2="122" stroke="${wit}" stroke-width="0.75"/>
+        <line x1="204" y1="100" x2="204" y2="122" stroke="${wit}" stroke-width="0.75"/>
+        ${svgDimArrow(36, 118, 204, 118, dim)}<text x="120" y="131" fill="${dark}" font-size="9.5" font-weight="600" font-family="${font}" text-anchor="middle">Chord Length C</text>
       </g>`;
     }
-    return `<svg viewBox="0 0 220 132" class="s3-card-svg" aria-hidden="true">${inner}</svg>`;
+    return `<svg viewBox="0 0 240 142" class="s3-card-svg" aria-hidden="true">${svgDefs(p)}${inner}</svg>`;
   }
 
   function renderCatalogCard(meta) {
@@ -706,8 +1033,8 @@
       </div>
       <div class="s3-part-foot">
         <div style="min-width:0">
-          <div class="mono s3-part-fmt">${meta.hasFullScaleTemplate ? 'Template: 1:1 PDF · SVG' : 'CAD PDF · SVG · BOM'}</div>
-          <div class="mono s3-part-params">${escHtml(meta.paramSummary)}</div>
+          <div class="s3-part-fmt">${meta.hasFullScaleTemplate ? 'Template: 1:1 PDF · SVG' : 'Blueprint: CAD PDF · SVG'}</div>
+          <div class="s3-part-params">${escHtml(meta.paramSummary)}</div>
         </div>
         <span class="s3-open-btn">Open Generator ${iconSvg('arrowRight', 's3-ico-xs')}</span>
       </div>
@@ -728,8 +1055,8 @@
       </div>
       <div class="s3-part-foot s3-slot-foot">
         <div style="min-width:0">
-          <div class="mono s3-part-fmt">${escHtml(slot.formatLabel)}</div>
-          <div class="mono s3-part-params">${escHtml(slot.paramSummary)}</div>
+          <div class="s3-part-fmt">${escHtml(slot.formatLabel)}</div>
+          <div class="s3-part-params">${escHtml(slot.paramSummary)}</div>
         </div>
         <span class="s3-slot-pill">Plugin Slot</span>
       </div>

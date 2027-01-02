@@ -168,82 +168,190 @@
     return { lum, pitch, angleDeg, plumbDeg, effRun, rise, commonLine, tailLen, totalLen, boardW, plumbDepth, seatCut, heelPlumb, perpDepth, remDepth, depthRatio, hap, exceedsOneThird, raftersPerSide, totalNet, totalOrder, stockFt, checks, level, summary, marks };
   }
 
+  function cadArrowHead(fx, fy, tx, ty, col, sz) {
+    const c = col || '#334155', s = sz || 6;
+    const dx = tx - fx, dy = ty - fy, L = Math.hypot(dx, dy) || 1;
+    const ux = dx / L, uy = dy / L, px = -uy, py = ux;
+    const bx = tx - ux * s, by = ty - uy * s, w = s * 0.45;
+    return `<polygon points="${tx.toFixed(1)},${ty.toFixed(1)} ${(bx + px * w).toFixed(1)},${(by + py * w).toFixed(1)} ${(bx - px * w).toFixed(1)},${(by - py * w).toFixed(1)}" fill="${c}"/>`;
+  }
+
+  function cadDimLine(x1, y1, x2, y2, col, sw) {
+    const c = col || '#334155';
+    return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${sw || 1.3}"/>`
+      + cadArrowHead(x2, y2, x1, y1, c, 6.2)
+      + cadArrowHead(x1, y1, x2, y2, c, 6.2);
+  }
+
   function buildRafterSvg(p, r) {
     const W = 920, H = 470;
     if (p.viewTab === 'detail') {
-      // 1:1 Proportioned Birdsmouth Cut Detail
-      const sc = Math.min(280 / Math.max(r.boardW, 180), 320 / Math.max(r.seatCut + 140, 220));
+      // 1:1 Proportioned Birdsmouth Cut Detail (Exact 90° perpendicular board geometry)
+      const sc = Math.min(220 / Math.max(r.boardW, 160), 260 / Math.max(r.seatCut + 130, 210));
       const ang = (r.angleDeg * Math.PI) / 180;
-      const wallX = 480, wallY = 310;
-      const plateW = p.wallPlateMm * sc, plateH = 78;
+      const wallX = 574, wallY = 316;
+      const plateW = Math.max(36, p.wallPlateMm * sc), plateH = 32;
       const dx = Math.cos(ang), dy = Math.sin(ang);
-      const nx = -dy, ny = dx; // perpendicular downward-left
       const bwPx = r.boardW * sc;
       const seatPx = r.seatCut * sc;
       const heelPx = r.heelPlumb * sc;
       const hapPx = r.hap * sc;
-      // Heel point on outer wall face: (wallX, wallY) is top of wall plate; seat rests on wallY from wallX - seatPx to wallX
       const seatLeftX = wallX - seatPx;
       const topAtWallY = wallY - hapPx;
-      const upLen = 360, dnLen = 280;
+      const upLen = 172, dnLen = 200;
       const tUpX = wallX - upLen * dx, tUpY = topAtWallY - upLen * dy;
       const tDnX = wallX + dnLen * dx, tDnY = topAtWallY + dnLen * dy;
-      const bUpX = tUpX - bwPx * (-dy), bUpY = tUpY + bwPx * dx;
-      const bDnX = tDnX - bwPx * (-dy), bDnY = tDnY + bwPx * dx;
+      // Exact perpendicular downward-left normal (-sin θ, +cos θ) = (-dy, +dx)
+      const bUpX = tUpX - bwPx * dy, bUpY = tUpY + bwPx * dx;
+      const bDnX = tDnX - bwPx * dy, bDnY = tDnY + bwPx * dx;
+      // 1/3 Max Notch Limit line (2/3 of board width down from top edge)
+      const limOff = bwPx * (2 / 3);
+      const lUpX = tUpX - limOff * dy, lUpY = tUpY + limOff * dx;
+      const lDnX = tDnX - limOff * dy, lDnY = tDnY + limOff * dx;
       const heelBotY = wallY + heelPx;
       const alertCol = r.exceedsOneThird ? '#DC2626' : '#059669';
+
       const inner = `
         <rect x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF"/>
-        <text x="24" y="28" fill="#0F4C81" font-size="14" font-weight="800">BIRDSMOUTH NOTCH 1:1 DETAIL &amp; STRUCTURAL 1/3 DEPTH CHECK</text>
-        <rect x="${wallX - plateW}" y="${wallY}" width="${plateW}" height="${plateH}" fill="#E2E8F0" stroke="#475569" stroke-width="2"/>
-        <rect x="${wallX - plateW}" y="${wallY + plateH}" width="${plateW}" height="52" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
-        <text x="${wallX - plateW / 2}" y="${wallY + 42}" text-anchor="middle" fill="#334155" font-size="11" font-weight="800">TOP PLATE (${fmtShort(p.wallPlateMm)})</text>
-        <polygon points="${tUpX.toFixed(1)},${tUpY.toFixed(1)} ${tDnX.toFixed(1)},${tDnY.toFixed(1)} ${bDnX.toFixed(1)},${bDnY.toFixed(1)} ${wallX.toFixed(1)},${heelBotY.toFixed(1)} ${wallX.toFixed(1)},${wallY.toFixed(1)} ${seatLeftX.toFixed(1)},${wallY.toFixed(1)} ${bUpX.toFixed(1)},${bUpY.toFixed(1)}" fill="#FEF3C7" stroke="#92400E" stroke-width="2.4" stroke-linejoin="round"/>
-        <line x1="${seatLeftX.toFixed(1)}" y1="${wallY}" x2="${wallX}" y2="${wallY}" stroke="#EA580C" stroke-width="4"/>
-        <line x1="${wallX}" y1="${wallY}" x2="${wallX}" y2="${heelBotY.toFixed(1)}" stroke="#0F4C81" stroke-width="4"/>
-        <line x1="${wallX + 26}" y1="${topAtWallY.toFixed(1)}" x2="${wallX + 26}" y2="${wallY}" stroke="#059669" stroke-width="2" stroke-dasharray="5,3"/>
-        <text x="${wallX + 34}" y="${((topAtWallY + wallY) / 2 + 4).toFixed(1)}" fill="#059669" font-size="12" font-weight="800" class="mono">HAP: ${fmtShort(r.hap)}</text>
-        <text x="${(seatLeftX + wallX) / 2}" y="${wallY - 8}" text-anchor="middle" fill="#C2410C" font-size="12" font-weight="800" class="mono">Seat: ${fmtShort(r.seatCut)}</text>
-        <text x="${wallX + 10}" y="${((wallY + heelBotY) / 2 + 5).toFixed(1)}" fill="#0F4C81" font-size="12" font-weight="800" class="mono">Heel: ${fmtShort(r.heelPlumb)}</text>
-        <rect x="24" y="48" width="290" height="128" rx="8" fill="#F8FAFC" stroke="${alertCol}" stroke-width="2"/>
-        <text x="38" y="72" fill="${alertCol}" font-size="13" font-weight="800">${r.exceedsOneThird ? '✕ EXCEEDS 1/3 DEPTH LIMIT!' : '✓ WITHIN IRC 1/3 DEPTH LIMIT'}</text>
+        <text x="24" y="28" fill="#1E293B" font-size="13.5" font-weight="800">BIRDSMOUTH NOTCH 1:1 CUT DETAIL &amp; IRC R802.7.1 1/3 DEPTH CHECK</text>
+
+        <!-- Exterior Wall Stud + Double Top Plate -->
+        <rect x="${(wallX - plateW).toFixed(1)}" y="${(wallY + plateH * 2).toFixed(1)}" width="${plateW.toFixed(1)}" height="82" fill="#F1F5F9" stroke="#475569" stroke-width="1.6"/>
+        <rect x="${(wallX - plateW).toFixed(1)}" y="${(wallY + plateH).toFixed(1)}" width="${plateW.toFixed(1)}" height="${plateH}" fill="#DCE8F5" stroke="#1E293B" stroke-width="1.8"/>
+        <line x1="${(wallX - plateW).toFixed(1)}" y1="${(wallY + plateH).toFixed(1)}" x2="${wallX}" y2="${(wallY + plateH * 2).toFixed(1)}" stroke="#64748B" stroke-width="1"/>
+        <line x1="${wallX}" y1="${(wallY + plateH).toFixed(1)}" x2="${(wallX - plateW).toFixed(1)}" y2="${(wallY + plateH * 2).toFixed(1)}" stroke="#64748B" stroke-width="1"/>
+        <rect x="${(wallX - plateW).toFixed(1)}" y="${wallY}" width="${plateW.toFixed(1)}" height="${plateH}" fill="#DCE8F5" stroke="#1E293B" stroke-width="1.8"/>
+        <line x1="${(wallX - plateW).toFixed(1)}" y1="${wallY}" x2="${wallX}" y2="${(wallY + plateH).toFixed(1)}" stroke="#64748B" stroke-width="1"/>
+        <line x1="${wallX}" y1="${wallY}" x2="${(wallX - plateW).toFixed(1)}" y2="${(wallY + plateH).toFixed(1)}" stroke="#64748B" stroke-width="1"/>
+        <text x="${(wallX - plateW / 2).toFixed(1)}" y="${(wallY + plateH * 2 + 24).toFixed(1)}" text-anchor="middle" fill="#1E293B" font-size="10.5" font-weight="800">DOUBLE TOP PLATE</text>
+        <text x="${(wallX - plateW / 2).toFixed(1)}" y="${(wallY + plateH * 2 + 40).toFixed(1)}" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700" class="mono">${fmtShort(p.wallPlateMm)} wide</text>
+
+        <!-- Sloped Rafter with Exact 90° Birdsmouth Notch -->
+        <polygon points="${tUpX.toFixed(1)},${tUpY.toFixed(1)} ${tDnX.toFixed(1)},${tDnY.toFixed(1)} ${bDnX.toFixed(1)},${bDnY.toFixed(1)} ${wallX.toFixed(1)},${heelBotY.toFixed(1)} ${wallX.toFixed(1)},${wallY.toFixed(1)} ${seatLeftX.toFixed(1)},${wallY.toFixed(1)} ${bUpX.toFixed(1)},${bUpY.toFixed(1)}" fill="#EBF3FA" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="${lUpX.toFixed(1)}" y1="${lUpY.toFixed(1)}" x2="${lDnX.toFixed(1)}" y2="${lDnY.toFixed(1)}" stroke="${alertCol}" stroke-width="1.4" stroke-dasharray="6,4"/>
+
+        <!-- Highlighted Seat Cut & Heel Plumb Cut -->
+        <line x1="${seatLeftX.toFixed(1)}" y1="${wallY}" x2="${wallX}" y2="${wallY}" stroke="#D97706" stroke-width="4.2" stroke-linecap="round"/>
+        <line x1="${wallX}" y1="${wallY}" x2="${wallX}" y2="${heelBotY.toFixed(1)}" stroke="#0284C7" stroke-width="4.2" stroke-linecap="round"/>
+
+        <!-- HAP Vertical Dimension Arrow -->
+        <line x1="${wallX}" y1="${topAtWallY.toFixed(1)}" x2="${wallX + 66}" y2="${topAtWallY.toFixed(1)}" stroke="#64748B" stroke-width="1" stroke-dasharray="3,2"/>
+        <line x1="${wallX}" y1="${wallY}" x2="${wallX + 66}" y2="${wallY}" stroke="#64748B" stroke-width="1" stroke-dasharray="3,2"/>
+        ${cadDimLine(wallX + 58, topAtWallY, wallX + 58, wallY, '#059669', 1.6)}
+        <text x="${wallX + 68}" y="${((topAtWallY + wallY) / 2 + 4).toFixed(1)}" fill="#059669" font-size="12" font-weight="800" class="mono">HAP: ${fmtShort(r.hap)}</text>
+
+        <!-- Heel Plumb Vertical Dimension -->
+        <line x1="${wallX}" y1="${heelBotY.toFixed(1)}" x2="${wallX + 36}" y2="${heelBotY.toFixed(1)}" stroke="#64748B" stroke-width="1"/>
+        <text x="${wallX + 14}" y="${(Math.max(wallY + 18, (wallY + heelBotY) / 2 + 5)).toFixed(1)}" fill="#0369A1" font-size="11.5" font-weight="800" class="mono">Heel: ${fmtShort(r.heelPlumb)}</text>
+
+        <!-- Seat Cut Horizontal Dimension -->
+        <line x1="${seatLeftX.toFixed(1)}" y1="${wallY - 26}" x2="${seatLeftX.toFixed(1)}" y2="${wallY}" stroke="#64748B" stroke-width="1"/>
+        <line x1="${wallX}" y1="${wallY - 26}" x2="${wallX}" y2="${wallY}" stroke="#64748B" stroke-width="1"/>
+        ${cadDimLine(seatLeftX, wallY - 20, wallX, wallY - 20, '#B45309', 1.5)}
+        <text x="${((seatLeftX + wallX) / 2).toFixed(1)}" y="${(wallY - 27).toFixed(1)}" text-anchor="middle" fill="#B45309" font-size="11.5" font-weight="800" class="mono">Seat: ${fmtShort(r.seatCut)}</text>
+
+        <!-- Perpendicular Board Width Dimension Outside Eave Tail -->
+        <line x1="${tDnX.toFixed(1)}" y1="${tDnY.toFixed(1)}" x2="${(tDnX + 20 * dx).toFixed(1)}" y2="${(tDnY + 20 * dy).toFixed(1)}" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="${bDnX.toFixed(1)}" y1="${bDnY.toFixed(1)}" x2="${(bDnX + 20 * dx).toFixed(1)}" y2="${(bDnY + 20 * dy).toFixed(1)}" stroke="#94A3B8" stroke-width="1"/>
+        ${cadDimLine(tDnX + 15 * dx, tDnY + 15 * dy, bDnX + 15 * dx, bDnY + 15 * dy, '#1E293B', 1.4)}
+        <text x="${((tDnX + bDnX) / 2 + 24 * dx).toFixed(1)}" y="${((tDnY + bDnY) / 2 + 24 * dy + 4).toFixed(1)}" fill="#1E293B" font-size="11" font-weight="800" class="mono">${p.lumberId} (${fmtShort(r.boardW)})</text>
+
+        <!-- Structural Summary Box -->
+        <rect x="24" y="48" width="292" height="130" rx="8" fill="#F8FAFC" stroke="${alertCol}" stroke-width="1.8"/>
+        <text x="38" y="72" fill="${alertCol}" font-size="12.5" font-weight="800">${r.exceedsOneThird ? '✕ EXCEEDS 1/3 DEPTH LIMIT!' : '✓ WITHIN IRC 1/3 DEPTH LIMIT'}</text>
         <text x="38" y="96" fill="#0F172A" font-size="11.5" font-weight="700" class="mono">Notch Ratio: ${(r.depthRatio * 100).toFixed(1)}% (max 33.3%)</text>
         <text x="38" y="116" fill="#0F172A" font-size="11.5" font-weight="700" class="mono">Perp Notch: ${fmtShort(r.perpDepth)} / ${fmtShort(r.boardW)}</text>
         <text x="38" y="136" fill="#0F172A" font-size="11.5" font-weight="700" class="mono">Remaining Meat: ${fmtShort(r.remDepth)}</text>
-        <text x="38" y="156" fill="#0F4C81" font-size="11.5" font-weight="800" class="mono">Plumb: ${r.plumbDeg.toFixed(1)}° · Seat: ${r.angleDeg.toFixed(1)}°</text>
+        <text x="38" y="156" fill="#0369A1" font-size="11.5" font-weight="800" class="mono">Plumb: ${r.plumbDeg.toFixed(1)}° · Seat: ${r.angleDeg.toFixed(1)}°</text>
       `;
       return { vbX: 0, vbY: 0, vbW: W, vbH: H, innerSvg: inner };
     }
 
-    // Full Rafter Elevation Blueprint
-    const padL = 118, padR = 70, padT = 65, padB = 72;
+    // Tab 1: Full Common Rafter Elevation Blueprint (True-scale wall plate + Top-Right Birdsmouth Zoom Inset)
+    const padL = 160, padR = 82, padT = 66, padB = 84;
+    const ang = (r.angleDeg * Math.PI) / 180;
     const totalSpanW = r.effRun + p.overhangMm + (p.includeRidgeBoard ? p.ridgeThicknessMm / 2 : 0);
-    const totalRiseH = r.rise + r.plumbDepth + 240;
-    const sc = Math.min((W - padL - padR) / Math.max(1, totalSpanW), (H - padT - padB) / Math.max(1, totalRiseH));
+    const tailDropMm = p.overhangMm * Math.tan(ang);
+    const totalRiseH = r.rise + r.plumbDepth + tailDropMm + 220;
+    const sc = Math.min((W - padL - padR) / Math.max(1, totalSpanW), (H - padT - padB - 48) / Math.max(1, totalRiseH));
     const ridgeX = padL + (p.includeRidgeBoard ? (p.ridgeThicknessMm / 2) * sc : 0);
     const wallX = ridgeX + r.effRun * sc;
     const eaveX = wallX + p.overhangMm * sc;
-    const plateY = H - padB - 60;
+    const plateY = H - padB - 54;
     const ridgeTopY = plateY - r.hap * sc - r.rise * sc;
-    const eaveTopY = plateY - r.hap * sc + p.overhangMm * Math.tan((r.angleDeg * Math.PI) / 180) * sc;
+    const eaveTopY = plateY - r.hap * sc + tailDropMm * sc;
     const pDepthPx = r.plumbDepth * sc;
-    const ridgeWpx = Math.max(10, p.ridgeThicknessMm * sc);
+    const ridgeWpx = Math.max(6, p.ridgeThicknessMm * sc);
+    // True-to-scale wall plate width so birdsmouth never collides with an artificially inflated wall block!
+    const truePlateWpx = Math.max(3.5, p.wallPlateMm * sc);
+    const seatPx = r.seatCut * sc;
+    const heelPx = r.heelPlumb * sc;
+
+    // Top-Right Zoomed Birdsmouth Callout Box (always in open sky above rafter slope!)
+    const zx = W - 246, zy = 42, zw = 224, zh = 124;
+    const zsc = Math.min(48 / Math.max(60, r.boardW), 56 / Math.max(60, p.wallPlateMm));
+    const zWx = zx + 126, zWy = zy + 82;
+    const zPw = Math.max(22, p.wallPlateMm * zsc), zSeat = Math.min(zPw, r.seatCut * zsc);
+    const zHap = Math.max(10, r.hap * zsc), zHeel = Math.max(4, r.heelPlumb * zsc), zBw = r.boardW * zsc;
+    const zDx = Math.cos(ang), zDy = Math.sin(ang);
+    const zT1x = zWx - 84 * zDx, zT1y = (zWy - zHap) - 84 * zDy;
+    const zT2x = zWx + 64 * zDx, zT2y = (zWy - zHap) + 64 * zDy;
+    const zB1x = zT1x - zBw * zDy, zB1y = zT1y + zBw * zDx;
+    const zB2x = zT2x - zBw * zDy, zB2y = zT2y + zBw * zDx;
+    // Midpoint on top edge of rafter shifted 12px perpendicularly upward-right (+sin θ, -cos θ)
+    const slAngDeg = (Math.atan2(eaveTopY - ridgeTopY, eaveX - ridgeX) * 180) / Math.PI;
+    const slRad = (slAngDeg * Math.PI) / 180;
+    const lblBaseX = ridgeX + (wallX - ridgeX) * 0.48;
+    const lblBaseY = ridgeTopY + ((plateY - r.hap * sc) - ridgeTopY) * 0.48;
+    const lblX = lblBaseX + 12 * Math.sin(slRad);
+    const lblY = lblBaseY - 12 * Math.cos(slRad);
 
     const inner = `
       <rect x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF"/>
-      <text x="24" y="28" fill="#0F4C81" font-size="14" font-weight="800">COMMON RAFTER ELEVATION · ${r.pitch.toFixed(1)}:12 (${r.angleDeg.toFixed(1)}°) · TOTAL ${fmtLen(r.totalLen)}</text>
-      ${p.includeRidgeBoard ? `<rect x="${(ridgeX - ridgeWpx / 2).toFixed(1)}" y="${ridgeTopY.toFixed(1)}" width="${ridgeWpx.toFixed(1)}" height="${(pDepthPx + 30).toFixed(1)}" fill="#CBD5E1" stroke="#334155" stroke-width="1.5"/>` : ''}
-      <rect x="${(wallX - Math.max(24, p.wallPlateMm * sc)).toFixed(1)}" y="${plateY.toFixed(1)}" width="${Math.max(24, p.wallPlateMm * sc).toFixed(1)}" height="68" fill="#E2E8F0" stroke="#475569" stroke-width="1.6"/>
-      <polygon points="${ridgeX.toFixed(1)},${ridgeTopY.toFixed(1)} ${eaveX.toFixed(1)},${eaveTopY.toFixed(1)} ${eaveX.toFixed(1)},${(eaveTopY + pDepthPx).toFixed(1)} ${wallX.toFixed(1)},${(plateY + r.heelPlumb * sc).toFixed(1)} ${wallX.toFixed(1)},${plateY.toFixed(1)} ${(wallX - r.seatCut * sc).toFixed(1)},${plateY.toFixed(1)} ${ridgeX.toFixed(1)},${(ridgeTopY + pDepthPx).toFixed(1)}" fill="#FEF3C7" stroke="#92400E" stroke-width="2.2" stroke-linejoin="round"/>
-      <line x1="${ridgeX.toFixed(1)}" y1="${(plateY + 86).toFixed(1)}" x2="${wallX.toFixed(1)}" y2="${(plateY + 86).toFixed(1)}" stroke="#0F4C81" stroke-width="1.8"/>
-      <text x="${((ridgeX + wallX) / 2).toFixed(1)}" y="${(plateY + 104).toFixed(1)}" text-anchor="middle" fill="#0F4C81" font-size="11.5" font-weight="800" class="mono">Eff Run: ${fmtLen(r.effRun)}</text>
-      <line x1="${wallX.toFixed(1)}" y1="${(plateY + 86).toFixed(1)}" x2="${eaveX.toFixed(1)}" y2="${(plateY + 86).toFixed(1)}" stroke="#EA580C" stroke-width="1.8"/>
-      <text x="${((wallX + eaveX) / 2).toFixed(1)}" y="${(plateY + 104).toFixed(1)}" text-anchor="middle" fill="#C2410C" font-size="11" font-weight="800" class="mono">OH ${fmtShort(p.overhangMm)}</text>
-      <line x1="${(ridgeX - 24).toFixed(1)}" y1="${ridgeTopY.toFixed(1)}" x2="${(ridgeX - 24).toFixed(1)}" y2="${plateY.toFixed(1)}" stroke="#059669" stroke-width="1.6" stroke-dasharray="4,3"/>
-      <text x="${(ridgeX - 30).toFixed(1)}" y="${((ridgeTopY + plateY) / 2).toFixed(1)}" text-anchor="end" fill="#059669" font-size="11" font-weight="800" class="mono">Rise ${fmtLen(r.rise)}</text>
-      <text x="${((ridgeX + eaveX) / 2 + 56).toFixed(1)}" y="${(Math.max(54, (ridgeTopY + eaveTopY) / 2 - 36)).toFixed(1)}" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="800" class="mono">Total Rafter: ${fmtLen(r.totalLen)} (Common ${fmtLen(r.commonLine)} + Tail ${fmtShort(r.tailLen)})</text>
-      <circle cx="${wallX.toFixed(1)}" cy="${plateY.toFixed(1)}" r="5" fill="${r.exceedsOneThird ? '#DC2626' : '#EA580C'}"/>
-      <text x="${(wallX - 10).toFixed(1)}" y="${(plateY - 12).toFixed(1)}" text-anchor="end" fill="${r.exceedsOneThird ? '#DC2626' : '#0F4C81'}" font-size="11" font-weight="800">Birdsmouth ${(r.depthRatio * 100).toFixed(1)}%</text>
+      <text x="24" y="28" fill="#1E293B" font-size="13.5" font-weight="800">COMMON RAFTER ELEVATION · ${r.pitch.toFixed(1)}:12 (${r.angleDeg.toFixed(1)}°) · TOTAL ${fmtLen(r.totalLen)}</text>
+
+      <!-- Ceiling Joist Tie Reference & True-Scale Exterior Wall Plate -->
+      <rect x="${ridgeX.toFixed(1)}" y="${(plateY - 7).toFixed(1)}" width="${Math.max(0, wallX - truePlateWpx - ridgeX).toFixed(1)}" height="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+      ${p.includeRidgeBoard ? `<rect x="${(ridgeX - ridgeWpx).toFixed(1)}" y="${ridgeTopY.toFixed(1)}" width="${ridgeWpx.toFixed(1)}" height="${(pDepthPx + 22).toFixed(1)}" fill="#CBD5E1" stroke="#1E293B" stroke-width="1.5"/>` : ''}
+      <rect x="${(wallX - truePlateWpx).toFixed(1)}" y="${plateY.toFixed(1)}" width="${truePlateWpx.toFixed(1)}" height="58" fill="#DCE8F5" stroke="#1E293B" stroke-width="1.5"/>
+
+      <!-- Main Sloped Rafter Timber with True-Scale Birdsmouth -->
+      <polygon points="${ridgeX.toFixed(1)},${ridgeTopY.toFixed(1)} ${eaveX.toFixed(1)},${eaveTopY.toFixed(1)} ${eaveX.toFixed(1)},${(eaveTopY + pDepthPx).toFixed(1)} ${wallX.toFixed(1)},${(plateY + heelPx).toFixed(1)} ${wallX.toFixed(1)},${plateY.toFixed(1)} ${(wallX - seatPx).toFixed(1)},${plateY.toFixed(1)} ${ridgeX.toFixed(1)},${(ridgeTopY + pDepthPx).toFixed(1)}" fill="#EBF3FA" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+
+      <!-- Effective Run & Overhang CAD Dimension Arrows -->
+      <line x1="${ridgeX.toFixed(1)}" y1="${(ridgeTopY + pDepthPx + 8).toFixed(1)}" x2="${ridgeX.toFixed(1)}" y2="${(plateY + 80).toFixed(1)}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="${wallX.toFixed(1)}" y1="${(plateY + 60).toFixed(1)}" x2="${wallX.toFixed(1)}" y2="${(plateY + 82).toFixed(1)}" stroke="#94A3B8" stroke-width="1"/>
+      <line x1="${eaveX.toFixed(1)}" y1="${(eaveTopY + pDepthPx + 6).toFixed(1)}" x2="${eaveX.toFixed(1)}" y2="${(plateY + 82).toFixed(1)}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>
+      ${cadDimLine(ridgeX, plateY + 74, wallX, plateY + 74, '#0369A1', 1.6)}
+      <text x="${((ridgeX + wallX) / 2).toFixed(1)}" y="${(plateY + 93).toFixed(1)}" text-anchor="middle" fill="#0369A1" font-size="11.5" font-weight="800" class="mono">Effective Run: ${fmtLen(r.effRun)}</text>
+      ${p.overhangMm > 5 ? `${cadDimLine(wallX, plateY + 74, eaveX, plateY + 74, '#B45309', 1.6)}<text x="${(Math.max(wallX + 28, (wallX + eaveX) / 2)).toFixed(1)}" y="${(plateY + 93).toFixed(1)}" text-anchor="middle" fill="#B45309" font-size="11" font-weight="800" class="mono">OH ${fmtShort(p.overhangMm)}</text>` : ''}
+
+      <!-- Ridge Rise Vertical CAD Dimension Arrow (never clips on left!) -->
+      <line x1="${(ridgeX - 34).toFixed(1)}" y1="${(ridgeTopY + r.hap * sc).toFixed(1)}" x2="${ridgeX.toFixed(1)}" y2="${(ridgeTopY + r.hap * sc).toFixed(1)}" stroke="#94A3B8" stroke-width="1"/>
+      <line x1="${(ridgeX - 34).toFixed(1)}" y1="${plateY.toFixed(1)}" x2="${(wallX - truePlateWpx).toFixed(1)}" y2="${plateY.toFixed(1)}" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4,3"/>
+      ${cadDimLine(ridgeX - 26, ridgeTopY + r.hap * sc, ridgeX - 26, plateY, '#059669', 1.6)}
+      <text x="${(ridgeX - 34).toFixed(1)}" y="${((ridgeTopY + r.hap * sc + plateY) / 2 + 4).toFixed(1)}" text-anchor="end" fill="#059669" font-size="11.5" font-weight="800" class="mono">Rise ${fmtLen(r.rise)}</text>
+
+      <!-- Slope Length Label rotated cleanly parallel above rafter -->
+      <text x="${lblX.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" transform="rotate(${slAngDeg.toFixed(2)} ${lblX.toFixed(1)} ${lblY.toFixed(1)})" fill="#1E293B" font-size="11" font-weight="800" class="mono">Total: ${fmtLen(r.totalLen)} (Line ${fmtLen(r.commonLine)} + Tail ${fmtShort(r.tailLen)})</text>
+
+      <!-- Bearing Callout Circle + Leader to Top-Right Birdsmouth Zoom Inset -->
+      <circle cx="${wallX.toFixed(1)}" cy="${plateY.toFixed(1)}" r="12" fill="none" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <line x1="${wallX.toFixed(1)}" y1="${(plateY - 12).toFixed(1)}" x2="${(zx + 40).toFixed(1)}" y2="${(zy + zh).toFixed(1)}" stroke="#0284C7" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <!-- Top-Right Magnified Birdsmouth Inset Box -->
+      <g>
+        <rect x="${zx}" y="${zy}" width="${zw}" height="${zh}" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+        <clipPath id="rafter-zoom-clip"><rect x="${zx + 2}" y="${zy + 20}" width="${zw - 4}" height="${zh - 22}" rx="5"/></clipPath>
+        <text x="${zx + 10}" y="${zy + 15}" fill="#0369A1" font-size="10" font-weight="800" class="mono">DETAIL A · BIRDSMOUTH (${(r.depthRatio * 100).toFixed(1)}%)</text>
+        <g clip-path="url(#rafter-zoom-clip)">
+          <rect x="${(zWx - zPw).toFixed(1)}" y="${zWy}" width="${zPw.toFixed(1)}" height="42" fill="#DCE8F5" stroke="#1E293B" stroke-width="1.4"/>
+          <polygon points="${zT1x.toFixed(1)},${zT1y.toFixed(1)} ${zT2x.toFixed(1)},${zT2y.toFixed(1)} ${zB2x.toFixed(1)},${zB2y.toFixed(1)} ${zWx},${(zWy + zHeel).toFixed(1)} ${zWx},${zWy} ${(zWx - zSeat).toFixed(1)},${zWy} ${zB1x.toFixed(1)},${zB1y.toFixed(1)}" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6" stroke-linejoin="round"/>
+          <polyline points="${(zWx - zSeat).toFixed(1)},${zWy} ${zWx},${zWy} ${zWx},${(zWy + zHeel).toFixed(1)}" fill="none" stroke="${r.exceedsOneThird ? '#DC2626' : '#0284C7'}" stroke-width="2.6"/>
+          <text x="${zx + 10}" y="${zy + zh - 22}" fill="#1E293B" font-size="9.5" font-weight="700" class="mono">Seat ${fmtShort(r.seatCut)}</text>
+          <text x="${zx + 10}" y="${zy + zh - 8}" fill="#059669" font-size="9.5" font-weight="800" class="mono">HAP ${fmtShort(r.hap)}</text>
+        </g>
+      </g>
     `;
     return { vbX: 0, vbY: 0, vbW: W, vbH: H, innerSvg: inner };
   }
@@ -411,42 +519,96 @@
   }
 
   function buildDeckSvg(p, r) {
-    const W = 920, H = 470, pad = 74;
-    const sc = Math.min((W - pad * 2) / p.widthMm, (H - pad * 2 - 20) / p.depthMm);
+    const W = 920, H = 470, padX = 110, padY = 78;
+    const sc = Math.min((W - padX * 2) / p.widthMm, (H - padY * 2 - 16) / p.depthMm);
     const dw = p.widthMm * sc, dh = p.depthMm * sc;
     const ox = (W - dw) / 2, oy = (H - dh) / 2 + 12;
-    const out = [`<rect x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF"/>`];
-    out.push(`<text x="24" y="28" fill="#0F4C81" font-size="14" font-weight="800">DECK STRUCTURAL FRAMING PLAN · ${fmtLen(p.widthMm)} × ${fmtLen(p.depthMm)} (${r.areaSqFt.toFixed(0)} sq ft)</text>`);
-    if (p.attachedLedger) {
-      out.push(`<rect x="${ox - 10}" y="${oy - 22}" width="${dw + 20}" height="22" fill="#CBD5E1" stroke="#334155" stroke-width="1.5"/>`);
-      out.push(`<text x="${W / 2}" y="${oy - 7}" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="800">HOUSE LEDGER BOARD (${r.hangers} JOIST HANGERS)</text>`);
+    const cantPx = Math.min(dh * 0.25, p.cantileverMm * sc);
+    const beamYs = [];
+    for (let b = 0; b < r.beamCount; b++) {
+      beamYs.push(
+        p.attachedLedger
+          ? oy + ((b + 1) / r.beamCount) * (dh - cantPx)
+          : oy + 18 + (b / Math.max(1, r.beamCount - 1)) * (dh - cantPx - 18)
+      );
     }
-    out.push(`<rect x="${ox}" y="${oy}" width="${dw}" height="${dh}" fill="#F8FAFC" stroke="#0F4C81" stroke-width="2.4"/>`);
+
+    const out = [`<rect x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF"/>`];
+    out.push(`<text x="24" y="28" fill="#1E293B" font-size="13.5" font-weight="800">DECK STRUCTURAL FRAMING PLAN · ${fmtLen(p.widthMm)} × ${fmtLen(p.depthMm)} (${r.areaSqFt.toFixed(0)} sq ft)</text>`);
+
+    if (p.attachedLedger) {
+      out.push(`<rect x="${(ox - 12).toFixed(1)}" y="${(oy - 26).toFixed(1)}" width="${(dw + 24).toFixed(1)}" height="20" fill="#E2E8F0" stroke="#475569" stroke-width="1.3"/>`);
+      out.push(`<rect x="${ox.toFixed(1)}" y="${(oy - 6).toFixed(1)}" width="${dw.toFixed(1)}" height="6" fill="#94AEC9" stroke="#1E293B" stroke-width="1.4"/>`);
+      out.push(`<text x="${W / 2}" y="${(oy - 12).toFixed(1)}" text-anchor="middle" fill="#1E293B" font-size="10.5" font-weight="800">HOUSE EXTERIOR WALL &amp; LEDGER BOARD (${r.hangers} STEEL JOIST HANGERS)</text>`);
+    }
+
     if (p.viewTab === 'decking') {
-      const stepY = dh / Math.max(1, r.deckRows);
-      for (let i = 0; i < r.deckRows; i++) {
-        out.push(`<rect x="${ox + 1}" y="${(oy + i * stepY).toFixed(1)}" width="${dw - 2}" height="${Math.max(2, stepY - 1.5).toFixed(1)}" fill="${i % 2 ? '#FEF3C7' : '#FDE68A'}" stroke="#B45309" stroke-width="0.6"/>`);
-      }
-    } else {
+      out.push(`<rect x="${ox.toFixed(1)}" y="${oy.toFixed(1)}" width="${dw.toFixed(1)}" height="${dh.toFixed(1)}" fill="#F8FAFC" stroke="#1E293B" stroke-width="2"/>`);
+      // Underlying dashed joist lines
       for (let i = 0; i < r.joistCount; i++) {
         const jx = ox + (i / Math.max(1, r.joistCount - 1)) * dw;
-        out.push(`<line x1="${jx.toFixed(1)}" y1="${oy}" x2="${jx.toFixed(1)}" y2="${oy + dh}" stroke="#64748B" stroke-width="1.6"/>`);
+        out.push(`<line x1="${jx.toFixed(1)}" y1="${oy}" x2="${jx.toFixed(1)}" y2="${(oy + dh).toFixed(1)}" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3,3"/>`);
       }
-      // Drop Beams & Footing Piers
-      const cantPx = Math.min(dh * 0.25, p.cantileverMm * sc);
-      for (let b = 0; b < r.beamCount; b++) {
-        const by = p.attachedLedger
-          ? oy + ((b + 1) / r.beamCount) * (dh - cantPx)
-          : oy + 20 + (b / Math.max(1, r.beamCount - 1)) * (dh - cantPx - 20);
-        out.push(`<rect x="${ox}" y="${(by - 5).toFixed(1)}" width="${dw}" height="10" fill="#0F4C81" opacity="0.88"/>`);
+      const stepY = dh / Math.max(1, r.deckRows);
+      for (let i = 0; i < r.deckRows; i++) {
+        const ry = oy + i * stepY;
+        const bh = Math.max(2.2, stepY - 1.4);
+        out.push(`<rect x="${(ox + 1).toFixed(1)}" y="${ry.toFixed(1)}" width="${(dw - 2).toFixed(1)}" height="${bh.toFixed(1)}" fill="${i % 2 ? '#E2EDF8' : '#EFF6FF'}" fill-opacity="0.88" stroke="#334155" stroke-width="0.7"/>`);
+      }
+    } else {
+      // 1. Concrete Pier Footings (DRAWN FIRST — underneath drop beams & joists!)
+      for (const by of beamYs) {
         for (let k = 0; k < r.postsPerBeam; k++) {
           const px = ox + 16 + (k / Math.max(1, r.postsPerBeam - 1)) * (dw - 32);
-          out.push(`<circle cx="${px.toFixed(1)}" cy="${by.toFixed(1)}" r="9" fill="#EA580C" stroke="#FFFFFF" stroke-width="2"/>`);
+          out.push(`<circle cx="${px.toFixed(1)}" cy="${by.toFixed(1)}" r="12.5" fill="#E2E8F0" stroke="#475569" stroke-width="1.3" stroke-dasharray="3,2"/>`);
+          out.push(`<circle cx="${px.toFixed(1)}" cy="${by.toFixed(1)}" r="8.5" fill="#CBD5E1" stroke="#1E293B" stroke-width="1.4"/>`);
         }
       }
+
+      // 2. Dropped 2-Ply Support Beam(s) (DRAWN SECOND — over piers, under floor joists!)
+      for (const by of beamYs) {
+        out.push(`<rect x="${(ox - 4).toFixed(1)}" y="${(by - 5.5).toFixed(1)}" width="${(dw + 8).toFixed(1)}" height="11" rx="1" fill="#DCE8F5" stroke="#0369A1" stroke-width="1.8"/>`);
+        out.push(`<line x1="${(ox - 4).toFixed(1)}" y1="${by.toFixed(1)}" x2="${(ox + dw + 4).toFixed(1)}" y2="${by.toFixed(1)}" stroke="#0369A1" stroke-width="0.9" stroke-dasharray="5,3"/>`);
+      }
+
+      // 3. Perimeter Frame Backdrop & Parallel Floor Joists + Steel U-Hangers (DRAWN ON TOP!)
+      out.push(`<rect x="${ox.toFixed(1)}" y="${oy.toFixed(1)}" width="${dw.toFixed(1)}" height="${dh.toFixed(1)}" fill="none" stroke="#1E293B" stroke-width="2.6"/>`);
+      const jw = Math.max(2.2, Math.min(4.2, dw / Math.max(16, r.joistCount * 5.5)));
+      for (let i = 0; i < r.joistCount; i++) {
+        const jx = ox + (i / Math.max(1, r.joistCount - 1)) * dw;
+        out.push(`<rect x="${(jx - jw / 2).toFixed(1)}" y="${oy.toFixed(1)}" width="${jw.toFixed(1)}" height="${dh.toFixed(1)}" fill="#F8FAFC" stroke="#334155" stroke-width="1.15"/>`);
+        if (p.attachedLedger && i > 0 && i < r.joistCount - 1) {
+          out.push(`<path d="M ${(jx - jw / 2 - 2.2).toFixed(1)} ${oy.toFixed(1)} L ${(jx - jw / 2 - 2.2).toFixed(1)} ${(oy + 6.5).toFixed(1)} L ${(jx + jw / 2 + 2.2).toFixed(1)} ${(oy + 6.5).toFixed(1)} L ${(jx + jw / 2 + 2.2).toFixed(1)} ${oy.toFixed(1)}" fill="none" stroke="#0284C7" stroke-width="1.2"/>`);
+        }
+        // Post-to-beam steel saddle brackets shown cleanly underneath beam line
+      }
+
+      // Right-side Joist Span + Cantilever CAD Dimension Arrows
+      const lastBeamY = beamYs[beamYs.length - 1] || (oy + dh - cantPx);
+      const firstRefY = p.attachedLedger ? oy : (beamYs[0] || oy);
+      out.push(`<line x1="${(ox + dw + 4).toFixed(1)}" y1="${firstRefY.toFixed(1)}" x2="${(ox + dw + 34).toFixed(1)}" y2="${firstRefY.toFixed(1)}" stroke="#94A3B8" stroke-width="1"/>`);
+      out.push(`<line x1="${(ox + dw + 6).toFixed(1)}" y1="${lastBeamY.toFixed(1)}" x2="${(ox + dw + 34).toFixed(1)}" y2="${lastBeamY.toFixed(1)}" stroke="#0369A1" stroke-width="1"/>`);
+      out.push(`<line x1="${(ox + dw + 4).toFixed(1)}" y1="${(oy + dh).toFixed(1)}" x2="${(ox + dw + 34).toFixed(1)}" y2="${(oy + dh).toFixed(1)}" stroke="#94A3B8" stroke-width="1"/>`);
+      if (lastBeamY - firstRefY > 18) {
+        out.push(cadDimLine(ox + dw + 26, firstRefY, ox + dw + 26, lastBeamY, '#0369A1', 1.4));
+        out.push(`<text x="${(ox + dw + 34).toFixed(1)}" y="${((firstRefY + lastBeamY) / 2 + 4).toFixed(1)}" fill="#0369A1" font-size="10.5" font-weight="800" class="mono">Span ${fmtLen(r.joistSpanMm)}</text>`);
+      }
+      if (cantPx > 8) {
+        out.push(cadDimLine(ox + dw + 26, lastBeamY, ox + dw + 26, oy + dh, '#B45309', 1.4));
+        out.push(`<text x="${(ox + dw + 34).toFixed(1)}" y="${((lastBeamY + oy + dh) / 2 + 4).toFixed(1)}" fill="#B45309" font-size="10.5" font-weight="800" class="mono">Cant. ${fmtShort(p.cantileverMm)}</text>`);
+      }
     }
-    out.push(`<text x="${W / 2}" y="${(oy + dh + 26).toFixed(1)}" text-anchor="middle" fill="#0F4C81" font-size="12" font-weight="800" class="mono">Width ${fmtLen(p.widthMm)} · ${r.joistCount} Joists (${p.joistLumberId} @ ${fmtShort(p.spacingMm)} OC)</text>`);
-    out.push(`<text x="${(ox - 16).toFixed(1)}" y="${(oy + dh / 2).toFixed(1)}" text-anchor="middle" transform="rotate(-90 ${(ox - 16).toFixed(1)} ${(oy + dh / 2).toFixed(1)})" fill="#0F172A" font-size="12" font-weight="800" class="mono">Depth ${fmtLen(p.depthMm)}</text>`);
+
+    // Bottom Width & Left Depth CAD Dimension Arrows
+    out.push(`<line x1="${ox.toFixed(1)}" y1="${(oy + dh + 4).toFixed(1)}" x2="${ox.toFixed(1)}" y2="${(oy + dh + 28).toFixed(1)}" stroke="#94A3B8" stroke-width="1"/>`);
+    out.push(`<line x1="${(ox + dw).toFixed(1)}" y1="${(oy + dh + 4).toFixed(1)}" x2="${(ox + dw).toFixed(1)}" y2="${(oy + dh + 28).toFixed(1)}" stroke="#94A3B8" stroke-width="1"/>`);
+    out.push(cadDimLine(ox, oy + dh + 22, ox + dw, oy + dh + 22, '#1E293B', 1.5));
+    out.push(`<text x="${W / 2}" y="${(oy + dh + 40).toFixed(1)}" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="800" class="mono">Width ${fmtLen(p.widthMm)} · ${r.joistCount} × ${p.joistLumberId} @ ${fmtShort(p.spacingMm)} OC · ${r.totalFootings} Concrete Piers</text>`);
+
+    out.push(`<line x1="${(ox - 28).toFixed(1)}" y1="${oy.toFixed(1)}" x2="${(ox - 4).toFixed(1)}" y2="${oy.toFixed(1)}" stroke="#94A3B8" stroke-width="1"/>`);
+    out.push(`<line x1="${(ox - 28).toFixed(1)}" y1="${(oy + dh).toFixed(1)}" x2="${(ox - 4).toFixed(1)}" y2="${(oy + dh).toFixed(1)}" stroke="#94A3B8" stroke-width="1"/>`);
+    out.push(cadDimLine(ox - 22, oy, ox - 22, oy + dh, '#1E293B', 1.5));
+    out.push(`<text x="${(ox - 32).toFixed(1)}" y="${(oy + dh / 2).toFixed(1)}" text-anchor="middle" transform="rotate(-90 ${(ox - 32).toFixed(1)} ${(oy + dh / 2).toFixed(1)})" fill="#1E293B" font-size="11.5" font-weight="800" class="mono">Depth ${fmtLen(p.depthMm)}</text>`);
     return { vbX: 0, vbY: 0, vbW: W, vbH: H, innerSvg: out.join('') };
   }
 
@@ -579,12 +741,114 @@
   }
 
   function buildPipeSvg(p, r) {
-    const W = 920, H = 460, padL = 68, padR = 54, padT = 56, padB = 68;
+    const W = 920, H = 460;
+
+    if (p.viewTab === 'fitup') {
+      // Tab 2: True-Scale 2D Branch-to-Header Pipe Saddle Fit-Up CAD Elevation
+      const th = (r.ang * Math.PI) / 180;
+      const sinT = Math.sin(th), cosT = Math.cos(th);
+      const branchStubMm = Math.max(r.bOd * 1.65, r.cutDepth + 95);
+      const sc = Math.min(260 / Math.max(80, r.hOd + branchStubMm * sinT), 480 / Math.max(180, r.hOd * 3.2));
+      const hCy = 328;
+      const hRadPx = (r.hOd / 2) * sc;
+      const hTopY = hCy - hRadPx, hBotY = hCy + hRadPx;
+      const hX1 = 216, hX2 = 796;
+      const intX = 486; // centerline intersection with header axis at (intX, hCy)
+
+      // Branch axis unit vector pointing UP-RIGHT from header axis: u = (cos th, -sin th)
+      // Perpendicular normal across branch diameter: n = (sin th, cos th)
+      const ux = cosT, uy = -sinT;
+      const nx = sinT, ny = cosT;
+      const bOutRpx = (r.bOd / 2) * sc;
+      const bInRpx = (r.bId / 2) * sc;
+      const topDistPx = (r.R2 / sinT + branchStubMm) * sc;
+
+      // Exact 2D side-elevation coping weld curve across branch width s in [-1, 1]
+      const saddlePts = [];
+      const N = 36;
+      for (let i = 0; i <= N; i++) {
+        const s = -1 + (2 * i) / N;
+        const rad = Math.acos(Math.max(-1, Math.min(1, s)));
+        const yOff = Math.max(-r.R2, Math.min(r.R2, p.offsetMm + r.r * Math.sin(rad)));
+        const surfHalfH = Math.sqrt(Math.max(0, r.R2 * r.R2 - yOff * yOff)) * sc;
+        const perpOffPx = s * bOutRpx;
+        const tRay = (surfHalfH + perpOffPx * ny) / Math.max(0.15, sinT);
+        const px = intX + perpOffPx * nx + tRay * ux;
+        const py = hCy + perpOffPx * ny + tRay * uy;
+        saddlePts.push([px, py]);
+      }
+
+      const topL = [intX - bOutRpx * nx + topDistPx * ux, hCy - bOutRpx * ny + topDistPx * uy];
+      const topR = [intX + bOutRpx * nx + topDistPx * ux, hCy + bOutRpx * ny + topDistPx * uy];
+      const branchPoly = [
+        `${topL[0].toFixed(1)},${topL[1].toFixed(1)}`,
+        ...saddlePts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`),
+        `${topR[0].toFixed(1)},${topR[1].toFixed(1)}`,
+      ].join(' ');
+
+      const inTopL = [intX - bInRpx * nx + topDistPx * ux, hCy - bInRpx * ny + topDistPx * uy];
+      const inTopR = [intX + bInRpx * nx + topDistPx * ux, hCy + bInRpx * ny + topDistPx * uy];
+      const saddleLeft = saddlePts[0], saddleRight = saddlePts[saddlePts.length - 1];
+      const bLblX = (topL[0] + topR[0]) / 2 + 27 * ux;
+      const bLblY = (topL[1] + topR[1]) / 2 + 27 * uy;
+      const bRotDeg = (Math.atan2(ny, nx) * 180) / Math.PI;
+
+      const fitSvg = `
+        <rect x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF"/>
+        <defs>
+          <linearGradient id="pipe-hdr-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#AFC4DA"/><stop offset="30%" stop-color="#F1F6FB"/><stop offset="70%" stop-color="#CBDCEB"/><stop offset="100%" stop-color="#94AEC9"/>
+          </linearGradient>
+        </defs>
+        <text x="24" y="28" fill="#1E293B" font-size="13.5" font-weight="800">2D PIPE SADDLE JOINT FIT-UP ELEVATION · BRANCH ${fmtShort(r.bOd)} INTO HEADER ${fmtShort(r.hOd)} @ ${r.ang.toFixed(1)}°</text>
+
+        <!-- Horizontal Header Pipe Cylinder -->
+        <rect x="${hX1}" y="${hTopY.toFixed(1)}" width="${hX2 - hX1}" height="${(hRadPx * 2).toFixed(1)}" fill="url(#pipe-hdr-grad)" stroke="#1E293B" stroke-width="2"/>
+        <ellipse cx="${hX1}" cy="${hCy}" rx="${Math.max(8, hRadPx * 0.24).toFixed(1)}" ry="${hRadPx.toFixed(1)}" fill="#DCE8F5" stroke="#1E293B" stroke-width="1.8"/>
+        <ellipse cx="${hX2}" cy="${hCy}" rx="${Math.max(8, hRadPx * 0.24).toFixed(1)}" ry="${hRadPx.toFixed(1)}" fill="#B9CEE4" stroke="#1E293B" stroke-width="1.8"/>
+        <line x1="${hX1 - 18}" y1="${hCy}" x2="${hX2 + 22}" y2="${hCy}" stroke="#64748B" stroke-width="1.1" stroke-dasharray="10,4,2,4"/>
+
+        <!-- Angled Coped Branch Pipe Sitting Flush on Header Saddle -->
+        <polygon points="${branchPoly}" fill="#EBF3FA" fill-opacity="0.93" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+        ${p.branchWallMm > 0.4 ? `
+          <line x1="${inTopL[0].toFixed(1)}" y1="${inTopL[1].toFixed(1)}" x2="${(saddleLeft[0] + (bOutRpx - bInRpx) * nx).toFixed(1)}" y2="${(saddleLeft[1]).toFixed(1)}" stroke="#64748B" stroke-width="1.1" stroke-dasharray="4,3"/>
+          <line x1="${inTopR[0].toFixed(1)}" y1="${inTopR[1].toFixed(1)}" x2="${(saddleRight[0] - (bOutRpx - bInRpx) * nx).toFixed(1)}" y2="${(saddleRight[1]).toFixed(1)}" stroke="#64748B" stroke-width="1.1" stroke-dasharray="4,3"/>
+        ` : ''}
+        <!-- Branch Centerline -->
+        <line x1="${intX}" y1="${hCy}" x2="${(intX + (topDistPx + 18) * ux).toFixed(1)}" y2="${(hCy + (topDistPx + 18) * uy).toFixed(1)}" stroke="#0284C7" stroke-width="1.2" stroke-dasharray="9,4,2,4"/>
+        <!-- Highlighted Coping Saddle Weld Curve -->
+        <polyline points="${saddlePts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ')}" fill="none" stroke="#D97706" stroke-width="3.2" stroke-linecap="round"/>
+
+        <!-- Header OD Vertical CAD Dimension (generous left margin, zero clip!) -->
+        <line x1="170" y1="${hTopY.toFixed(1)}" x2="${hX1 - 8}" y2="${hTopY.toFixed(1)}" stroke="#94A3B8" stroke-width="1"/>
+        <line x1="170" y1="${hBotY.toFixed(1)}" x2="${hX1 - 8}" y2="${hBotY.toFixed(1)}" stroke="#94A3B8" stroke-width="1"/>
+        ${cadDimLine(178, hTopY, 178, hBotY, '#1E293B', 1.5)}
+        <text x="168" y="${(hCy + 4).toFixed(1)}" text-anchor="end" fill="#1E293B" font-size="11.5" font-weight="800" class="mono">Header OD ${fmtShort(r.hOd)}</text>
+
+        <!-- Branch OD Perpendicular CAD Dimension -->
+        <line x1="${topL[0].toFixed(1)}" y1="${topL[1].toFixed(1)}" x2="${(topL[0] + 18 * ux).toFixed(1)}" y2="${(topL[1] + 18 * uy).toFixed(1)}" stroke="#94A3B8" stroke-width="0.9"/>
+        <line x1="${topR[0].toFixed(1)}" y1="${topR[1].toFixed(1)}" x2="${(topR[0] + 18 * ux).toFixed(1)}" y2="${(topR[1] + 18 * uy).toFixed(1)}" stroke="#94A3B8" stroke-width="0.9"/>
+        ${cadDimLine(topL[0] + 14 * ux, topL[1] + 14 * uy, topR[0] + 14 * ux, topR[1] + 14 * uy, '#0369A1', 1.5)}
+        <text x="${bLblX.toFixed(1)}" y="${bLblY.toFixed(1)}" transform="rotate(${bRotDeg.toFixed(1)} ${bLblX.toFixed(1)} ${bLblY.toFixed(1)})" text-anchor="middle" fill="#0369A1" font-size="11.5" font-weight="800" class="mono">Branch OD ${fmtShort(r.bOd)} (ID ${fmtShort(r.bId)})</text>
+
+        <!-- Intersection Angle Arc -->
+        <path d="M ${(intX + 58).toFixed(1)} ${hCy} A 58 58 0 0 0 ${(intX + 58 * ux).toFixed(1)} ${(hCy + 58 * uy).toFixed(1)}" fill="none" stroke="#0284C7" stroke-width="1.6"/>
+        <text x="${(intX + 74).toFixed(1)}" y="${(hCy - 16).toFixed(1)}" fill="#0369A1" font-size="12" font-weight="800" class="mono">θ = ${r.ang.toFixed(1)}°</text>
+
+        <text x="${W / 2}" y="${H - 18}" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="800" class="mono">Saddle Cut Depth: ${fmtShort(r.cutDepth)} · Offset: ${fmtShort(p.offsetMm)} · Fit Mode: ${p.fitMode === 'inner-wall' ? 'Inner Wall Zero-Gap' : 'Outer Wall'}</text>
+      `;
+      return { vbX: 0, vbY: 0, vbW: W, vbH: H, innerSvg: fitSvg };
+    }
+
+    // Tab 1: 360° 1:1 Unrolled Flat Wrap-Around Coping Template
+    const padL = 136, padR = 88, padT = 62, padB = 78;
     const scX = (W - padL - padR) / Math.max(1, r.totalW);
     const scY = (H - padT - padB) / Math.max(1, r.totalH);
     const sc = Math.min(scX, scY);
     const dw = r.totalW * sc, dh = r.totalH * sc;
-    const ox = (W - dw) / 2, baseY = H - padB;
+    const ox = Math.max(padL, (W - dw) / 2), baseY = H - padB;
+    const minOrdPx = p.baseTailMm * sc;
+    const maxOrdPx = (p.baseTailMm + r.cutDepth) * sc;
     const polyPts = [
       `${ox.toFixed(1)},${baseY.toFixed(1)}`,
       ...r.pts.map(pt => `${(ox + pt.x * sc).toFixed(1)},${(baseY - pt.ord * sc).toFixed(1)}`),
@@ -594,17 +858,46 @@
       const mx = ox + m.x * sc, my = baseY - m.ord * sc;
       const showLbl = idx % (p.stations === 24 ? 2 : 1) === 0;
       return `<line x1="${mx.toFixed(1)}" y1="${baseY}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="3,3"/>`
-        + (showLbl ? `<text x="${mx.toFixed(1)}" y="${baseY + 16}" text-anchor="middle" fill="#475569" font-size="9.5" class="mono">${Math.round(m.deg)}°</text><text x="${mx.toFixed(1)}" y="${(my - 6).toFixed(1)}" text-anchor="middle" fill="#0F4C81" font-size="9.5" font-weight="800" class="mono">${Math.round(m.ord)}</text>` : '');
+        + (showLbl ? `<text x="${mx.toFixed(1)}" y="${baseY + 15}" text-anchor="middle" fill="#475569" font-size="9.5" class="mono">${Math.round(m.deg)}°</text><text x="${mx.toFixed(1)}" y="${(my - 6).toFixed(1)}" text-anchor="middle" fill="#0369A1" font-size="9.5" font-weight="800" class="mono">${Math.round(m.ord)}</text>` : '');
     }).join('');
     const ovX = ox + r.circ * sc, ovW = p.overlapMm * sc;
+    const calBarPx = Math.min(100 * sc, 156);
+    const calMm = calBarPx / Math.max(1e-6, sc);
+    const calX2 = W - 28, calX1 = calX2 - calBarPx;
+
     const inner = `
       <rect x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF"/>
-      <text x="24" y="28" fill="#0F4C81" font-size="14" font-weight="800">360° FLAT WRAP-AROUND COPING TEMPLATE · ${r.ang.toFixed(1)}° (${p.fitMode.toUpperCase()})</text>
-      <polygon points="${polyPts}" fill="#EFF6FF" stroke="#0F4C81" stroke-width="2.4" stroke-linejoin="round"/>
-      ${p.overlapMm > 0 ? `<rect x="${ovX.toFixed(1)}" y="${(baseY - p.baseTailMm * sc).toFixed(1)}" width="${ovW.toFixed(1)}" height="${(p.baseTailMm * sc).toFixed(1)}" fill="#FFF7ED" stroke="#EA580C" stroke-dasharray="4,3" stroke-width="1.4"/>` : ''}
+      <text x="24" y="28" fill="#1E293B" font-size="13.5" font-weight="800">360° FLAT WRAP-AROUND COPING TEMPLATE · ${r.ang.toFixed(1)}° (${p.fitMode.toUpperCase()})</text>
+
+      <!-- Main Unrolled Fishmouth Wrap Polygon -->
+      <polygon points="${polyPts}" fill="#EBF3FA" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+      <!-- Highlighted Top Fishmouth Cut Curve -->
+      <polyline points="${r.pts.map(pt => `${(ox + pt.x * sc).toFixed(1)},${(baseY - pt.ord * sc).toFixed(1)}`).join(' ')}" fill="none" stroke="#D97706" stroke-width="2.8"/>
+      <!-- Base Tail Reference Line -->
+      <line x1="${ox.toFixed(1)}" y1="${(baseY - minOrdPx).toFixed(1)}" x2="${(ox + r.circ * sc).toFixed(1)}" y2="${(baseY - minOrdPx).toFixed(1)}" stroke="#64748B" stroke-width="1" stroke-dasharray="5,3"/>
+
+      ${p.overlapMm > 0 ? `<rect x="${ovX.toFixed(1)}" y="${(baseY - minOrdPx).toFixed(1)}" width="${ovW.toFixed(1)}" height="${minOrdPx.toFixed(1)}" fill="#FEF3C7" stroke="#B45309" stroke-dasharray="4,3" stroke-width="1.4"/>` : ''}
       ${gridLines}
-      <line x1="${ox}" y1="${baseY}" x2="${(ox + r.circ * sc).toFixed(1)}" y2="${baseY}" stroke="#0F172A" stroke-width="2.2"/>
-      <text x="${W / 2}" y="${H - 18}" text-anchor="middle" fill="#0F4C81" font-size="12" font-weight="800" class="mono">Wrap Circumference: ${fmtShort(r.circ)} (+ ${fmtShort(p.overlapMm)} overlap) · Cut Depth: ${fmtShort(r.cutDepth)}</text>
+      <line x1="${ox.toFixed(1)}" y1="${baseY}" x2="${(ox + r.circ * sc).toFixed(1)}" y2="${baseY}" stroke="#1E293B" stroke-width="2.2"/>
+
+      <!-- Left Vertical Max Ordinate / Cut Depth CAD Dimension -->
+      <line x1="${(ox - 34).toFixed(1)}" y1="${(baseY - maxOrdPx).toFixed(1)}" x2="${(ox + r.circ * sc * 0.5).toFixed(1)}" y2="${(baseY - maxOrdPx).toFixed(1)}" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="3,3"/>
+      <line x1="${(ox - 34).toFixed(1)}" y1="${(baseY - minOrdPx).toFixed(1)}" x2="${ox.toFixed(1)}" y2="${(baseY - minOrdPx).toFixed(1)}" stroke="#94A3B8" stroke-width="0.9"/>
+      ${r.cutDepth > 2 ? `${cadDimLine(ox - 24, baseY - maxOrdPx, ox - 24, baseY - minOrdPx, '#B45309', 1.5)}<text x="${(ox - 30).toFixed(1)}" y="${(baseY - (maxOrdPx + minOrdPx) / 2 + 4).toFixed(1)}" text-anchor="end" fill="#B45309" font-size="10.5" font-weight="800" class="mono">Depth ${fmtShort(r.cutDepth)}</text>` : ''}
+
+      <!-- Bottom Wrap Circumference CAD Dimension Arrow -->
+      <line x1="${ox.toFixed(1)}" y1="${(baseY + 4).toFixed(1)}" x2="${ox.toFixed(1)}" y2="${(baseY + 38).toFixed(1)}" stroke="#94A3B8" stroke-width="1"/>
+      <line x1="${(ox + r.circ * sc).toFixed(1)}" y1="${(baseY + 4).toFixed(1)}" x2="${(ox + r.circ * sc).toFixed(1)}" y2="${(baseY + 38).toFixed(1)}" stroke="#94A3B8" stroke-width="1"/>
+      ${cadDimLine(ox, baseY + 32, ox + r.circ * sc, baseY + 32, '#0369A1', 1.5)}
+      <text x="${(ox + (r.circ * sc) / 2).toFixed(1)}" y="${(baseY + 49).toFixed(1)}" text-anchor="middle" fill="#0369A1" font-size="11.5" font-weight="800" class="mono">Wrap Circumference: ${fmtShort(r.circ)} (+ ${fmtShort(p.overlapMm)} tape tab)</text>
+
+      <!-- Embedded Scale Calibration Check Bar (right-aligned inside canvas) -->
+      <g>
+        <line x1="${calX1.toFixed(1)}" y1="22" x2="${calX2.toFixed(1)}" y2="22" stroke="#1E293B" stroke-width="2.2"/>
+        <line x1="${calX1.toFixed(1)}" y1="17" x2="${calX1.toFixed(1)}" y2="27" stroke="#1E293B" stroke-width="1.6"/>
+        <line x1="${calX2.toFixed(1)}" y1="17" x2="${calX2.toFixed(1)}" y2="27" stroke="#1E293B" stroke-width="1.6"/>
+        <text x="${((calX1 + calX2) / 2).toFixed(1)}" y="37" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700" class="mono">Scale Ref: ${fmtShort(calMm)}</text>
+      </g>
     `;
     return { vbX: 0, vbY: 0, vbW: W, vbH: H, innerSvg: inner };
   }
@@ -663,7 +956,10 @@
 
       <div class="card">
         <div class="stage-bar">
-          <div class="tab-group"><button class="tab-btn active">1. 360° 1:1 Wrap-Around Coping Template</button></div>
+          <div class="tab-group">
+            <button class="tab-btn ${p.viewTab !== 'fitup' ? 'active' : ''}" onclick="ExtraCalcs.setPipe('viewTab','template',true)">1. 360° 1:1 Wrap Coping Template</button>
+            <button class="tab-btn ${p.viewTab === 'fitup' ? 'active' : ''}" onclick="ExtraCalcs.setPipe('viewTab','fitup',true)">2. 2D Pipe Saddle Fit-Up CAD</button>
+          </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <button class="pill-btn ${magEnabled ? 'active' : ''}" id="btn-mag-toggle" onclick="toggleMagnifier()">🔍 ${magEnabled ? 'Circular Lens ON' : 'Circular Lens OFF'}</button>
             <button class="pill-btn" onclick="exportActiveSvg()">⬇ SVG</button>
@@ -737,39 +1033,89 @@
   }
 
   function buildHipSvg(p, r) {
-    const W = 920, H = 470, pad = 68;
+    const W = 920, H = 470, padX = 104, padY = 76;
     const totL = r.spanL + 2 * p.overhangMm, totW = r.spanW + 2 * p.overhangMm;
-    const sc = Math.min((W - pad * 2) / totL, (H - pad * 2 - 20) / totW);
+    const sc = Math.min((W - padX * 2) / totL, (H - padY * 2 - 16) / totW);
     const dw = totL * sc, dh = totW * sc;
-    const ox = (W - dw) / 2, oy = (H - dh) / 2 + 12;
+    const ox = (W - dw) / 2, oy = (H - dh) / 2 + 10;
     const ohPx = p.overhangMm * sc;
     const inX = ox + ohPx, inY = oy + ohPx, inW = r.spanL * sc, inH = r.spanW * sc;
-    const rLenPx = Math.max(0, (r.spanL - r.spanW) * sc);
-    const rX1 = ox + dw / 2 - rLenPx / 2, rX2 = ox + dw / 2 + rLenPx / 2, rY = oy + dh / 2;
+    const halfD = dh / 2; // exact 45° hip projection in plan view (rX1 - ox === halfD)
+    const rX1 = ox + halfD, rX2 = ox + dw - halfD, rY = oy + halfD;
+    const spPx = Math.max(8, p.spacingMm * sc);
+
     const out = [`<rect x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF"/>`];
-    out.push(`<text x="24" y="28" fill="#0F4C81" font-size="14" font-weight="800">HIP ROOF FRAMING PLAN · ${r.pitch.toFixed(1)}:12 · HIP ${fmtLen(r.hipTotal)} · RIDGE ${fmtLen(r.ridgeLen)}</text>`);
-    out.push(`<rect x="${ox}" y="${oy}" width="${dw}" height="${dh}" fill="#F8FAFC" stroke="#0F4C81" stroke-width="2"/>`);
-    out.push(`<rect x="${inX}" y="${inY}" width="${inW}" height="${inH}" fill="none" stroke="#64748B" stroke-width="1.4" stroke-dasharray="6,4"/>`);
-    // 4 Hips + Ridge
-    out.push(`<line x1="${ox}" y1="${oy}" x2="${rX1}" y2="${rY}" stroke="#EA580C" stroke-width="3.2"/>`);
-    out.push(`<line x1="${ox}" y1="${oy + dh}" x2="${rX1}" y2="${rY}" stroke="#EA580C" stroke-width="3.2"/>`);
-    out.push(`<line x1="${ox + dw}" y1="${oy}" x2="${rX2}" y2="${rY}" stroke="#EA580C" stroke-width="3.2"/>`);
-    out.push(`<line x1="${ox + dw}" y1="${oy + dh}" x2="${rX2}" y2="${rY}" stroke="#EA580C" stroke-width="3.2"/>`);
-    if (rLenPx > 1) out.push(`<line x1="${rX1}" y1="${rY}" x2="${rX2}" y2="${rY}" stroke="#0F4C81" stroke-width="4.2"/>`);
-    // Jack rafters along left & right hip corners
-    const spPx = p.spacingMm * sc;
-    for (let x = ox + spPx; x < rX1; x += spPx) {
-      const t = (x - ox) / Math.max(1, rX1 - ox);
-      const yTop = oy + t * (dh / 2), yBot = oy + dh - t * (dh / 2);
-      out.push(`<line x1="${x.toFixed(1)}" y1="${oy}" x2="${x.toFixed(1)}" y2="${yTop.toFixed(1)}" stroke="#94A3B8" stroke-width="1.1"/>`);
-      out.push(`<line x1="${x.toFixed(1)}" y1="${oy + dh}" x2="${x.toFixed(1)}" y2="${yBot.toFixed(1)}" stroke="#94A3B8" stroke-width="1.1"/>`);
+    out.push(`<text x="24" y="28" fill="#1E293B" font-size="13.5" font-weight="800">HIP ROOF FRAMING PLAN (ALL 4 SLOPES) · ${r.pitch.toFixed(1)}:12 · HIP ${fmtLen(r.hipTotal)} · RIDGE ${fmtLen(r.ridgeLen)}</text>`);
+
+    // 4 Shaded Roof Slope Facets for 3D Plan Clarity
+    out.push(`<polygon points="${ox.toFixed(1)},${oy.toFixed(1)} ${(ox + dw).toFixed(1)},${oy.toFixed(1)} ${rX2.toFixed(1)},${rY.toFixed(1)} ${rX1.toFixed(1)},${rY.toFixed(1)}" fill="#F5F9FD"/>`);
+    out.push(`<polygon points="${ox.toFixed(1)},${(oy + dh).toFixed(1)} ${rX1.toFixed(1)},${rY.toFixed(1)} ${rX2.toFixed(1)},${rY.toFixed(1)} ${(ox + dw).toFixed(1)},${(oy + dh).toFixed(1)}" fill="#EBF3FA"/>`);
+    out.push(`<polygon points="${ox.toFixed(1)},${oy.toFixed(1)} ${rX1.toFixed(1)},${rY.toFixed(1)} ${ox.toFixed(1)},${(oy + dh).toFixed(1)}" fill="#F1F6FB"/>`);
+    out.push(`<polygon points="${(ox + dw).toFixed(1)},${oy.toFixed(1)} ${(ox + dw).toFixed(1)},${(oy + dh).toFixed(1)} ${rX2.toFixed(1)},${rY.toFixed(1)}" fill="#E2EDF8"/>`);
+
+    // 1. North & South Common Rafters (including King Commons at rX1 and rX2)
+    out.push(`<line x1="${rX1.toFixed(1)}" y1="${oy.toFixed(1)}" x2="${rX1.toFixed(1)}" y2="${(oy + dh).toFixed(1)}" stroke="#334155" stroke-width="1.6"/>`);
+    if (rX2 - rX1 > 2) {
+      out.push(`<line x1="${rX2.toFixed(1)}" y1="${oy.toFixed(1)}" x2="${rX2.toFixed(1)}" y2="${(oy + dh).toFixed(1)}" stroke="#334155" stroke-width="1.6"/>`);
+      const midSpan = rX2 - rX1;
+      const nMid = Math.max(1, Math.round(midSpan / spPx));
+      for (let k = 1; k < nMid; k++) {
+        const cx = rX1 + (k / nMid) * midSpan;
+        out.push(`<line x1="${cx.toFixed(1)}" y1="${oy.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(oy + dh).toFixed(1)}" stroke="#64748B" stroke-width="1.25"/>`);
+      }
     }
-    for (let x = rX1; x <= rX2; x += spPx) {
-      out.push(`<line x1="${x.toFixed(1)}" y1="${oy}" x2="${x.toFixed(1)}" y2="${oy + dh}" stroke="#CBD5E1" stroke-width="1.1"/>`);
+
+    // 2. East & West Hip-End King Common Rafters along y = rY
+    out.push(`<line x1="${ox.toFixed(1)}" y1="${rY.toFixed(1)}" x2="${rX1.toFixed(1)}" y2="${rY.toFixed(1)}" stroke="#334155" stroke-width="1.6"/>`);
+    out.push(`<line x1="${rX2.toFixed(1)}" y1="${rY.toFixed(1)}" x2="${(ox + dw).toFixed(1)}" y2="${rY.toFixed(1)}" stroke="#334155" stroke-width="1.6"/>`);
+
+    // 3. All 8 Sets of Symmetric Progressive Jack Rafters (Stepping outward from King Commons by exact spPx!)
+    for (let d = spPx; d < halfD - 3; d += spPx) {
+      const runPx = halfD - d; // distance from fascia corner
+      // Left-side North & South vertical jacks (at x = rX1 - d = ox + runPx)
+      const lx = rX1 - d;
+      out.push(`<line x1="${lx.toFixed(1)}" y1="${oy.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(oy + runPx).toFixed(1)}" stroke="#64748B" stroke-width="1.2"/>`);
+      out.push(`<line x1="${lx.toFixed(1)}" y1="${(oy + dh).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(oy + dh - runPx).toFixed(1)}" stroke="#64748B" stroke-width="1.2"/>`);
+      // Right-side North & South vertical jacks (at x = rX2 + d = ox + dw - runPx)
+      const rx = rX2 + d;
+      out.push(`<line x1="${rx.toFixed(1)}" y1="${oy.toFixed(1)}" x2="${rx.toFixed(1)}" y2="${(oy + runPx).toFixed(1)}" stroke="#64748B" stroke-width="1.2"/>`);
+      out.push(`<line x1="${rx.toFixed(1)}" y1="${(oy + dh).toFixed(1)}" x2="${rx.toFixed(1)}" y2="${(oy + dh - runPx).toFixed(1)}" stroke="#64748B" stroke-width="1.2"/>`);
+      // West (Left) Hip-End horizontal jacks (at y = rY - d and y = rY + d)
+      out.push(`<line x1="${ox.toFixed(1)}" y1="${(rY - d).toFixed(1)}" x2="${(ox + runPx).toFixed(1)}" y2="${(rY - d).toFixed(1)}" stroke="#64748B" stroke-width="1.2"/>`);
+      out.push(`<line x1="${ox.toFixed(1)}" y1="${(rY + d).toFixed(1)}" x2="${(ox + runPx).toFixed(1)}" y2="${(rY + d).toFixed(1)}" stroke="#64748B" stroke-width="1.2"/>`);
+      // East (Right) Hip-End horizontal jacks (at y = rY - d and y = rY + d)
+      out.push(`<line x1="${(ox + dw).toFixed(1)}" y1="${(rY - d).toFixed(1)}" x2="${(ox + dw - runPx).toFixed(1)}" y2="${(rY - d).toFixed(1)}" stroke="#64748B" stroke-width="1.2"/>`);
+      out.push(`<line x1="${(ox + dw).toFixed(1)}" y1="${(rY + d).toFixed(1)}" x2="${(ox + dw - runPx).toFixed(1)}" y2="${(rY + d).toFixed(1)}" stroke="#64748B" stroke-width="1.2"/>`);
     }
-    out.push(`<text x="${W / 2}" y="${(rY - 10).toFixed(1)}" text-anchor="middle" fill="#0F4C81" font-size="11.5" font-weight="800" class="mono">Ridge: ${fmtLen(r.ridgeLen)}</text>`);
-    out.push(`<text x="${((ox + rX1) / 2).toFixed(1)}" y="${((oy + rY) / 2 - 8).toFixed(1)}" fill="#C2410C" font-size="11" font-weight="800" class="mono">Hip ${fmtLen(r.hipTotal)}</text>`);
-    out.push(`<text x="${W / 2}" y="${(oy + dh + 26).toFixed(1)}" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="800" class="mono">Backing Bevel ${r.backingDeg.toFixed(1)}° · Hip Cheek ${r.hipCheekDeg.toFixed(1)}° · Jack Cheek ${r.jackCheekDeg.toFixed(1)}°</text>`);
+
+    // 4. Dashed Building Exterior Wall Top Plate & Solid Outer Eave Fascia Perimeter
+    out.push(`<rect x="${inX.toFixed(1)}" y="${inY.toFixed(1)}" width="${inW.toFixed(1)}" height="${inH.toFixed(1)}" fill="none" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="6,4"/>`);
+    out.push(`<rect x="${ox.toFixed(1)}" y="${oy.toFixed(1)}" width="${dw.toFixed(1)}" height="${dh.toFixed(1)}" fill="none" stroke="#1E293B" stroke-width="2.2"/>`);
+
+    // 5. 4 Diagonal Hip Rafters + Central Ridge Board
+    out.push(`<line x1="${ox.toFixed(1)}" y1="${oy.toFixed(1)}" x2="${rX1.toFixed(1)}" y2="${rY.toFixed(1)}" stroke="#D97706" stroke-width="3"/>`);
+    out.push(`<line x1="${ox.toFixed(1)}" y1="${(oy + dh).toFixed(1)}" x2="${rX1.toFixed(1)}" y2="${rY.toFixed(1)}" stroke="#D97706" stroke-width="3"/>`);
+    out.push(`<line x1="${(ox + dw).toFixed(1)}" y1="${oy.toFixed(1)}" x2="${rX2.toFixed(1)}" y2="${rY.toFixed(1)}" stroke="#D97706" stroke-width="3"/>`);
+    out.push(`<line x1="${(ox + dw).toFixed(1)}" y1="${(oy + dh).toFixed(1)}" x2="${rX2.toFixed(1)}" y2="${rY.toFixed(1)}" stroke="#D97706" stroke-width="3"/>`);
+    if (rX2 - rX1 > 1) {
+      out.push(`<line x1="${rX1.toFixed(1)}" y1="${rY.toFixed(1)}" x2="${rX2.toFixed(1)}" y2="${rY.toFixed(1)}" stroke="#1E293B" stroke-width="4.2" stroke-linecap="round"/>`);
+    }
+
+    // Labels & CAD Dimension Arrows
+    out.push(`<rect x="${(W / 2 - 74).toFixed(1)}" y="${(rY - 22).toFixed(1)}" width="148" height="16" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>`);
+    out.push(`<text x="${W / 2}" y="${(rY - 10).toFixed(1)}" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="800" class="mono">Ridge: ${fmtLen(r.ridgeLen)}</text>`);
+    out.push(`<text x="${((ox + rX1) / 2 + 8).toFixed(1)}" y="${((oy + rY) / 2 - 6).toFixed(1)}" fill="#B45309" font-size="11" font-weight="800" class="mono">Hip ${fmtLen(r.hipTotal)}</text>`);
+
+    // Bottom Building Length & Left Building Span CAD Dimensions
+    out.push(`<line x1="${inX.toFixed(1)}" y1="${(oy + dh + 3).toFixed(1)}" x2="${inX.toFixed(1)}" y2="${(oy + dh + 25).toFixed(1)}" stroke="#94A3B8" stroke-width="1"/>`);
+    out.push(`<line x1="${(inX + inW).toFixed(1)}" y1="${(oy + dh + 3).toFixed(1)}" x2="${(inX + inW).toFixed(1)}" y2="${(oy + dh + 25).toFixed(1)}" stroke="#94A3B8" stroke-width="1"/>`);
+    out.push(cadDimLine(inX, oy + dh + 19, inX + inW, oy + dh + 19, '#0369A1', 1.5));
+    out.push(`<text x="${W / 2}" y="${(oy + dh + 38).toFixed(1)}" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="800" class="mono">Wall Length ${fmtLen(r.spanL)} (+2×${fmtShort(p.overhangMm)} OH) · Backing ${r.backingDeg.toFixed(1)}° · Jack Cheek ${r.jackCheekDeg.toFixed(1)}°</text>`);
+
+    out.push(`<line x1="${(ox - 26).toFixed(1)}" y1="${inY.toFixed(1)}" x2="${(ox - 3).toFixed(1)}" y2="${inY.toFixed(1)}" stroke="#94A3B8" stroke-width="1"/>`);
+    out.push(`<line x1="${(ox - 26).toFixed(1)}" y1="${(inY + inH).toFixed(1)}" x2="${(ox - 3).toFixed(1)}" y2="${(inY + inH).toFixed(1)}" stroke="#94A3B8" stroke-width="1"/>`);
+    out.push(cadDimLine(ox - 20, inY, ox - 20, inY + inH, '#0369A1', 1.5));
+    out.push(`<text x="${(ox - 30).toFixed(1)}" y="${(oy + dh / 2).toFixed(1)}" text-anchor="middle" transform="rotate(-90 ${(ox - 30).toFixed(1)} ${(oy + dh / 2).toFixed(1)})" fill="#0369A1" font-size="11.5" font-weight="800" class="mono">Wall Span ${fmtLen(r.spanW)}</text>`);
     return { vbX: 0, vbY: 0, vbW: W, vbH: H, innerSvg: out.join('') };
   }
 
@@ -914,9 +1260,9 @@
       const PW = 1240, PH = 1754, M = 50, CW = PW - M * 2;
       const c = document.createElement('canvas'); c.width = PW; c.height = PH;
       const ctx = c.getContext('2d'); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, PW, PH);
-      ctx.fillStyle = '#0F4C81'; ctx.fillRect(M, 36, CW, 90);
+      ctx.fillStyle = '#1E293B'; ctx.fillRect(M, 36, CW, 90);
       ctx.fillStyle = '#FFFFFF'; ctx.font = '800 24px Inter, sans-serif'; ctx.fillText(title, M + 20, 74);
-      ctx.fillStyle = '#DBEAFE'; ctx.font = '600 14.5px ui-monospace, Menlo, monospace'; ctx.fillText(sub, M + 20, 105);
+      ctx.fillStyle = '#BAE6FD'; ctx.font = '600 14.5px ui-monospace, Menlo, monospace'; ctx.fillText(sub, M + 20, 105);
       const im = await svgMarkupToImage(svgObj.innerSvg, svgObj.vbW, svgObj.vbH, svgObj.vbX, svgObj.vbY);
       ctx.fillStyle = '#F8FAFC'; ctx.strokeStyle = '#CBD5E1'; ctx.fillRect(M, 148, CW, 760); ctx.strokeRect(M, 148, CW, 760);
       if (im) {
@@ -924,12 +1270,12 @@
         ctx.drawImage(im, M + (CW - im.width * sc) / 2, 168 + (720 - im.height * sc) / 2, im.width * sc, im.height * sc);
       }
       let y = 948;
-      ctx.fillStyle = '#0F4C81'; ctx.font = '800 17px Inter, sans-serif'; ctx.fillText('ENGINEERING SCHEDULE & CUT TABLE', M, y); y += 16;
+      ctx.fillStyle = '#1E293B'; ctx.font = '800 17px Inter, sans-serif'; ctx.fillText('ENGINEERING SCHEDULE & CUT TABLE', M, y); y += 16;
       rows.slice(0, 22).forEach((rw, idx) => {
         ctx.fillStyle = idx % 2 === 0 ? '#F8FAFC' : '#FFFFFF'; ctx.strokeStyle = '#E2E8F0';
         ctx.fillRect(M, y, CW, 31); ctx.strokeRect(M, y, CW, 31);
         ctx.fillStyle = '#0F172A'; ctx.font = '700 13px Inter, sans-serif'; ctx.fillText(String(rw[0]), M + 14, y + 21);
-        ctx.fillStyle = '#0F4C81'; ctx.font = '800 13px ui-monospace, Menlo, monospace'; ctx.fillText(String(rw[1]), M + 320, y + 21);
+        ctx.fillStyle = '#0369A1'; ctx.font = '800 13px ui-monospace, Menlo, monospace'; ctx.fillText(String(rw[1]), M + 320, y + 21);
         ctx.fillStyle = '#334155'; ctx.font = '600 12.5px Inter, sans-serif'; ctx.fillText(String(rw[2]), M + 620, y + 21);
         y += 32;
       });
