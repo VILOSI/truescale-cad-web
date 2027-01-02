@@ -273,21 +273,7 @@
     },
   ];
 
-  const PLANNED_SLOTS = [
-    { id: 'slot-square-tube-bend', code: 'M-03', title: 'Square Tube 90° Bend', category: 'metalworking', subGroup: 'tube-notching', schematicId: 'square-tube-bend', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'Width W, Radius R, Wall t', badgeText: '1:1 SCALE' },
-    { id: 'slot-square-to-round', code: 'M-04', title: 'Square-to-Round Transition', category: 'metalworking', subGroup: 'transitions-cones', schematicId: 'square-to-round', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'Base W1×W2, Top OD, H', badgeText: '1:1 SCALE' },
-    { id: 'slot-eccentric-cone', code: 'M-05', title: 'Eccentric Cone / Hopper', category: 'metalworking', subGroup: 'transitions-cones', schematicId: 'cone-transition', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'Top OD, Base OD, Offset', badgeText: '1:1 SCALE' },
-    { id: 'slot-segmented-elbow', code: 'M-06', title: 'Segmented Elbow Bend', category: 'metalworking', subGroup: 'tube-notching', schematicId: 'segmented-elbow', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'Radius R, OD, Segments N', badgeText: '1:1 SCALE' },
-    { id: 'slot-structural-base-plate', code: 'M-07', title: 'Structural Base Plate', category: 'metalworking', subGroup: 'steel-fabrication', schematicId: 'structural-base-plate', formatLabel: 'Blueprint: PDF · Cut List', paramSummary: 'Plate W×L, Gusset H, t', badgeText: '1:1 SCALE' },
-    { id: 'slot-sheet-metal-box', code: 'M-08', title: 'Sheet Metal Box / Tray', category: 'metalworking', subGroup: 'transitions-cones', schematicId: 'sheet-metal-box', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'Length L, Width W, Depth D', badgeText: '1:1 SCALE' },
-    { id: 'slot-dovetail-joint', code: 'F-02', title: 'Dovetail Joint Template', category: 'framing', subGroup: 'wall-framing', schematicId: 'dovetail-joint', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'Width W, Pitch P, Pin Angle', badgeText: '1:1 SCALE' },
-    { id: 'slot-bolt-circle-flange', code: 'K-01', title: 'Bolt Circle Plate (Flange)', category: 'mechanical', subGroup: 'flanges-plates', schematicId: 'bolt-circle-flange', formatLabel: 'Template: 1:1 PDF · SVG', paramSummary: 'OD, PCD, Hole d, Count n', badgeText: '1:1 SCALE' },
-    { id: 'slot-pulley-belt-drive', code: 'K-02', title: 'Pulley & Belt Drive', category: 'mechanical', subGroup: 'pulleys-gears', schematicId: 'pulley-drive', formatLabel: 'Blueprint: PDF · Formula', paramSummary: 'Center C, D1 & D2, Belt L', badgeText: '1:1 SCALE' },
-    { id: 'slot-concrete-slab-rebar', code: 'C-01', title: 'Concrete Slab & Rebar Grid', category: 'concrete', subGroup: 'slabs-footings', schematicId: 'concrete-slab', formatLabel: 'Blueprint: PDF · BOM', paramSummary: 'L×W×Depth, Rebar OC', badgeText: 'CAD PLAN' },
-    { id: 'slot-cable-voltage-drop', code: 'E-01', title: 'Cable Sizing & Voltage Drop', category: 'electrical', subGroup: 'cables-conduit', schematicId: 'cable-sizing', formatLabel: 'Spec Sheet: NEC · PDF', paramSummary: 'Amps, Length, AWG, ΔV%', badgeText: 'NEC SPEC' },
-    { id: 'slot-flanged-t-pipe', code: 'H-01', title: 'Flanged T-Pipe Joint', category: 'hvac', subGroup: 'ducts-airflow', schematicId: 'flanged-t-pipe', formatLabel: 'Template: 1:1 PDF · Flow', paramSummary: 'Flange OD, Run L, Branch H', badgeText: '1:1 SCALE' },
-    { id: 'slot-arc-layout', code: 'G-01', title: 'Large-Radius Arc & Chord', category: 'geometry', subGroup: 'arcs-angles', schematicId: 'hvac-duct', formatLabel: 'Template: 1:1 PDF · Offsets', paramSummary: 'Chord C, Sagitta H, Radius', badgeText: '1:1 SCALE' },
-  ];
+  const PLANNED_SLOTS = [];
 
   const BP_TOOL_MAP = Object.fromEntries(BP_TOOLS.map((t) => [t.id, t]));
 
@@ -297,7 +283,7 @@
     subGroup: '',
     featureFilter: 'all', // 'all' | 'pdf-1-1' | 'code-checked'
     denseCols: 5, // 5 | 4
-    showSlots: true,
+    showSlots: false,
     searchOpen: false,
     searchQuery: '',
   };
@@ -1064,8 +1050,18 @@
   }
 
   function renderVisualCatalogBrowser(opts) {
-    const { breadcrumbs, items, plannedSlots, categoryId, subGroups } = opts;
+    const { breadcrumbs, items, categoryId, subGroups } = opts;
     const isMetric = typeof unitSystem !== 'undefined' ? unitSystem === 'metric' : true;
+
+    const activeSubGroups = (subGroups && categoryId)
+      ? subGroups.filter((sg) => items.some((meta) => {
+          if (categoryId === 'templates') {
+            if (sg.id === 'wrap-templates') return meta.category === 'metalworking' || meta.id.includes('pipe') || meta.id.includes('steel');
+            if (sg.id === 'cut-templates') return meta.category !== 'metalworking' && !meta.id.includes('pipe');
+          }
+          return meta.subGroup === sg.id || (categoryId === 'carpentry' && sg.id === 'straight-stairs' && meta.id === 'steel-spine-stairs');
+        }))
+      : [];
 
     const filteredItems = items.filter((meta) => {
       if (state.featureFilter === 'pdf-1-1' && !meta.hasFullScaleTemplate) return false;
@@ -1083,12 +1079,6 @@
       return true;
     });
 
-    const filteredSlots = state.showSlots ? (plannedSlots || []).filter((slot) => {
-      if (state.featureFilter === 'pdf-1-1' && !slot.badgeText.includes('1:1')) return false;
-      if (state.subGroup && categoryId && categoryId !== 'templates' && slot.subGroup !== state.subGroup) return false;
-      return true;
-    }) : [];
-
     const bcHtml = breadcrumbs.map((b, i) => {
       const sep = i > 0 ? '<span class="s3-bc-sep">&gt;</span>' : '';
       return b.onclick
@@ -1097,9 +1087,9 @@
     }).join('');
 
     const gridCls = state.denseCols === 5 ? 's3-grid s3-grid-5' : 's3-grid s3-grid-4';
-    const wallHtml = (filteredItems.length || filteredSlots.length)
-      ? `<div class="${gridCls}">${filteredItems.map(renderCatalogCard).join('')}${filteredSlots.map(renderSlotCard).join('')}</div>`
-      : `<div class="s3-empty-card">${iconSvg('checkCircle', 's3-ico-lg')}<p>No visual templates match the active filter.</p><button type="button" class="s3-dark-btn" onclick="BlueprintShell.resetFilters()">Reset Catalog Filters</button></div>`;
+    const wallHtml = filteredItems.length
+      ? `<div class="${gridCls}">${filteredItems.map(renderCatalogCard).join('')}</div>`
+      : `<div class="s3-empty-card">${iconSvg('checkCircle', 's3-ico-lg')}<p>No calculators match the active filter.</p><button type="button" class="s3-dark-btn" onclick="BlueprintShell.resetFilters()">Reset Catalog Filters</button></div>`;
 
     return `<div class="s3-catalog-wrap">
       <div class="s3-filter-bar">
@@ -1107,16 +1097,15 @@
         <div class="s3-filter-right">
           <button type="button" class="s3-filter-pill s3-dense-btn" onclick="BlueprintShell.toggleDenseCols()" title="Toggle 5-column dense catalog vs 4-column view">
             ${iconSvg('grid', 's3-ico-xs')}
-            <span class="mono">Dense ${state.denseCols}-Col · ${filteredItems.length} Live${filteredSlots.length ? ' + ' + filteredSlots.length + ' Slots' : ''}</span>
+            <span class="mono">Dense ${state.denseCols}-Col · ${filteredItems.length} ${filteredItems.length === 1 ? 'Calculator' : 'Calculators'}</span>
           </button>
           <span class="s3-vdiv"></span>
           <button type="button" class="s3-filter-pill ${state.featureFilter === 'pdf-1-1' ? 'active-amber' : ''}" onclick="BlueprintShell.toggleFilter('pdf-1-1')">Scale: 1:1 Printable</button>
           <button type="button" class="s3-filter-pill ${state.featureFilter === 'code-checked' ? 'active-dark' : ''}" onclick="BlueprintShell.toggleFilter('code-checked')">Format: PDF | SVG | IRC</button>
-          ${(subGroups && subGroups.length && categoryId) ? `<select class="s3-filter-select" aria-label="Filter by part sub-group" onchange="BlueprintShell.setSubGroup(this.value)">
+          ${(activeSubGroups.length > 1 && categoryId) ? `<select class="s3-filter-select" aria-label="Filter by part sub-group" onchange="BlueprintShell.setSubGroup(this.value)">
             <option value="" ${!state.subGroup ? 'selected' : ''}>Part Type: All</option>
-            ${subGroups.map((sg) => `<option value="${sg.id}" ${state.subGroup === sg.id ? 'selected' : ''}>${escHtml(sg.name)}</option>`).join('')}
+            ${activeSubGroups.map((sg) => `<option value="${sg.id}" ${state.subGroup === sg.id ? 'selected' : ''}>${escHtml(sg.name)}</option>`).join('')}
           </select>` : ''}
-          ${(plannedSlots && plannedSlots.length) ? `<button type="button" class="s3-filter-pill ${state.showSlots ? 'active-soft' : ''}" onclick="BlueprintShell.toggleSlots()">${state.showSlots ? 'Hide Slots' : 'Show Slots'}</button>` : ''}
           <select class="mono s3-filter-select" aria-label="Dimension units" onchange="setUnit(this.value)">
             <option value="metric" ${isMetric ? 'selected' : ''}>Units: Metric (mm)</option>
             <option value="imperial" ${!isMetric ? 'selected' : ''}>Units: Imperial (in)</option>
@@ -1135,14 +1124,13 @@
         { label: 'Visual CAD Parts & Calculators' },
       ],
       items: BP_TOOLS,
-      plannedSlots: PLANNED_SLOTS,
     });
 
     const standardsHtml = `<section class="s3-std-grid">
       <div class="s3-std-card"><div class="s3-std-ico">${iconSvg('ruler', 's3-ico-sm')}</div><div><h2>Lossless Dual Units</h2><p>Canonical mm geometry converts live to 1/8&quot;, 1/16&quot;, 1/32&quot; fractions with zero rounding drift.</p></div></div>
       <div class="s3-std-card"><div class="s3-std-ico">${iconSvg('printer', 's3-ico-sm')}</div><div><h2>True 1:1 Tiled PDFs</h2><p>Auto-tiles oversized jigs across US Letter or A4 with crosshairs, 10 mm laps &amp; 100mm/4&quot; ruler.</p></div></div>
       <div class="s3-std-card"><div class="s3-std-ico">${iconSvg('shield', 's3-ico-sm')}</div><div><h2>Live Code Compliance</h2><p>Instant verification against US IRC R311, R312, R507, R802, IBC &amp; ISO 9692 standards.</p></div></div>
-      <div class="s3-std-card"><div class="s3-std-ico">${iconSvg('layers', 's3-ico-sm')}</div><div><h2>10-Industry Plugin Engine</h2><p>3-step registry contract built to scale cleanly to 300+ visual parts &amp; trade calculators.</p></div></div>
+      <div class="s3-std-card"><div class="s3-std-ico">${iconSvg('layers', 's3-ico-sm')}</div><div><h2>Interactive 2D/3D CAD &amp; BOM</h2><p>340px circular vector magnifier, FFD stock nesting &amp; multi-page shop PDF blueprints.</p></div></div>
     </section>
     <div class="s3-assurance-bar">
       <span class="mono s3-assurance-l">VISUAL CAD CATALOG · 1:1 SCALE VECTOR ENGINE · US LETTER &amp; ISO A4 · ±0.1mm</span>
@@ -1156,7 +1144,7 @@
     const cat = BP_CAT_MAP[catId];
     if (!cat) return renderCatalogHome();
     const items = getToolsByCategory(cat.id);
-    const slots = getSlotsByCategory(cat.id);
+    if (!items.length) return renderCatalogHome();
 
     const browserHtml = renderVisualCatalogBrowser({
       breadcrumbs: [
@@ -1165,20 +1153,11 @@
         { label: cat.name },
       ],
       items,
-      plannedSlots: slots,
       categoryId: cat.id,
       subGroups: cat.subGroups,
     });
 
-    const slotBanner = items.length === 0 ? `<div class="s3-slot-notice">
-      <div class="s3-slot-notice-l">
-        ${iconSvg('wrench', 's3-ico-sm')}
-        <span><strong>${escHtml(cat.name)} Plugin Slot Ready:</strong> Register new calculators under <code class="mono">category: '${cat.id}'</code> to promote planned slots into live interactive generators automatically.</span>
-      </div>
-      <button type="button" class="s3-dark-btn" onclick="BlueprintShell.openHome()">All Parts Catalog</button>
-    </div>` : '';
-
-    return `<div class="s3-page-container">${browserHtml}${slotBanner}</div>`;
+    return `<div class="s3-page-container">${browserHtml}</div>`;
   }
 
   function renderToolShellHeader(toolId) {
@@ -1282,6 +1261,10 @@
     </div>`;
   }
 
+  function getActiveCategories() {
+    return BP_CATEGORIES.filter((cat) => getToolsByCategory(cat.id).length > 0);
+  }
+
   function renderChannelBar() {
     const activeToolId = state.view === 'tool' && typeof activeTool !== 'undefined' ? activeTool : null;
     const activeMeta = activeToolId ? BP_TOOL_MAP[activeToolId] : null;
@@ -1292,12 +1275,12 @@
         <span>All Parts</span>
         <span class="mono s3-chan-cnt">${BP_TOOLS.length}</span>
       </button>
-      ${BP_CATEGORIES.map((cat) => {
+      ${getActiveCategories().map((cat) => {
         const isActive = state.view !== 'home' && activeCatId === cat.id;
         const cnt = getToolsByCategory(cat.id).length;
         return `<button type="button" class="s3-chan-tab ${isActive ? 'active' : ''}" onclick="BlueprintShell.openCategory('${cat.id}', null)">
           <span>${escHtml(cat.shortName)}</span>
-          ${cnt > 0 ? `<span class="mono s3-chan-cnt">${cnt}</span>` : ''}
+          <span class="mono s3-chan-cnt">${cnt}</span>
         </button>`;
       }).join('')}
     </nav>`;
@@ -1317,7 +1300,7 @@
           <div>
             <h3 class="s3-footer-h3">Industry Channels</h3>
             <ul class="s3-footer-list">
-              ${BP_CATEGORIES.map((c) => `<li><button type="button" onclick="BlueprintShell.openCategory('${c.id}', null)">${escHtml(c.name)}</button></li>`).join('')}
+              ${getActiveCategories().map((c) => `<li><button type="button" onclick="BlueprintShell.openCategory('${c.id}', null)">${escHtml(c.name)}</button></li>`).join('')}
             </ul>
           </div>
           <div>
@@ -1375,7 +1358,7 @@
         <div class="s3-search-cats">
           <div class="s3-search-sec-lbl">Browse by Industry Channel</div>
           <div class="s3-search-cat-pills">
-            ${BP_CATEGORIES.map((c) => `<button type="button" class="s3-search-cat-btn" onclick="BlueprintShell.openCategory('${c.id}', null);BlueprintShell.closeSearch()">${escHtml(c.name)}</button>`).join('')}
+            ${getActiveCategories().map((c) => `<button type="button" class="s3-search-cat-btn" onclick="BlueprintShell.openCategory('${c.id}', null);BlueprintShell.closeSearch()">${escHtml(c.name)}</button>`).join('')}
           </div>
         </div>
       </div>
